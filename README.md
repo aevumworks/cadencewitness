@@ -68,6 +68,30 @@ means a short-gap reconstruction is always possible in that range, and
 `all_consistent` covers a zero minimum or fewer than two callbacks.
 The command does **not** estimate actual measurement error from the trace.
 
+## How often must the short gap occur?
+
+A violation only says that at least one interval was too short. To find the
+fewest short gaps compatible with the entire trace, set a search budget:
+
+```sh
+python3 -B trace.py --error-ms .5 --min-gap-ms 100/3 --count-short 2 1000 1033 1066 1099 1132 1166 1200 1233 1266 1299 1332 1366 1400
+```
+
+This reports `status: "exact"` and `minimum_short_gaps: 2`. It returns a
+nondecreasing `witness` attaining that number and the zero-based start indices
+of its short gaps. Those indices describe the witness, not gaps that must
+individually be short. Lowering the budget to 1 returns
+`{"lower_bound": 2, "status": "over_budget"}` rather than an exact count.
+A contradictory timestamp order returns `inconsistent`, not a count.
+
+The count search keeps the earliest feasible timestamp for each budget at
+each sample. Keeping an earlier timestamp cannot make the next gap harder
+to satisfy. The cost is proportional to samples × (budget + 1), so start
+with a small budget for a long trace. This synthetic example
+appends the clustered block to itself. Appending the spread block instead
+keeps the same mean, duration, histogram and error threshold, but reduces the
+unavoidable short-gap count from two to one.
+
 ## What this answers
 
 * **Inconsistent:** no nondecreasing actual trace fits the supplied bounds.

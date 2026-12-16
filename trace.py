@@ -125,6 +125,66 @@ def sensitivity(timestamps, minimum):
                 ordering_span=ordering_span,
                 required_span=required_span)
 
+def minimum_short_gaps(bounds, minimum, max_short=8):
+    """Find the fewest short gaps, or a certified lower bound past budget.
+
+    Bounds are closed; a gap is short only when strictly less than minimum.
+    The exact result contains one nondecreasing witness. The search uses
+    O(n*(max_short+1)) time and at most one byte per reconstruction state,
+    in addition to the input and witness.
+    """
+    bounds = tuple((rational(lo), rational(hi)) for lo, hi in bounds)
+    minimum = rational(minimum)
+    if minimum < 0 or any(lo > hi for lo, hi in bounds):
+        raise ValueError("minimum must be nonnegative and lower bounds <= upper bounds")
+    if type(max_short) is not int or max_short < 0:
+        raise ValueError("max_short must be a nonnegative integer")
+
+    monotone, _ = _earliest(bounds, Fraction(0))
+    if monotone is None:
+        return {"status": "inconsistent"}
+    if len(bounds) < 2 or minimum == 0:
+        return {"status": "exact", "minimum_short_gaps": 0,
+                "witness": monotone, "short_gap_indices": []}
+
+    limit = min(max_short, len(bounds) - 1)
+    previous = [bounds[0][0]]
+    choices = [bytearray(1)]
+    for i, (lo, hi) in enumerate(bounds[1:], 1):
+        width = min(limit, i) + 1
+        current = [None] * width
+        row = bytearray(width)
+        for k in range(width):
+            hard = previous[k] if k < len(previous) else None
+            soft = previous[k - 1] if k else None
+            hard = max(lo, hard + minimum) if hard is not None else None
+            soft = max(lo, soft) if soft is not None else None
+            if hard is not None and (soft is None or hard <= soft):
+                if hard <= hi:
+                    current[k], row[k] = hard, 1
+            elif soft is not None and soft <= hi:
+                current[k], row[k] = soft, 2
+        if not any(row):
+            return {"status": "over_budget", "lower_bound": limit + 1}
+        previous = current
+        choices.append(row)
+
+    count = next(k for k, value in enumerate(previous) if value is not None)
+    k = count
+    relaxed = set()
+    for i in range(len(bounds) - 1, 0, -1):
+        if choices[i][k] == 2:
+            relaxed.add(i - 1)
+            k -= 1
+
+    witness = [bounds[0][0]]
+    for i, (lo, _) in enumerate(bounds[1:]):
+        witness.append(max(lo, witness[-1] + (0 if i in relaxed else minimum)))
+    short = [i for i, (a, b) in enumerate(zip(witness, witness[1:]))
+             if b - a < minimum]
+    return {"status": "exact", "minimum_short_gaps": count,
+            "witness": witness, "short_gap_indices": short}
+
 def main():
     import argparse,json
     cli=argparse.ArgumentParser(description=__doc__)
@@ -134,12 +194,20 @@ def main():
     mode.add_argument("--sensitivity",action="store_true",
                       help="report exact error thresholds instead of one verdict")
     cli.add_argument("--min-gap-ms",required=True,help="required gap, decimal or exact fraction")
+    cli.add_argument("--count-short",type=int,metavar="BUDGET",
+                     help="with --error-ms, find the minimum count through this budget")
     a=cli.parse_args()
     try:
         if a.sensitivity:
+            if a.count_short is not None:
+                cli.error("--count-short requires --error-ms")
             result=sensitivity(a.timestamps,a.min_gap_ms)
         else:
-            result=classify(envelope(a.timestamps,a.error_ms),a.min_gap_ms)
+            bounds=envelope(a.timestamps,a.error_ms)
+            if a.count_short is not None:
+                result=minimum_short_gaps(bounds,a.min_gap_ms,a.count_short)
+            else:
+                result=classify(bounds,a.min_gap_ms)
     except (ValueError,ZeroDivisionError) as e:
         cli.error(str(e))
     print(json.dumps(result,default=str,indent=2,sort_keys=True))
