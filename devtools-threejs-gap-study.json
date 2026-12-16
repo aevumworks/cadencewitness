@@ -1,0 +1,78 @@
+{
+  "callback_markers": 63,
+  "compressed_trace_sha256": "db4c3ab656e7f2360cb6a3a5b2cd9315b0f70d1f7ae1819c1ea9c1f45d399922",
+  "examples": [
+    {
+      "attainable_counts_half_up": [
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "certificates_not_detectable_pairwise": [],
+      "exact_minimum_half_up": 56,
+      "exact_minimum_symmetric_closed": 47,
+      "example_threshold_us": 50000,
+      "individually_certain_half_up": 56,
+      "raw_marker_gaps_over_threshold": 58,
+      "rounded_gaps_over_threshold": 56
+    },
+    {
+      "attainable_counts_half_up": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "certificates_not_detectable_pairwise": [
+        {
+          "allowed": 100100,
+          "end_index": 46,
+          "necessary": 101001,
+          "printed_ms": [
+            2480,
+            2531,
+            2582
+          ],
+          "start_index": 44
+        },
+        {
+          "allowed": 100100,
+          "end_index": 60,
+          "necessary": 101001,
+          "printed_ms": [
+            3215,
+            3266,
+            3317
+          ],
+          "start_index": 58
+        }
+      ],
+      "exact_minimum_half_up": 47,
+      "exact_minimum_symmetric_closed": 47,
+      "example_threshold_us": 50050,
+      "individually_certain_half_up": 45,
+      "raw_marker_gaps_over_threshold": 58,
+      "rounded_gaps_over_threshold": 56
+    }
+  ],
+  "first_offset_fixed_us": 0,
+  "half_up_phase_sweep_50050us": {
+    "0": 51,
+    "1": 203,
+    "2": 746
+  },
+  "offsets_sha256": "1c5f62a362ffca647a95b14866f80603fe8b40598568043088d65aa8d8c3b703",
+  "source_commit": "f0b2c5af69ddbf766b95bef15bcce6feeb934352"
+}

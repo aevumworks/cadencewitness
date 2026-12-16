@@ -174,6 +174,14 @@ Alternating two and three refresh intervals gets the desired 24 Hz on average
 but necessarily has some gaps shorter than 1/24 s. This is an independent
 model to help identify which promise a cap is actually meant to make.
 
+## A recorded Chrome DevTools example
+
+On [one public Chrome DevTools trace](DEVTOOLS-CASE.md), 45 adjacent pairs
+individually prove a gap above 50.05 ms after rounding, while the full sequence
+proves at least 47. The same rounded trace admits every count from 47 through
+60 under the exact integer half-up rule. This is a measurement of callback
+markers, not display presentation or device frame loss.
+
 ## Use and limits
 
 Record timestamps at callback entry (not frame IDs or rAF-supplied planned
