@@ -2,6 +2,22 @@
 
 **Same 30 Hz average. Same six gaps. Only one ordering proves a hard-spacing violation.**
 
+## Try it offline
+
+From the repository root, run the two synthetic traces together. This uses
+only the Python standard library (tested on 3.12). On Windows, replace
+`python3` with `py -3`. Node and a PixiJS checkout are only needed for the
+optional upstream replay.
+
+```sh
+python3 -B demo.py
+```
+
+Look at `classification.verdict` for each trace: `spread` is `ambiguous`,
+`clustered` is `violation`. See the [complete expected JSON](observed-demo.json).
+A violation means **at least one** interval was too short, not necessarily
+that you can identify which one.
+
 Take two callback traces, in milliseconds. Give each printed timestamp a
 closed ±0.5 ms error bound, and ask for a minimum gap of exactly 100/3 ms.
 
@@ -13,6 +29,14 @@ closed ±0.5 ms error bound, and ask for a minimum gap of exactly 100/3 ms.
 Averages and histograms tie. A check of each pair in isolation accepts both.
 Using the printed numbers as exact timestamps would flag both. The global
 check instead returns a shortest conflicting span you can verify directly.
+
+## Check your own timestamps
+
+Replace the numbers after `100/3` with **absolute callback timestamps**
+in milliseconds from a single clock, in collection order. Do not feed in
+inter-frame durations. Replace `.5` with your justified absolute error
+bound and `100/3` with your required minimum gap in ms. Use 1000 / Hz only
+when your cap is a hard spacing rule, not an average-rate target.
 
 ```sh
 python3 -B trace.py --error-ms .5 --min-gap-ms 100/3 1000 1033 1067 1100 1133 1167 1200
