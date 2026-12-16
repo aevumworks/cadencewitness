@@ -86,15 +86,60 @@ def envelope(timestamps, uncertainty):
         raise ValueError("uncertainty must be nonnegative")
     return [(t-delta,t+delta) for t in map(rational,timestamps)]
 
+def sensitivity(timestamps, minimum):
+    """Exact common absolute-error thresholds, without estimating clock error.
+
+    The guarantee distinguishes no nonnegative radius, all consistent
+    radii, and a finite inclusive radius.
+    """
+    centers = tuple(map(rational, timestamps))
+    minimum = rational(minimum)
+    if minimum < 0:
+        raise ValueError("minimum must be nonnegative")
+
+    def needed(gap):
+        radius = Fraction(0)
+        peak = None
+        endpoint = None
+        certificate = None
+        for i, center in enumerate(centers):
+            offset = center - i * gap
+            if peak is None or offset > peak:
+                peak, endpoint = offset, i
+            else:
+                candidate = (peak - offset) / 2
+                if candidate > radius:
+                    radius, certificate = candidate, (endpoint, i)
+        return radius, certificate
+
+    consistent, ordering_span = needed(Fraction(0))
+    possible, required_span = needed(minimum)
+    guarantee = {"kind": "all_consistent"}
+    if minimum and len(centers) > 1:
+        radius = (min(b-a for a,b in zip(centers, centers[1:])) - minimum) / 2
+        guarantee = ({"kind": "none"} if radius < 0 else
+                     {"kind": "bounded", "through_ms": radius})
+    return dict(consistent_from_ms=consistent,
+                compliant_possible_from_ms=possible,
+                compliant_guarantee=guarantee,
+                ordering_span=ordering_span,
+                required_span=required_span)
+
 def main():
     import argparse,json
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("timestamps",nargs="+",help="observed callback times, in milliseconds")
-    cli.add_argument("--error-ms",required=True,help="maximum absolute timestamp error")
+    mode=cli.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--error-ms",help="maximum absolute timestamp error")
+    mode.add_argument("--sensitivity",action="store_true",
+                      help="report exact error thresholds instead of one verdict")
     cli.add_argument("--min-gap-ms",required=True,help="required gap, decimal or exact fraction")
     a=cli.parse_args()
     try:
-        result=classify(envelope(a.timestamps,a.error_ms),a.min_gap_ms)
+        if a.sensitivity:
+            result=sensitivity(a.timestamps,a.min_gap_ms)
+        else:
+            result=classify(envelope(a.timestamps,a.error_ms),a.min_gap_ms)
     except (ValueError,ZeroDivisionError) as e:
         cli.error(str(e))
     print(json.dumps(result,default=str,indent=2,sort_keys=True))

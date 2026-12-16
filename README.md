@@ -45,6 +45,29 @@ python3 -B schedule_grid.py --refresh 60 --cap 24 --intervals 24
 python3 -B -m unittest -q
 ```
 
+## When the clock error is unknown
+
+Use `--sensitivity` instead of `--error-ms` to see exactly where the
+verdict changes as the common error bound grows:
+
+```sh
+python3 -B trace.py --sensitivity --min-gap-ms 100/3 1000 1033 1066 1099 1132 1166 1200
+```
+
+This prints `consistent_from_ms: "0"` and
+`compliant_possible_from_ms: "2/3"`. An independently justified bound
+smaller than 2/3 ms proves a short gap for this trace; exactly at 2/3 ms,
+a compliant reconstruction already fits because the intervals are closed.
+`required_span` identifies the zero-based endpoint pair setting that threshold.
+
+Below `consistent_from_ms` the samples cannot even describe a nondecreasing
+trace; do not label that range as a cadence violation. At or above
+`compliant_possible_from_ms`, `compliant_guarantee` says whether all
+reconstructions are compliant: `bounded` includes its endpoint, `none`
+means a short-gap reconstruction is always possible in that range, and
+`all_consistent` covers a zero minimum or fewer than two callbacks.
+The command does **not** estimate actual measurement error from the trace.
+
 ## What this answers
 
 * **Inconsistent:** no nondecreasing actual trace fits the supplied bounds.
