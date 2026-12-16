@@ -138,6 +138,17 @@ The restart makes successive certificates edge-disjoint. Backtrack with
 the saved maxima to produce a feasible sequence. Contradictory interval
 order is reported separately. See [proof and synthetic replay](UPPER-GAP.md).
 
+## When both a minimum and maximum are required
+
+The [two-sided solver and proof](BAND.md) shows that the independently
+minimal short and long counts can be attained **in the same trace** under
+the independent-window model. It constructs that trace rather than just
+adding separate statistics.
+
+```sh
+python3 -B band.py --error-ms .5 --min-gap-ms 2 --max-gap-ms 3 .5 .5 9.5 12.5
+```
+
 ## What this answers
 
 * **Inconsistent:** no nondecreasing actual trace fits the supplied bounds.
