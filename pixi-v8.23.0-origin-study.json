@@ -1,0 +1,107 @@
+[
+  {
+    "origin": 1000,
+    "cap": 30,
+    "number": {
+      "callbacks": 1789,
+      "gap_frames": {
+        "2": 1765,
+        "3": 23
+      }
+    },
+    "exact": {
+      "callbacks": 1800,
+      "gap_frames": {
+        "2": 1799
+      }
+    }
+  },
+  {
+    "origin": 1000,
+    "cap": 24,
+    "number": {
+      "callbacks": 1424,
+      "gap_frames": {
+        "2": 670,
+        "3": 753
+      }
+    },
+    "exact": {
+      "callbacks": 1424,
+      "gap_frames": {
+        "2": 670,
+        "3": 753
+      }
+    }
+  },
+  {
+    "origin": 16384,
+    "cap": 30,
+    "number": {
+      "callbacks": 1791,
+      "gap_frames": {
+        "2": 1771,
+        "3": 19
+      }
+    },
+    "exact": {
+      "callbacks": 1800,
+      "gap_frames": {
+        "2": 1799
+      }
+    }
+  },
+  {
+    "origin": 16384,
+    "cap": 24,
+    "number": {
+      "callbacks": 1424,
+      "gap_frames": {
+        "2": 670,
+        "3": 753
+      }
+    },
+    "exact": {
+      "callbacks": 1424,
+      "gap_frames": {
+        "2": 670,
+        "3": 753
+      }
+    }
+  },
+  {
+    "origin": 1000000,
+    "cap": 30,
+    "number": {
+      "callbacks": 1786,
+      "gap_frames": {
+        "2": 1756,
+        "3": 29
+      }
+    },
+    "exact": {
+      "callbacks": 1800,
+      "gap_frames": {
+        "2": 1799
+      }
+    }
+  },
+  {
+    "origin": 1000000,
+    "cap": 24,
+    "number": {
+      "callbacks": 1424,
+      "gap_frames": {
+        "2": 670,
+        "3": 753
+      }
+    },
+    "exact": {
+      "callbacks": 1424,
+      "gap_frames": {
+        "2": 670,
+        "3": 753
+      }
+    }
+  }
+]

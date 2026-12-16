@@ -1,4 +1,4 @@
-// Node v24.24.0: node --experimental-transform-types replay-pixi.mjs /path/to/pixi.js 30 [--trace] [--alternate-grid]
+// Node v24.24.0: node --experimental-transform-types replay-pixi.mjs /path/to/pixi.js 30 [--trace] [--alternate-grid] [--origin-study]
 // Offline. Only these three production files are needed, under src/ticker/ in the given checkout.
 // https://github.com/pixijs/pixijs/issues/12440
 import { createHash } from 'node:crypto';
@@ -6,13 +6,15 @@ import { readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { originStudy } from './replay-origin.mjs';
 
 const commit = '1e707686d00a2a8cd6432b047e56034fc7e7a909'; // v8.23.0
 const [root, cap = '30', ...flags] = process.argv.slice(2);
 if (!root || !['30', '24'].includes(cap) ||
-    flags.some(flag => !['--trace', '--alternate-grid'].includes(flag)) ||
-    new Set(flags).size !== flags.length) {
-    throw new Error('Expected a checkout path, 30 or 24, and optional --trace and --alternate-grid.');
+    flags.some(flag => !['--trace', '--alternate-grid', '--origin-study'].includes(flag)) ||
+    new Set(flags).size !== flags.length ||
+    (flags.includes('--origin-study') && (cap !== '30' || flags.length !== 1))) {
+    throw new Error('Expected a checkout path, 30 or 24, and optional --trace and --alternate-grid, or 30 --origin-study on its own.');
 }
 const sha256 = {
     'Ticker.ts': 'a032a08ee56cc0762ab56ae52ad19a0dc0837a5a3cfaa947b59f0cbfc0fca30a',
@@ -33,6 +35,10 @@ registerHooks({
     },
 });
 const { Ticker } = await import(pathToFileURL(resolve(folder, 'Ticker.ts')).href);
+if (flags.includes('--origin-study')) {
+    console.log(JSON.stringify(originStudy(Ticker), null, 2));
+    process.exit(0);
+}
 const ticker = new Ticker();
 const frames = [], step = 1000 / 60;
 // Pin the evaluation order. The alternate expression is equal over real

@@ -206,3 +206,27 @@ replay prints the digest even without `--trace`; with `--trace`, the
 Python analyzer recomputes it and rejects a mismatch. It fingerprints
 the ordered callback observations, not the full input clock or a
 browser run.
+
+### Changing only the clock origin can change late-wait counts
+
+The harness can translate the synthetic clock and both initial ticker time
+fields together, preserving the modeled starting phase. It compares the
+unchanged pinned Ticker class with a separate exact 1/3 ms recurrence that
+keeps the integer truncation and remainder rule:
+
+```sh
+node --experimental-transform-types replay-pixi.mjs /tmp/pixi-8.23.0 30 --origin-study |
+  diff -u pixi-v8.23.0-origin-study.json -
+```
+
+At 30 Hz, the production Number path gives 23, 19 and 29 three-refresh
+waits at origins of 1,000 ms, 16,384 ms and 1,000,000 ms. The exact
+recurrence gives all 1,800 callbacks and zero three-refresh waits at
+each origin. At 24 Hz, both paths yield 1,424 callbacks and the same
+interval histogram at the tested origins: 670 two-refresh and 753
+three-refresh waits, which are the expected tradeoff for that comparison,
+not a count of dropped displayed frames.
+
+This isolates finite-precision arithmetic in this **ideal-grid replay**.
+The control is not a proposed patch, real device measurement, or evidence
+that the actual initial time fields should be changed in an application.
