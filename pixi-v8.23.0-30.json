@@ -11,7 +11,9 @@
     "34": 588,
     "50": 23
   },
+  "grid_formula": "1000 + i * (1000 / 60)",
   "max_fps": 30,
+  "ordered_trace_sha256": "7bc899763d527e103261c45f983e22a2cc873449b25e240ffd45a593bdf4d6ca",
   "rounded_closed_half_ms_verdict": "ambiguous",
   "synthetic_hz": 60,
   "updates": 3600

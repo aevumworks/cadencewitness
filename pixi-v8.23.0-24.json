@@ -11,7 +11,9 @@
     "34": 223,
     "50": 753
   },
+  "grid_formula": "1000 + i * (1000 / 60)",
   "max_fps": 24,
+  "ordered_trace_sha256": "c1148f6b9830357720714cea95b3019ae749a1679ab32281b6992dfab350ac80",
   "rounded_certificate": {
     "available": "34",
     "end_index": 1,

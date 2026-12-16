@@ -116,3 +116,32 @@ certificate covers one gap: even allowing rounding, 34 ms cannot reach
 schedule, not a browser timing measurement or a claim about the API's
 promise at either cap. It shows why late/missing callbacks and early
 callbacks must be reported separately.
+
+### Same counts are not the same replay
+
+The baseline feeds `1000 + i * (1000 / 60)` to the ticker, evaluating
+`1000 / 60` first. A negative control feeds `(60 + i) * 1000 / 60`.
+The expressions are algebraically equal, but JavaScript evaluates their
+intermediate operations with floating-point rounding.
+
+```sh
+node --experimental-transform-types replay-pixi.mjs /tmp/pixi-8.23.0 30 --trace --alternate-grid |
+  python3 -B analyze_pixi.py | diff -u pixi-v8.23.0-30-alternate-grid.json -
+```
+
+Both 30 Hz runs give 1,789 callbacks, the same frame-gap and rounded-ms
+histograms, and the same verdicts. Yet **97 of 1,789 callback positions
+in the ordered reports give different frame indices**. Each run has 23
+three-refresh gaps, and none starts on the same frame in both runs.
+The `grid_formula` field records the actual timestamp expression, and
+the `ordered_trace_sha256` fields differ. This is evidence that totals
+cannot establish replay equivalence, not that either grid is a better
+model of a browser.
+
+The digest is SHA-256 over the ASCII line `cadencewitness-trace-v1`
+followed by one line per callback: `frame_index,rounded_ms` in decimal
+with no spaces. Every line, including the last one, ends with LF. The
+replay prints the digest even without `--trace`; with `--trace`, the
+Python analyzer recomputes it and rejects a mismatch. It fingerprints
+the ordered callback observations, not the full input clock or a
+browser run.
