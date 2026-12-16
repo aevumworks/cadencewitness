@@ -45,6 +45,20 @@ python3 -B schedule_grid.py --refresh 60 --cap 24 --intervals 24
 python3 -B -m unittest -q
 ```
 
+### For longer captures, use a file or a pipe
+
+Save one absolute timestamp per line in UTF-8, keeping order and repeated
+values. Avoid headers, blank lines, and relative durations. Do not split a
+capture into separate commands; a conflict can cross the split.
+
+```sh
+python3 -B trace.py --sensitivity --min-gap-ms 100/3 --input timestamps.txt
+python3 -B trace.py --error-ms .5 --min-gap-ms 100/3 --count-short 2 --input - < timestamps.txt
+```
+
+`--input -` reads standard input. Choose either file/stdin or positional
+timestamps. The tool reads the whole capture before classifying it.
+
 ## When the clock error is unknown
 
 Use `--sensitivity` instead of `--error-ms` to see exactly where the

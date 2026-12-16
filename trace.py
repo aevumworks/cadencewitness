@@ -185,10 +185,26 @@ def minimum_short_gaps(bounds, minimum, max_short=8):
     return {"status": "exact", "minimum_short_gaps": count,
             "witness": witness, "short_gap_indices": short}
 
+def read_timestamps(lines):
+    """Read one exact timestamp per line, in collection order."""
+    stamps = []
+    for n, line in enumerate(lines, 1):
+        if n == 1:
+            line = line.removeprefix("\ufeff")
+        try:
+            stamps.append(rational(line.strip()))
+        except (ValueError, ZeroDivisionError) as e:
+            raise ValueError(f"invalid timestamp on input line {n}") from e
+    if not stamps:
+        raise ValueError("input must contain at least one timestamp")
+    return stamps
+
 def main():
-    import argparse,json
+    import argparse,json,sys
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("timestamps",nargs="+",help="observed callback times, in milliseconds")
+    cli.add_argument("timestamps",nargs="*",help="observed callback times, in milliseconds")
+    cli.add_argument("--input",metavar="PATH",
+                     help="read one timestamp per line from a UTF-8 file, or - for stdin")
     mode=cli.add_mutually_exclusive_group(required=True)
     mode.add_argument("--error-ms",help="maximum absolute timestamp error")
     mode.add_argument("--sensitivity",action="store_true",
@@ -197,18 +213,29 @@ def main():
     cli.add_argument("--count-short",type=int,metavar="BUDGET",
                      help="with --error-ms, find the minimum count through this budget")
     a=cli.parse_args()
+    if a.input is not None and a.timestamps:
+        cli.error("use positional timestamps or --input, not both")
+    if a.input is None and not a.timestamps:
+        cli.error("supply positional timestamps or --input")
     try:
+        stamps = a.timestamps
+        if a.input == "-":
+            sys.stdin.reconfigure(encoding="utf-8")
+            stamps = read_timestamps(sys.stdin)
+        elif a.input is not None:
+            with open(a.input, encoding="utf-8") as stream:
+                stamps = read_timestamps(stream)
         if a.sensitivity:
             if a.count_short is not None:
                 cli.error("--count-short requires --error-ms")
-            result=sensitivity(a.timestamps,a.min_gap_ms)
+            result=sensitivity(stamps,a.min_gap_ms)
         else:
-            bounds=envelope(a.timestamps,a.error_ms)
+            bounds=envelope(stamps,a.error_ms)
             if a.count_short is not None:
                 result=minimum_short_gaps(bounds,a.min_gap_ms,a.count_short)
             else:
                 result=classify(bounds,a.min_gap_ms)
-    except (ValueError,ZeroDivisionError) as e:
+    except (OSError,ValueError,ZeroDivisionError) as e:
         cli.error(str(e))
     print(json.dumps(result,default=str,indent=2,sort_keys=True))
 
