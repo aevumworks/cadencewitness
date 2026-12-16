@@ -106,6 +106,38 @@ appends the clustered block to itself. Appending the spread block instead
 keeps the same mean, duration, histogram and error threshold, but reduces the
 unavoidable short-gap count from two to one.
 
+## How often must a gap exceed an upper bound?
+
+Use `--max-gap-ms` when you want a hard deadline between consecutive
+callbacks, not when setting a maximum average FPS. The command computes the
+exact fewest gaps strictly **greater** than your bound, with no search budget.
+It returns both a feasible reconstruction and edge-disjoint spans that each
+require at least one long gap.
+
+```sh
+python3 -B trace.py --error-ms .5 --max-gap-ms 100/3 1000 1034 1068 1101 1134 1167 1200 1234 1267 1301 1334 1367 1400
+python3 -B trace.py --error-ms .5 --max-gap-ms 100/3 1000 1034 1068 1101 1134 1167 1200 1234 1268 1301 1334 1367 1400
+```
+
+Only one timestamp differs, by 1 ms. Both synthetic traces average 30 Hz, have
+four printed gaps of 34 ms and eight of 33 ms, and pass every upper-gap check
+in isolation. The exact minimum is nevertheless **one vs. two**. In the
+second trace, spans [0,2] and [6,8] each have at least 67 ms of elapsed time,
+but two compliant gaps allow at most 66⅔ ms. The spans share no edges; the
+returned witness attains their count. Witness gap indices can change with
+another reconstruction. Zero means a compliant reconstruction is possible,
+not that all compatible reconstructions are compliant.
+
+To see why the scan works, maintain the reachable prefix minimum (the
+largest lower bound so far) and maximum (the lesser of the current upper
+bound and the last maximum plus the threshold). If the prefix minimum cannot
+be reached, spend one long gap and restart the maximum at this sample's
+upper bound. The earlier upper bound that supplies the limiting maximum
+and the current lower bound certify a mandatory long gap between them.
+The restart makes successive certificates edge-disjoint. Backtrack with
+the saved maxima to produce a feasible sequence. Contradictory interval
+order is reported separately. See [proof and synthetic replay](UPPER-GAP.md).
+
 ## What this answers
 
 * **Inconsistent:** no nondecreasing actual trace fits the supplied bounds.
@@ -143,8 +175,8 @@ silently assumed. Browser high-resolution timers may apply implementation
 dependent [coarsening](https://www.w3.org/TR/hr-time-3/#dfn-coarsen-time).
 Printed precision does not establish actual error.
 
-This tool checks a minimum gap, not missing frames, display presentation,
-GPU latency, or whether a product's intended promise was a hard minimum.
+This tool checks callback spacing, not missing frames, display presentation,
+GPU latency, or whether a product intended any hard spacing promise.
 [PixiJS #12440](https://github.com/pixijs/pixijs/issues/12440) is a practical
 example of maintainers measuring irregular callback spacing. That report
 focuses on long gaps; the project does not claim to diagnose that failure

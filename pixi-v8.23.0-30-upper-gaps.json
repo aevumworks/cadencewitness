@@ -1,0 +1,34 @@
+{
+  "callbacks": 1789,
+  "envelopes": [
+    {
+      "error_ms": "1/2",
+      "individually_certain": 23,
+      "minimum_long_gaps": 23
+    },
+    {
+      "error_ms": "9",
+      "individually_certain": 0,
+      "minimum_long_gaps": 11
+    },
+    {
+      "error_ms": "17",
+      "individually_certain": 0,
+      "minimum_long_gaps": 7
+    },
+    {
+      "error_ms": "26",
+      "individually_certain": 0,
+      "minimum_long_gaps": 5
+    },
+    {
+      "error_ms": "34",
+      "individually_certain": 0,
+      "minimum_long_gaps": 4
+    }
+  ],
+  "gaps": 1788,
+  "max_gap_ms": "100/3",
+  "ordered_trace_sha256": "7bc899763d527e103261c45f983e22a2cc873449b25e240ffd45a593bdf4d6ca",
+  "rounded_gaps_over_threshold": 611
+}

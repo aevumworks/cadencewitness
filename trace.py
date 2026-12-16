@@ -185,6 +185,50 @@ def minimum_short_gaps(bounds, minimum, max_short=8):
     return {"status": "exact", "minimum_short_gaps": count,
             "witness": witness, "short_gap_indices": short}
 
+def minimum_long_gaps(bounds, maximum):
+    """Exactly minimize gaps strictly greater than maximum, in linear scans.
+
+    A nondecreasing reconstruction provides the upper bound. Disjoint
+    sample spans each forcing a long gap certify the matching lower bound.
+    Indices are zero-based, and a span covers the edges start..end-1.
+    """
+    maximum = rational(maximum)
+    if maximum < 0:
+        raise ValueError("maximum must be nonnegative")
+    bounds = tuple((rational(lo), rational(hi)) for lo, hi in bounds)
+    if any(lo > hi for lo, hi in bounds):
+        raise ValueError("lower bounds must not exceed upper bounds")
+    maxima = []
+    certificates = []
+    if bounds:
+        floor, top = bounds[0]
+        start = 0
+        maxima.append(top)
+        for i, (lo, hi) in enumerate(bounds[1:], 1):
+            floor = max(floor, lo)
+            if floor > hi:
+                return {"status": "inconsistent"}
+            step = top + maximum
+            if step < floor:
+                # Its previous prefix maximum was achievable. No allowed
+                # incoming edge reaches this window, so spend one gap here.
+                certificates.append(dict(start_index=start, end_index=i,
+                    necessary=lo-bounds[start][1], allowed=(i-start)*maximum))
+                start, top = i, hi
+            elif hi <= step:
+                start, top = i, hi
+            else:
+                top = step
+            maxima.append(top)
+
+        # Backtrack a feasible prefix endpoint; taking the maximum allowed
+        # by the next value preserves bounds and all retained gap caps.
+        for i in range(len(maxima)-2, -1, -1):
+            maxima[i] = min(maxima[i], maxima[i+1])
+    long = [i for i, (a, b) in enumerate(zip(maxima, maxima[1:])) if b-a > maximum]
+    return dict(status="exact", minimum_long_gaps=len(certificates),
+                witness=maxima, long_gap_indices=long, certificates=certificates)
+
 def read_timestamps(lines):
     """Read one exact timestamp per line, in collection order."""
     stamps = []
@@ -209,10 +253,14 @@ def main():
     mode.add_argument("--error-ms",help="maximum absolute timestamp error")
     mode.add_argument("--sensitivity",action="store_true",
                       help="report exact error thresholds instead of one verdict")
-    cli.add_argument("--min-gap-ms",required=True,help="required gap, decimal or exact fraction")
+    gap=cli.add_mutually_exclusive_group(required=True)
+    gap.add_argument("--min-gap-ms",help="required minimum gap, decimal or exact fraction")
+    gap.add_argument("--max-gap-ms",help="count unavoidable gaps above this threshold exactly")
     cli.add_argument("--count-short",type=int,metavar="BUDGET",
                      help="with --error-ms, find the minimum count through this budget")
     a=cli.parse_args()
+    if a.max_gap_ms is not None and (a.sensitivity or a.count_short is not None):
+        cli.error("--max-gap-ms requires --error-ms and cannot be used with --count-short")
     if a.input is not None and a.timestamps:
         cli.error("use positional timestamps or --input, not both")
     if a.input is None and not a.timestamps:
@@ -231,7 +279,9 @@ def main():
             result=sensitivity(stamps,a.min_gap_ms)
         else:
             bounds=envelope(stamps,a.error_ms)
-            if a.count_short is not None:
+            if a.max_gap_ms is not None:
+                result=minimum_long_gaps(bounds,a.max_gap_ms)
+            elif a.count_short is not None:
                 result=minimum_short_gaps(bounds,a.min_gap_ms,a.count_short)
             else:
                 result=classify(bounds,a.min_gap_ms)
