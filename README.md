@@ -1,2 +1,94 @@
-# cadencewitness
-Prove when rounded timestamps rule out a frame-spacing promise.
+# CadenceWitness
+
+**Same 30 Hz average. Same six gaps. Only one ordering proves a hard-spacing violation.**
+
+Take two callback traces, in milliseconds. Give each printed timestamp a
+closed ±0.5 ms error bound, and ask for a minimum gap of exactly 100/3 ms.
+
+| Trace | Observed gaps | Result |
+| --- | --- | --- |
+| 1000, 1033, 1067, 1100, 1133, 1167, 1200 | 33, 34, 33, 33, 34, 33 | **Ambiguous:** a true 30 Hz sequence fits. A violating sequence fits too. |
+| 1000, 1033, 1066, 1099, 1132, 1166, 1200 | 33, 33, 33, 33, 34, 34 | **Violation:** the first four gaps need 133⅓ ms, but their endpoints allow at most 133 ms. |
+
+Averages and histograms tie. A check of each pair in isolation accepts both.
+Using the printed numbers as exact timestamps would flag both. The global
+check instead returns a shortest conflicting span you can verify directly.
+
+```sh
+python3 -B trace.py --error-ms .5 --min-gap-ms 100/3 1000 1033 1067 1100 1133 1167 1200
+python3 -B trace.py --error-ms .5 --min-gap-ms 100/3 1000 1033 1066 1099 1132 1166 1200
+python3 -B schedule_grid.py --refresh 60 --cap 24 --intervals 24
+python3 -B -m unittest -q
+```
+
+## What this answers
+
+* **Inconsistent:** no nondecreasing actual trace fits the supplied bounds.
+* **Violation:** ordering is possible, but every valid reconstruction has
+  a gap shorter than requested. The certificate gives the earliest-tied
+  shortest conflicting sample span (zero-based indices).
+* **Ambiguous:** one compliant reconstruction and one violating reconstruction
+  both fit. The tool returns both as independently checkable exact fractions.
+* **Compliant:** every valid reconstruction meets the minimum. Zero or one
+  callbacks have no gaps and are vacuously compliant, not evidence of good cadence.
+
+For interval `[L_i,U_i]` and required spacing `T`, the earliest possible
+compliant time is the larger of `L_i` and `E_(i-1)+T`. If it exceeds `U_i`,
+some `L_j + (i-j)T > U_i` explains the failure. A monotone deque finds the
+shortest certificate in linear scans with exact rational arithmetic.
+This is a one-dimensional specialization of [temporal constraint
+networks](https://doi.org/10.1016/0004-3702(91)90006-6), not a new general
+reasoning algorithm.
+
+On a *simulated* exactly periodic 60 Hz scheduler, strictly waiting at least
+1/24 s forces at least three refresh intervals between callbacks (20 Hz).
+Alternating two and three refresh intervals gets the desired 24 Hz on average
+but necessarily has some gaps shorter than 1/24 s. This is an independent
+model to help identify which promise a cap is actually meant to make.
+
+## Use and limits
+
+Record timestamps at callback entry (not frame IDs or rAF-supplied planned
+time), preserve source order, and state a justified error envelope and clock
+domain. The CLI uses a common absolute error; the Python API accepts per-sample
+bounds. The model is nondecreasing, single-clock, and allows any timestamp
+assignment inside independent closed error boxes; correlated bounds or
+different quantizer tie rules can strengthen the conclusion, not be
+silently assumed. Browser high-resolution timers may apply implementation
+dependent [coarsening](https://www.w3.org/TR/hr-time-3/#dfn-coarsen-time).
+Printed precision does not establish actual error.
+
+This tool checks a minimum gap, not missing frames, display presentation,
+GPU latency, or whether a product's intended promise was a hard minimum.
+[PixiJS #12440](https://github.com/pixijs/pixijs/issues/12440) is a practical
+example of maintainers measuring irregular callback spacing. That report
+focuses on long gaps; the project does not claim to diagnose that failure
+from the short-gap result, and neither of the two table traces comes from PixiJS.
+
+## Replaying production ticker code with a synthetic clock
+
+We also ran the pinned [PixiJS v8.23.0 Ticker](https://github.com/pixijs/pixijs/blob/1e707686d00a2a8cd6432b047e56034fc7e7a909/src/ticker/Ticker.ts)
+with 3,600 explicitly supplied ideal 60 Hz updates. The harness checks the
+three upstream source hashes and resolves extensionless imports; it does not
+rewrite or bundle the upstream implementation. Run with Node 24.24.0,
+Python 3, and an existing upstream checkout:
+
+```sh
+git clone --depth 1 --branch v8.23.0 https://github.com/pixijs/pixijs.git /tmp/pixi-8.23.0
+for cap in 30 24; do
+  node --experimental-transform-types replay-pixi.mjs /tmp/pixi-8.23.0 "$cap" --trace |
+    python3 -B analyze_pixi.py | diff -u "pixi-v8.23.0-$cap.json" -
+done
+```
+
+At the 30 Hz cap, **1,789 callbacks** reproduce the issue reporter's
+count, with **23 three-refresh waits**. None of the ideal-grid gaps is below
+1/30 s, though **1,177** rounded printed gaps look short (33 ms).
+The rounded trace is ambiguous, correctly avoiding a false accusation.
+At the 24 Hz setting, **670 two-refresh gaps** are strictly too short
+*if* the desired contract is a hard 1/24 s minimum. The shortest
+certificate covers one gap: even allowing rounding, 34 ms cannot reach
+41⅔ ms. This is an external implementation replay on a synthetic
+schedule, not a browser timing measurement or a claim about the API's
+promise at either cap. It shows why late/missing callbacks and early
+callbacks must be reported separately.

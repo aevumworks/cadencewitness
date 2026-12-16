@@ -1,0 +1,18 @@
+{
+  "callbacks": 1789,
+  "commit": "1e707686d00a2a8cd6432b047e56034fc7e7a909",
+  "exact_ideal_grid_verdict": "compliant",
+  "gap_frames": {
+    "2": 1765,
+    "3": 23
+  },
+  "gap_rounded_ms": {
+    "33": 1177,
+    "34": 588,
+    "50": 23
+  },
+  "max_fps": 30,
+  "rounded_closed_half_ms_verdict": "ambiguous",
+  "synthetic_hz": 60,
+  "updates": 3600
+}

@@ -1,0 +1,24 @@
+{
+  "callbacks": 1424,
+  "commit": "1e707686d00a2a8cd6432b047e56034fc7e7a909",
+  "exact_ideal_grid_verdict": "violation",
+  "gap_frames": {
+    "2": 670,
+    "3": 753
+  },
+  "gap_rounded_ms": {
+    "33": 447,
+    "34": 223,
+    "50": 753
+  },
+  "max_fps": 24,
+  "rounded_certificate": {
+    "available": "34",
+    "end_index": 1,
+    "required": "125/3",
+    "start_index": 0
+  },
+  "rounded_closed_half_ms_verdict": "violation",
+  "synthetic_hz": 60,
+  "updates": 3600
+}

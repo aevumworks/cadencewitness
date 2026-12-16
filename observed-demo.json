@@ -1,0 +1,66 @@
+{
+  "clustered": {
+    "classification": {
+      "certificate": {
+        "available": "133",
+        "end_index": 4,
+        "required": "400/3",
+        "start_index": 0
+      },
+      "pairwise_possible": true,
+      "verdict": "violation"
+    },
+    "gap_histogram_ms": {
+      "33": 4,
+      "34": 2
+    },
+    "observed_endpoint_rate_hz": "30",
+    "reported_ms": [
+      1000,
+      1033,
+      1066,
+      1099,
+      1132,
+      1166,
+      1200
+    ]
+  },
+  "spread": {
+    "classification": {
+      "compliant_witness": [
+        "1999/2",
+        "6197/6",
+        "2133/2",
+        "6599/6",
+        "6799/6",
+        "2333/2",
+        "7199/6"
+      ],
+      "short_gap_index": 0,
+      "verdict": "ambiguous",
+      "violating_witness": [
+        "2001/2",
+        "2065/2",
+        "2135/2",
+        "2201/2",
+        "2267/2",
+        "2335/2",
+        "2401/2"
+      ]
+    },
+    "gap_histogram_ms": {
+      "33": 4,
+      "34": 2
+    },
+    "observed_endpoint_rate_hz": "30",
+    "reported_ms": [
+      1000,
+      1033,
+      1067,
+      1100,
+      1133,
+      1167,
+      1200
+    ]
+  }
+}
