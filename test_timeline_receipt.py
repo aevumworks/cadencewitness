@@ -7,7 +7,8 @@ import subprocess
 import sys
 import tempfile
 
-from timeline_receipt import compare, require_duration, stream_duration
+from timeline_receipt import (compare, require_duration, stream_duration,
+                              require_geometry, stream_geometry)
 
 
 class TimelineReceiptTests(unittest.TestCase):
@@ -101,4 +102,48 @@ class ActualDurationTests(unittest.TestCase):
             self.assertEqual(result["candidate_stream_duration_ms"],"900")
             self.assertTrue(result["same_exact_pts"])
             self.assertTrue(result["same_decoded_frame_sequence"])
+            self.assertFalse(result["matched"])
+
+
+class ReportedGeometryTests(unittest.TestCase):
+    def test_rational_aspect_comparison_and_missing_evidence(self):
+        def geom(sar):
+            return stream_geometry({"streams":[{"width":160,"height":90,"sample_aspect_ratio":sar}]})
+        a,b=geom("1:1"),geom("6:8")
+        self.assertEqual(a["derived_aspect_ratio_before_rotation"],"16/9")
+        self.assertEqual(b["derived_aspect_ratio_before_rotation"],"4/3")
+        self.assertEqual(b,geom("3:4"))
+        self.assertFalse(require_geometry({"matched":True},a,b)["matched"])
+        self.assertFalse(require_geometry({"matched":False},a,a)["matched"])
+        for invalid in (None,"N/A","0:1","1:0","1/1",1):
+            with self.assertRaises(ValueError):
+                geom(invalid)
+
+
+@unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg tools not installed")
+class ActualGeometryTests(unittest.TestCase):
+    def test_same_frames_pts_and_duration_different_reported_sar(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            before, after = root / "a.mp4", root / "b.mp4"
+            subprocess.run(["ffmpeg","-v","error","-f","lavfi","-i",
+                            "testsrc2=size=160x90:rate=30:duration=0.4","-an",
+                            "-c:v","mpeg4","-bf","0","-video_track_timescale","30000",str(before)],
+                           check=True,capture_output=True)
+            subprocess.run(["ffmpeg","-v","warning","-i",str(before),"-c","copy",
+                            "-aspect","4:3",str(after)],check=True,capture_output=True)
+            command=[sys.executable,str(Path(__file__).with_name("timeline_receipt.py")),
+                     "--require-stream-duration"]
+            baseline=subprocess.run(command+[str(before),str(after)],check=True,
+                                    capture_output=True,text=True)
+            self.assertTrue(json.loads(baseline.stdout)["matched"])
+            strict=subprocess.run(command+["--require-reported-geometry",str(before),str(after)],
+                                  capture_output=True,text=True)
+            self.assertEqual(strict.returncode,1,strict.stderr)
+            result=json.loads(strict.stdout)
+            self.assertEqual(result["reference_reported_geometry"]["sample_aspect_ratio"],"1")
+            self.assertEqual(result["candidate_reported_geometry"]["sample_aspect_ratio"],"3/4")
+            self.assertTrue(result["same_exact_pts"])
+            self.assertTrue(result["same_decoded_frame_sequence"])
+            self.assertTrue(result["same_reported_stream_duration"])
             self.assertFalse(result["matched"])

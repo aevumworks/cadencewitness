@@ -465,3 +465,32 @@ reference, but the reported stream duration increased from 2,000 ms to
 rejected the changed duration. This is a deliberate metadata change,
 not an FFmpeg bug, dropped-frame claim or quality judgment. The test
 suite includes a smaller reproduction using the built-in MPEG-4 encoder.
+
+### Compare reported pixel geometry too
+
+A delivery may preserve exact decoded sample bytes, frame PTS and reported
+stream duration yet change the display-aspect metadata. The opt-in mode
+
+```sh
+python timeline_receipt.py --require-stream-duration --require-reported-geometry approved.mp4 candidate.mp4
+```
+
+also compares the selected video stream's width, height and positive
+sample aspect ratio (SAR) as exact rationals. It reports the derived
+width × SAR / height ratio before rotation. Missing/invalid geometry
+makes the requested check unavailable (exit 2). Either optional check
+can be selected independently; the default frame/PTS comparison is unchanged.
+
+Actual FFmpeg 7.1.6 controlled silent MPEG-4 MP4 experiment: a
+160 × 90, 30-frame, one-second reference had SAR 1:1 and display ratio
+16:9. A stream-copy remux with `-aspect 4:3` changed reported SAR to 3:4
+and display ratio to 4:3, with all decoded frame hashes, PTS and reported
+duration unchanged. FFmpeg warned that overriding aspect ratio with
+stream copy may produce invalid files; this was a negative control,
+not a recommended encoding workflow. The previous receipt matched,
+while the optional geometry receipt rejects the changed metadata.
+
+This is a comparison of the **reported stream fields**, not a rendering
+test and not a complete display-shape audit. It does not account for
+rotation matrices, crop/clean-aperture metadata, variable per-frame
+geometry, player scaling, color metadata or visual quality.

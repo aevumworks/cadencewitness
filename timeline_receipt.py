@@ -91,18 +91,61 @@ def require_duration(result, before, after):
             "same_reported_stream_duration": before == after,
             "matched": result["matched"] and before == after}
 
+
+def stream_geometry(data):
+    """Extract reported pixel dimensions and sample aspect ratio, without rotating."""
+    streams = data.get("streams", [])
+    if len(streams) != 1:
+        raise ValueError("expected exactly one selected video stream")
+    stream = streams[0]
+    width = integer(stream.get("width"), "video width")
+    height = integer(stream.get("height"), "video height")
+    sar = stream.get("sample_aspect_ratio")
+    if not isinstance(sar, str) or not re.fullmatch(r"[0-9]+:[0-9]+", sar):
+        raise ValueError("missing or invalid reported sample aspect ratio")
+    num, den = map(int, sar.split(":"))
+    if min(width, height, num, den) <= 0:
+        raise ValueError("nonpositive reported video geometry")
+    ratio = Fraction(num, den)
+    return {"width": width, "height": height, "sample_aspect_ratio": str(ratio),
+            "derived_aspect_ratio_before_rotation": str(Fraction(width, height) * ratio)}
+
+
+def read_stream_geometry(path, ordinal=0):
+    if not path.is_file():
+        raise ValueError("expected an existing local media file")
+    raw = subprocess.check_output(
+        ["ffprobe", "-v", "error", "-protocol_whitelist", "file",
+         "-select_streams", f"v:{ordinal}", "-show_entries",
+         "stream=width,height,sample_aspect_ratio", "-of", "json", str(path.resolve())],
+        text=True, encoding="utf-8",
+    )
+    return stream_geometry(json.loads(raw))
+
+
+def require_geometry(result, before, after):
+    return {**result, "reference_reported_geometry": before,
+            "candidate_reported_geometry": after,
+            "same_reported_geometry": before == after,
+            "matched": result["matched"] and before == after}
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", type=Path)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("--require-stream-duration", action="store_true",
                         help="also require exact reported video stream duration_ts")
+    parser.add_argument("--require-reported-geometry", action="store_true",
+                        help="also compare reported pixel dimensions and sample aspect ratio")
     args = parser.parse_args()
     try:
         result = compare(read_video(args.reference), read_video(args.candidate))
         if args.require_stream_duration:
             result = require_duration(result, read_stream_duration(args.reference),
                                       read_stream_duration(args.candidate))
+        if args.require_reported_geometry:
+            result = require_geometry(result, read_stream_geometry(args.reference),
+                                      read_stream_geometry(args.candidate))
     except (OSError, ValueError, TypeError, ZeroDivisionError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))
