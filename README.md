@@ -437,3 +437,31 @@ different edits, compare audio, inspect frame durations, judge quality,
 or auto-fix the result. Lossy re-encoding may change decoded hashes even
 when the images look similar. An intended hold or shift should be
 reviewed, not labeled a dropped frame.
+
+### Same decoded frames and PTS can still mean a different duration
+
+The default timeline receipt intentionally compares frame starts and
+content, not the duration of the selected stream. Where the delivery
+contract also requires equal reported video stream duration, use:
+
+```sh
+python timeline_receipt.py --require-stream-duration approved.mp4 candidate.mp4
+```
+
+The added fields use exact `duration_ts * time_base * 1000` rather than
+rounded decimal seconds. A mismatch makes the receipt exit 1 even if the
+PTS and decoded hash sequences agree. Missing or invalid positive
+`duration_ts` makes this opt-in check unavailable (exit 2); it is not
+silently replaced by the overall container duration or an average FPS.
+This compares the video stream's reported duration, not actual user-agent
+playback, audio length, the duration of every individual frame, or the
+semantics of arbitrary edit lists.
+
+On FFmpeg 7.1.6, a controlled silent MP4 remux changed only the final
+packet's duration from 1,000 to 16,000 ticks at a 30 kHz time base.
+The 60 decoded frame hashes and all frame PTS were identical to the
+reference, but the reported stream duration increased from 2,000 ms to
+2,500 ms. The default receipt matched, while the opt-in duration receipt
+rejected the changed duration. This is a deliberate metadata change,
+not an FFmpeg bug, dropped-frame claim or quality judgment. The test
+suite includes a smaller reproduction using the built-in MPEG-4 encoder.
