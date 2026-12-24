@@ -59,6 +59,23 @@ python3 -B trace.py --error-ms .5 --min-gap-ms 100/3 --count-short 2 --input - <
 `--input -` reads standard input. Choose either file/stdin or positional
 timestamps. The tool reads the whole capture before classifying it.
 
+### Inspect stored video frame timestamps
+
+With FFmpeg's `ffprobe` installed, extract exact rational milliseconds from
+the first video stream of a local video:
+
+```sh
+python3 ffprobe_timestamps.py clip.mp4 > timestamps.txt
+python3 trace.py --error-ms 0 --min-gap-ms 1001/30 --input timestamps.txt
+```
+
+This checks the stored PTS against a 30000/1001 fps spacing rule (only use
+that rule if it is actually intended). It uses the integer frame PTS and
+stream time base rather than rounded decimal display values. Use
+`--video-stream 1` for the second video stream. Missing or decreasing
+PTS are rejected. It does not measure display timing or infer an error
+bound for an earlier source clock. [Reproduce the rounding demonstration](FFPROBE-CASE.md).
+
 ## When the clock error is unknown
 
 Use `--sensitivity` instead of `--error-ms` to see exactly where the
