@@ -494,3 +494,9 @@ This is a comparison of the **reported stream fields**, not a rendering
 test and not a complete display-shape audit. It does not account for
 rotation matrices, crop/clean-aperture metadata, variable per-frame
 geometry, player scaling, color metadata or visual quality.
+
+An independent [color metadata receipt](COLOR-METADATA-RECEIPT.md)
+compares explicitly selected color declarations. A synthetic stream-copy
+replay shows identical packet data, native YUV samples and timestamps
+can still yield different RGB conversion samples. It is not a color
+grading or display fidelity audit.
