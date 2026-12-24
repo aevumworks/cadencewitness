@@ -298,3 +298,40 @@ not a count of dropped displayed frames.
 This isolates finite-precision arithmetic in this **ideal-grid replay**.
 The control is not a proposed patch, real device measurement, or evidence
 that the actual initial time fields should be changed in an application.
+
+## Video content witness: identical timestamps do not imply motion
+
+The timestamp audit cannot detect visually repeated content when presentation
+timestamps remain regular. For a local video, optionally run:
+
+```sh
+python frame_repeats.py video.mkv
+```
+
+This uses FFmpeg's existing [framehash](https://ffmpeg.org/ffmpeg-formats.html#framehash)
+muxer with SHA-256 and passthrough timestamps. The companion ffprobe extraction
+checks that the hash records and source frame PTS agree exactly, including
+the time bases; otherwise it refuses to report repeated-frame runs.
+It reports adjacent identical decoded hashes, frame indices (zero-based),
+and the span between their first and last PTS, not a freeze duration.
+A static shot or intentional hold is not a dropped frame, and compression or
+subtle motion can change hashes. For perceptual near-freezes, FFmpeg already
+provides [freezedetect](https://www.ffmpeg.org/ffmpeg-filters.html#freezedetect).
+Neither measure establishes actual display behavior or creative quality.
+
+Reproduced with FFmpeg 7.1.6, using generated, lossless FFV1 test video:
+
+```sh
+ffmpeg -f lavfi -i 'testsrc2=size=160x90:rate=30:duration=3' -c:v ffv1 motion.mkv
+ffmpeg -f lavfi -i 'testsrc2=size=160x90:rate=30:duration=2' -vf 'tpad=stop_mode=clone:stop_duration=1' -c:v ffv1 hold.mkv
+python frame_repeats.py motion.mkv
+python frame_repeats.py hold.mkv
+```
+
+Both 90-frame files have **identical** exact PTS lists. The moving control has
+no adjacent equal hashes; the held clip has 30 equal adjacent pairs, one run
+of 31 frames (indices 59–89, PTS span 1,000 ms). A third variable-rate selection
+fixture has 28 frames and no adjacent equal hashes; its exact grid reconciles
+too. The wrapper is read-only, maps one video stream, and doesn't add audio.
+This is a narrow evidence adapter for the existing timing audit, not a new
+general-purpose freeze-detection algorithm.
