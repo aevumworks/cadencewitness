@@ -12,11 +12,11 @@ from ffprobe_timestamps import integer, probe
 from frame_repeats import parse_framehash, report
 
 
-def read_video(path, ordinal=0):
+def read_video(path, ordinal=0, *, autorotate=True):
     points = probe(path, ordinal)
     proc = subprocess.run(
         ["ffmpeg", "-v", "error", "-protocol_whitelist", "file", "-copyts",
-         "-i", str(path.resolve()), "-map", f"0:v:{ordinal}", "-an",
+         *([] if autorotate else ["-noautorotate"]), "-i", str(path.resolve()), "-map", f"0:v:{ordinal}", "-an",
          "-fps_mode", "passthrough", "-enc_time_base", "demux",
          "-f", "framehash", "-hash", "sha256", "-"],
         check=True, capture_output=True, text=True,
@@ -129,6 +129,56 @@ def require_geometry(result, before, after):
             "same_reported_geometry": before == after,
             "matched": result["matched"] and before == after}
 
+def stream_display_matrix(data):
+    """Return exact reported Display Matrix coefficients, or None if absent."""
+    streams = data.get("streams", [])
+    if len(streams) != 1:
+        raise ValueError("expected exactly one selected video stream")
+    side_data = streams[0].get("side_data_list", [])
+    matrices = [row for row in side_data if row.get("side_data_type") == "Display Matrix"]
+    if not matrices:
+        return None
+    if len(matrices) != 1:
+        raise ValueError("multiple reported display matrices")
+    raw = matrices[0].get("displaymatrix")
+    if not isinstance(raw, str):
+        raise ValueError("missing display matrix coefficients")
+    rows = raw.strip().splitlines()
+    result = []
+    if len(rows) != 3:
+        raise ValueError("invalid display matrix row count")
+    for index, row in enumerate(rows):
+        pattern = rf"\s*{index:08x}:\s+(-?\d+)\s+(-?\d+)\s+(-?\d+)\s*"
+        match = re.fullmatch(pattern, row)
+        if not match:
+            raise ValueError("invalid display matrix row")
+        coeffs = [int(part) for part in match.groups()]
+        if any(x < -(2**31) or x >= 2**31 for x in coeffs):
+            raise ValueError("invalid display matrix coefficient")
+        result.append(coeffs)
+    return result
+
+
+def read_display_matrix(path, ordinal=0):
+    if not path.is_file():
+        raise ValueError("expected an existing local media file")
+    raw = subprocess.check_output(
+        ["ffprobe", "-v", "error", "-protocol_whitelist", "file",
+         "-select_streams", f"v:{ordinal}", "-show_entries",
+         "stream_side_data=side_data_type,displaymatrix", "-of", "json", str(path.resolve())],
+        text=True, encoding="utf-8",
+    )
+    return stream_display_matrix(json.loads(raw))
+
+
+def require_display_matrix(result, before, after, stored):
+    return {**result, "reference_reported_display_matrix": before,
+            "candidate_reported_display_matrix": after,
+            "same_reported_display_matrix": before == after,
+            "same_noautorotate_frame_sequence": stored["same_decoded_frame_sequence"],
+            "same_noautorotate_exact_pts": stored["same_exact_pts"],
+            "matched": result["matched"] and before == after}
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", type=Path)
@@ -137,6 +187,8 @@ def main():
                         help="also require exact reported video stream duration_ts")
     parser.add_argument("--require-reported-geometry", action="store_true",
                         help="also compare reported pixel dimensions and sample aspect ratio")
+    parser.add_argument("--require-display-matrix", action="store_true",
+                        help="compare reported matrix coefficients and explain the no-autorotate decode")
     args = parser.parse_args()
     try:
         result = compare(read_video(args.reference), read_video(args.candidate))
@@ -146,6 +198,11 @@ def main():
         if args.require_reported_geometry:
             result = require_geometry(result, read_stream_geometry(args.reference),
                                       read_stream_geometry(args.candidate))
+        if args.require_display_matrix:
+            stored = compare(read_video(args.reference, autorotate=False),
+                             read_video(args.candidate, autorotate=False))
+            result = require_display_matrix(result, read_display_matrix(args.reference),
+                                            read_display_matrix(args.candidate), stored)
     except (OSError, ValueError, TypeError, ZeroDivisionError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))

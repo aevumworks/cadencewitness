@@ -500,3 +500,21 @@ compares explicitly selected color declarations. A synthetic stream-copy
 replay shows identical packet data, native YUV samples and timestamps
 can still yield different RGB conversion samples. It is not a color
 grading or display fidelity audit.
+
+### Explain a difference caused by declared orientation
+
+```sh
+python timeline_receipt.py approved.mp4 delivered.mp4 --require-display-matrix
+```
+
+This opt-in comparison adds exact reported stream Display Matrix coefficients
+and an independent FFmpeg decode with automatic rotation disabled. The normal
+frame comparison still includes FFmpeg's default autorotation. A synthetic
+96 × 64, four-frame silent MP4 stream-copied with 90° and 180° declarations
+has identical no-autorotate frame hashes and PTS; normal decoded hashes and
+declared matrices differ. The original geometry check alone reports the same
+coded dimensions and sample aspect ratio. Matching declarations are required
+in this mode; two absent matrices compare as equally absent, not as a proven
+identity transform. Exact coefficient comparison is conservative and may
+flag equivalent representations. This is not an audit of player behavior,
+all rotation metadata, per-frame transforms, or subjective picture quality.
