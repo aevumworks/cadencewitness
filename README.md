@@ -335,3 +335,53 @@ fixture has 28 frames and no adjacent equal hashes; its exact grid reconciles
 too. The wrapper is read-only, maps one video stream, and doesn't add audio.
 This is a narrow evidence adapter for the existing timing audit, not a new
 general-purpose freeze-detection algorithm.
+
+## Stream-copy concat preflight: 120 correct frames on the wrong timeline
+
+FFmpeg's [concat demuxer](https://ffmpeg.org/ffmpeg-formats.html#concat)
+requires compatible streams, including matching time bases. Equal FPS,
+resolution, codec, frame count, and even decoded content are not sufficient
+to establish matching playback timing.
+
+For **single-stream video-only** local files, check five basic properties
+before concatenating with stream copy:
+
+```sh
+python concat_preflight.py first.mp4 second.mp4 third.mp4
+```
+
+Exit 0 means the checked fields match (not that all concatenation
+requirements have been satisfied); 1 means a mismatch; 2 means the check
+could not be completed. Inputs with multiple streams are unsupported.
+This is a conservative helper, not an automatic repair or a full check of
+codec parameters, edit lists, packet boundaries, durations, or audio.
+
+On FFmpeg 7.1.6, I tested two generated, silent, 2-second H.264 videos
+(160x90, yuv420p, 30 fps, 60 frames each; no B-frames), with MP4 video
+track timescales of 90,000 and 30,000:
+
+```sh
+ffmpeg -f lavfi -i 'testsrc2=size=160x90:rate=30:duration=2' -c:v libx264 -pix_fmt yuv420p -bf 0 -g 30 -video_track_timescale 90000 a.mp4
+ffmpeg -f lavfi -i 'testsrc2=size=160x90:rate=30:duration=2' -vf hflip -c:v libx264 -pix_fmt yuv420p -bf 0 -g 30 -video_track_timescale 30000 b.mp4
+python concat_preflight.py a.mp4 b.mp4
+```
+
+Concatenating with `-f concat -c copy` exited 0 but warned about
+non-monotonic DTS. The output contained all 120 decoded frames, in the
+expected exact SHA-256 content sequence, yet lasted only **1.978444 s**
+instead of 4 s. Exact PTS intervals were 59 gaps of 100/3 ms and 60
+gaps of 1/90 ms.
+
+For these compatible synthetic codecs and parameters, remuxing the
+second input with `-c copy -video_track_timescale 90000` before
+concatenating preserved the decoded content and restored all 119
+intervals to 100/3 ms and duration to 4 s. This is a known concat
+precondition, not a defect in FFmpeg, and remuxing is not a universal
+repair when other stream properties differ. After concat, still validate
+the output's timeline and content against the intended sequence.
+
+The reproducible test uses the actual FFmpeg and ffprobe binaries:
+
+```sh
+python -m unittest test_concat_preflight -v
+```
