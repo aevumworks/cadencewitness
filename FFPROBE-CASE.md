@@ -58,3 +58,36 @@ Tests: `python3 -m unittest test_ffprobe_timestamps -v`. The real-media
 test is skipped if FFmpeg or ffprobe are not installed. It verifies
 exact MP4 intervals, remux precision, and a deliberately omitted source
 frame producing one two-step PTS gap, not a dropped-display-frame claim.
+
+## Decode order is not presentation order
+
+The official [ffprobe options](https://ffmpeg.org/ffprobe-all.html#Main-options)
+distinguish packets from decoded frames. With B-frames, packet PTS can
+legitimately decrease in demuxing order. They are not a display-cadence
+trace. We generated two silent 90-frame H.264 clips on FFmpeg 7.1.6:
+
+```sh
+ffmpeg -f lavfi -i 'testsrc2=size=160x90:rate=30:duration=3' -an -c:v libx264 -pix_fmt yuv420p -bf 0 -g 30 -x264-params 'b-adapt=0:scenecut=0' -video_track_timescale 30000 b0.mp4
+ffmpeg -f lavfi -i 'testsrc2=size=160x90:rate=30:duration=3' -an -c:v libx264 -pix_fmt yuv420p -bf 3 -g 30 -x264-params 'b-adapt=0:scenecut=0' -video_track_timescale 30000 b3.mp4
+ffprobe -v error -select_streams v:0 -show_packets -show_entries stream=time_base:packet=pts,dts -of json b3.mp4
+python3 ffprobe_timestamps.py b3.mp4
+```
+
+All counts below refer to adjacent differences of 90 records (89 gaps),
+using the exact intended 1000-tick interval in a 1/30000-second time base.
+
+| Video | B-frames | Decreasing packet PTS | Other nonuniform packet PTS gaps | Equal decoded frame PTS gaps |
+| --- | ---: | ---: | ---: | ---: |
+| b0.mp4 | 0 | 0 | 0 | 89 |
+| b3.mp4 | 63 | 42 | 45 | 89 |
+
+The B-frame clip begins with packet PTS `0,4000,2000,1000,3000` while
+frame PTS are `0,1000,2000,3000,4000`. DTS increments regularly in both
+clips; it measures decode timing, not presentation. Sorted packet PTS
+also happen to match decoded-frame PTS in these particular clips, but
+sorting packets is not a general substitute for inspecting decoded frames.
+The existing frame extractor and decoded hash adapter both passed on both
+clips (90 frames, zero adjacent equal hashes). This is a controlled media
+fixture, not a claim about actual display, subjective motion, dropped
+frames, or all containers. The accompanying automated test uses the
+built-in MPEG-4 encoder with B-frames and verifies the distinction.

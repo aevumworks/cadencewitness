@@ -1,4 +1,5 @@
 from fractions import Fraction as F
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -46,6 +47,29 @@ class ParserTests(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg tools not installed")
 class ActualVideoTests(unittest.TestCase):
+    def test_reordered_packets_do_not_define_frame_cadence(self):
+        with tempfile.TemporaryDirectory() as d:
+            video = Path(d) / "b-frames.mp4"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                            "testsrc2=size=64x64:rate=30:duration=0.4", "-an",
+                            "-c:v", "mpeg4", "-bf", "2", "-g", "12",
+                            "-video_track_timescale", "30000", str(video)],
+                           check=True, capture_output=True)
+            packets = json.loads(subprocess.check_output([
+                "ffprobe", "-v", "error", "-select_streams", "v:0", "-show_packets",
+                "-show_entries", "stream=time_base:packet=pts,dts", "-of", "json", str(video)
+            ]))
+            scale = F(packets["streams"][0]["time_base"]) * 1000
+            pts = [int(p["pts"]) * scale for p in packets["packets"]]
+            dts = [int(p["dts"]) * scale for p in packets["packets"]]
+            self.assertEqual(len(pts), 12)
+            self.assertTrue(any(b < a for a, b in zip(pts, pts[1:])))
+            self.assertTrue(all(b - a == F(100, 3) for a, b in zip(dts, dts[1:])))
+            # The actual decoder reports the regular presentation grid.
+            # Equality to sorted packet PTS is specific to this fixture.
+            self.assertEqual(probe(video), [F(i * 100, 3) for i in range(12)])
+            self.assertEqual(sorted(pts), probe(video))
+
     def test_exact_and_remuxed_and_deliberately_sparse(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
