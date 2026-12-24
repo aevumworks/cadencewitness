@@ -385,3 +385,55 @@ The reproducible test uses the actual FFmpeg and ffprobe binaries:
 ```sh
 python -m unittest test_concat_preflight -v
 ```
+
+## Timeline receipt: every expected image can survive at the wrong time
+
+The preceding preflight checks stream properties, not edit timing. A
+second controlled experiment used the **same three silent clips** and
+same stream-copy settings in both assemblies. Only the first two concat
+duration directives changed. On FFmpeg 7.1.6:
+
+| Evidence | Approved control | Shifted assembly |
+| --- | --- | --- |
+| Five preflight stream fields | agree | agree |
+| Decoded frame count | 180 | 180 |
+| Ordered decoded SHA-256 hashes | identical | identical |
+| First / last PTS (90 kHz) | 0 / 537000 | 0 / 537000 |
+| Stream and container duration | 6 s | 6 s |
+| First and second seam gap | 33⅓ / 33⅓ ms | 50 / 16⅔ ms |
+| Frames at different PTS | 0 | 60 |
+
+All 60 frames of the middle shot moved 1,500 ticks (exactly 50/3 ms)
+later. Both concat runs exited 0 without warnings. The other 177 gaps
+remain 3,000 ticks. This is a synthetic negative control using the
+[documented duration directive](https://ffmpeg.org/ffmpeg-formats.html#concat),
+not an FFmpeg defect or a claim that any intentional retiming is wrong.
+
+Reproduce in a new temporary directory with FFmpeg/libx264:
+
+```sh
+for i in 1 2 3; do
+  ffmpeg -v error -f lavfi -i testsrc2=size=160x90:rate=30:duration=2 \
+    -vf "hue=h=$((i*80))" -an -c:v libx264 -pix_fmt yuv420p -bf 0 \
+    -video_track_timescale 90000 "$i.mp4"
+done
+printf "ffconcat version 1.0\nfile '1.mp4'\nduration 2.000000\nfile '2.mp4'\nduration 2.000000\nfile '3.mp4'\nduration 2.000000\n" > good.ffconcat
+printf "ffconcat version 1.0\nfile '1.mp4'\nduration 2.016667\nfile '2.mp4'\nduration 1.983333\nfile '3.mp4'\nduration 2.000000\n" > shifted.ffconcat
+for name in good shifted; do
+  ffmpeg -v warning -f concat -safe 1 -i "$name.ffconcat" -c copy -an \
+    -video_track_timescale 90000 "$name.mp4"
+done
+python /path/to/cadencewitness/timeline_receipt.py good.mp4 shifted.mp4
+```
+
+The new read-only command compares two **local** videos against an
+independently approved reference. It requires exact ordered decoded
+frame hashes/byte sizes and rational PTS, returning 0 for both identical,
+1 for differences, and 2 for an inability to compare. When the
+decoded sequence is identical, it groups contiguous frame indices
+sharing a nonzero PTS offset (positive means the candidate is later).
+It does not estimate correspondence after content changes, align
+different edits, compare audio, inspect frame durations, judge quality,
+or auto-fix the result. Lossy re-encoding may change decoded hashes even
+when the images look similar. An intended hold or shift should be
+reviewed, not labeled a dropped frame.
