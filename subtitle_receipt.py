@@ -63,10 +63,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("reference", type=Path)
     p.add_argument("candidate", type=Path)
-    p.add_argument("--subtitle-stream", type=int, default=0, help="zero-based subtitle stream ordinal")
+    p.add_argument("--subtitle-stream", type=int, default=0, help="zero-based candidate subtitle ordinal (also reference unless overridden)")
+    p.add_argument("--reference-subtitle-stream", type=int, help="override the reference subtitle ordinal")
     a = p.parse_args()
     try:
-        result = compare(read_subtitles(a.reference, a.subtitle_stream),
+        ref_ordinal = a.subtitle_stream if a.reference_subtitle_stream is None else a.reference_subtitle_stream
+        result = compare(read_subtitles(a.reference, ref_ordinal),
                          read_subtitles(a.candidate, a.subtitle_stream))
     except (OSError, ValueError, ZeroDivisionError, TypeError, AttributeError, subprocess.CalledProcessError):
         p.error("unable to read selected SubRip packet sequence")

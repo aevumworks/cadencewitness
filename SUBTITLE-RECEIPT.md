@@ -47,3 +47,26 @@ audio sync, or subtitle correctness against speech. It does not
 modify media, map other tracks, or auto-retime. A deliberate subtitle
 change should be accepted only against an appropriately approved
 reference. Only inspect local media files you trust.
+
+## Verify an independently approved SRT directly
+
+You do not need to create a reference video with the same muxer.
+The actual CLI also accepts a standalone SubRip source as the
+reference when ffprobe reports a valid SubRip stream on that side:
+
+    python subtitle_receipt.py approved.srt delivered.mkv
+
+In the actual synthetic replay the approved SRT matches the correct
+delivery and rejects both the shifted and changed-text delivery.
+For a two-track delivery where the wanted track is second, select
+both sides independently:
+
+    python subtitle_receipt.py approved.srt bilingual.mkv --subtitle-stream 1 --reference-subtitle-stream 0
+
+The existing candidate ordinal defaults to zero and is also the
+reference ordinal unless explicitly overridden. The new real test
+muxes a changed-text first subtitle track and the correct second
+track; the first fails, the missing second reference track is
+unavailable, and the explicit second-to-first comparison succeeds.
+Track ordinals are caller-specified; no language detection, subtitle
+transcoding equivalence, or automatic track selection is implied.

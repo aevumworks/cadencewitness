@@ -50,3 +50,18 @@ class SubtitleReceiptTests(unittest.TestCase):
                 cmd=[sys.executable,str(Path(__file__).with_name("subtitle_receipt.py")),str(ref),str(path)]
                 self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,0 if name=="good" else 1)
             self.assertEqual(subprocess.run(cmd[:2]+[str(base),str(ref)],capture_output=True).returncode,2)
+            # Compare an independent approved SRT with the delivered track.
+            source=root/"good.srt"
+            for name,code in (("good",0),("shift",1),("changed",1)):
+                direct=cmd[:2]+[str(source),str(root/f"{name}.mkv")]
+                self.assertEqual(subprocess.run(direct,capture_output=True).returncode,code)
+            # A multi-track delivery can place the intended track second.
+            bilingual=root/"two-track.mkv"
+            run("ffmpeg","-v","error","-i",str(base),"-i",str(root/"changed.srt"),
+                "-i",str(source),"-map","0:v:0","-map","1:s:0","-map","2:s:0",
+                "-c","copy","-an",str(bilingual))
+            direct=cmd[:2]+[str(source),str(bilingual)]
+            self.assertEqual(subprocess.run(direct,capture_output=True).returncode,1)
+            self.assertEqual(subprocess.run(direct+["--subtitle-stream","1"],capture_output=True).returncode,2)
+            self.assertEqual(subprocess.run(direct+["--subtitle-stream","1","--reference-subtitle-stream","0"],
+                                            capture_output=True).returncode,0)
