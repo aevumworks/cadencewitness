@@ -527,3 +527,11 @@ video, delaying only the middle subtitle by 200 ms left the video
 receipt unchanged but failed the subtitle check. Use it alongside
 the independent video receipt, not as a subtitle rendering or
 speech-alignment assessment.
+
+### Audio track roles and default selection
+
+The [audio role replay](AUDIO-ROLE-REPLAY.md) shows how a lossless
+two-track remux can preserve both exact decoded signals while changing
+the default flag and FFmpeg's automatic audio selection. Reordering
+with the correct roles is a positive control; incorrect language tags
+and ambiguous duplicate contents are separate outcomes.
