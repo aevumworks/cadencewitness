@@ -543,3 +543,35 @@ initialization bytes separately from ordered dialogue packets and timing.
 One real libass rendering control changed only a style alignment: all
 packet bytes and timestamps still matched, but ten rendered frames differed.
 Matching declarations are not a font or player rendering guarantee.
+
+### AAC packet receipt: matching payloads do not establish the same origin
+
+For one selected AAC stream in each trusted local file, compare ordered
+packet SHA-256s separately from codec initialization and audio shape,
+exact rational PTS/DTS/durations, and the reported per-packet sample
+skip/discard values:
+
+```sh
+python aac_receipt.py original.m4a delivered.m4a
+```
+
+Optional audio-stream ordinals are zero-based (`--reference-audio-stream`
+and `--audio-stream`). Exit 0 means these specific observations match;
+1 means an observed difference; 2 means the review is unavailable.
+The report returns packet indices, not audio or packet contents.
+Missing trim metadata is distinguished from an explicit zero;
+other side data is outside this receipt. It is read-only and does
+not claim equal decoded PCM, player synchronization, or complete
+container equivalence.
+
+A [companion actual FFmpeg replay](https://github.com/aevumworks/onsetwitness/blob/955999c6e9992e5966b904a4461d21a20418fac5/replay_aac_priming.py)
+encodes a synthetic impulse once, stream-copies M4A to ADTS and back,
+and independently decodes the files. In FFmpeg 7.1.6, the two M4A
+files preserve all nine ordered packet payloads. The receipt matches
+the source against itself, but distinguishes the round-trip file:
+initialization hash differs, all nine packet times differ, and
+packet zero loses its 1024-sample skip declaration.
+The companion experiment finds an actual 21.33 ms decoded origin
+difference at 48 kHz; it is not a universal AAC correction value.
+The optional integration test uses that same isolated synthetic
+scenario and the actual command entry point.
