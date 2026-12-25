@@ -608,3 +608,11 @@ the explicit expected index range before encoding. Actual FFmpeg
 encoded only two of six intended frames after an internal gap and
 five after a leading gap, returning exit 0 both times. The read-only
 check flags missing indices without interpreting image contents.
+
+### Check transparency before using a VP9 overlay
+
+[VP9 alpha review](VP9-ALPHA-REVIEW.md) compares first-frame alpha
+observations from native and libvpx decoders. In a controlled actual
+WebM fixture with the same container declarations, 192 of 256 alpha
+pixels differ; a fully opaque control agrees. This documents known
+decoder capability differences rather than a discovered codec defect.
