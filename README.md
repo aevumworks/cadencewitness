@@ -600,3 +600,11 @@ The companion experiment finds an actual 21.33 ms decoded origin
 difference at 48 kHz; it is not a universal AAC correction value.
 The optional integration test uses that same isolated synthetic
 scenario and the actual command entry point.
+
+### Check numbered source frames before encoding
+
+[Frame-sequence inventory receipt](FRAME-SEQUENCE-RECEIPT.md) checks
+the explicit expected index range before encoding. Actual FFmpeg
+encoded only two of six intended frames after an internal gap and
+five after a leading gap, returning exit 0 both times. The read-only
+check flags missing indices without interpreting image contents.
