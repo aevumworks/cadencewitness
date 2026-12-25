@@ -535,3 +535,11 @@ two-track remux can preserve both exact decoded signals while changing
 the default flag and FFmpeg's automatic audio selection. Reordering
 with the correct roles is a positive control; incorrect language tags
 and ambiguous duplicate contents are separate outcomes.
+
+### Compare styled ASS subtitle initialization
+
+The [ASS header receipt](ASS-HEADER-RECEIPT.md) checks declared codec
+initialization bytes separately from ordered dialogue packets and timing.
+One real libass rendering control changed only a style alignment: all
+packet bytes and timestamps still matched, but ten rendered frames differed.
+Matching declarations are not a font or player rendering guarantee.

@@ -9,10 +9,10 @@ import subprocess
 from ffprobe_timestamps import integer
 
 
-def parse(data):
+def parse(data, *, expected_codec="subrip"):
     streams = data.get("streams", [])
-    if len(streams) != 1 or streams[0].get("codec_name") != "subrip":
-        raise ValueError("expected one selected SubRip subtitle stream")
+    if len(streams) != 1 or streams[0].get("codec_name") != expected_codec:
+        raise ValueError("expected one selected subtitle stream of the declared codec")
     base = streams[0].get("time_base")
     if not isinstance(base, str) or not re.fullmatch(r"[0-9]+/[0-9]+", base):
         raise ValueError("invalid subtitle time base")
