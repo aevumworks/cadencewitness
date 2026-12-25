@@ -33,6 +33,7 @@ def detect(path):
     at, aframes = probe(path, "a:0")
     video_times = [int(f["best_effort_timestamp"]) * vt for f in vframes]
     assert len(video) == W * H * len(video_times)
+    assert all(b > a for a, b in zip(video_times, video_times[1:]))
     flashes = [t for i,t in enumerate(video_times)
                if video[i*W*H:(i+1)*W*H] == bytes([255]) * (W*H)]
     samples = list(struct.iter_unpack("<hh", audio))
@@ -64,6 +65,12 @@ def replay():
                                  for i in range(3*FPS)))
         run("ffmpeg","-v","error","-f","rawvideo","-pix_fmt","gray","-s",f"{W}x{H}",
             "-r",str(FPS),"-i",str(raw),"-c:v","ffv1",str(visual))
+        # Vary frame timestamps without changing the decoded pixel sequence.
+        warped = root/"warped.mkv"
+        expr = (r"settb=1/1000,setpts=PTS+if(between(PTS\,400\,1200)\,"
+                r"(PTS-400)/4\,if(between(PTS\,1200\,2000)\,(2000-PTS)/4\,0))")
+        run("ffmpeg","-v","error","-i",str(visual),"-vf",expr,
+            "-fps_mode","passthrough","-enc_time_base","1:1000","-c:v","ffv1",str(warped))
         starts = {m*RATE//FPS for m in MARKERS}
         with wave.open(str(sound),"wb") as out:
             out.setparams((2,2,RATE,0,"NONE","not compressed"))
@@ -71,9 +78,10 @@ def replay():
                                     for i in range(3*RATE)))
         rows = {}
         for name,vshift,ashift in (("approved","0","0"),("audio_late","0","0.2"),
-                                   ("common_shift","0.2","0.2")):
+                                   ("common_shift","0.2","0.2"),("mid_picture_late","0","0")):
             dest=root/(name+".mkv")
-            run("ffmpeg","-v","error","-copyts","-itsoffset",vshift,"-i",str(visual),
+            source = warped if name == "mid_picture_late" else visual
+            run("ffmpeg","-v","error","-copyts","-itsoffset",vshift,"-i",str(source),
                 "-itsoffset",ashift,"-i",str(sound),"-map","0:v:0","-map","1:a:0",
                 "-c:v","copy","-af","asetnsamples=n=480:p=0","-c:a","pcm_s16le",
                 "-avoid_negative_ts","disabled",str(dest))
@@ -92,3 +100,6 @@ if __name__ == "__main__":
     assert rows["audio_late"]["picture_ms"] == reference["picture_ms"]
     assert rows["audio_late"]["lag_ms"] == ["200"] * 3
     assert rows["common_shift"]["picture_ms"] == rows["common_shift"]["pulse_ms"] == ["600", "1400", "2200"]
+    assert rows["mid_picture_late"]["picture_ms"] == ["400", "1400", "2000"]
+    assert rows["mid_picture_late"]["pulse_ms"] == reference["pulse_ms"]
+    assert rows["mid_picture_late"]["lag_ms"] == ["0", "-200", "0"]

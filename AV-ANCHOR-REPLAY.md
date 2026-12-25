@@ -48,3 +48,30 @@ lip-sync detection study. A real delivery needs independently
 approved corresponding anchors and an appropriate tolerance,
 rather than treating container timestamps alone as audible
 placement. No general claim about platform transcodes is made.
+
+## Matching endpoints do not guarantee matching intermediate anchors
+
+The replay now adds a fourth actual fixture, with the video
+timestamps changed over a bounded triangular interval using
+FFmpeg setpts at a 1 ms encoder time base. The shift is zero
+at 400 ms and 2000 ms and rises to +200 ms at 1200 ms.
+The monotonically increasing decoded frame timestamps
+are asserted; the FFV1 pixels are not altered.
+
+| Fixture | Picture anchors (ms) | Pulse anchors (ms) | Audio minus picture (ms) |
+|---|---|---|---|
+| Middle picture late | 400, 1400, 2000 | 400, 1200, 2000 | 0, -200, 0 |
+
+The fourth file also decodes to 75 video frames and 144,000
+audio samples per channel. Both decoded content hashes match
+the approved file. The first and last corresponding anchor
+pairs match in absolute and relative time, but the middle
+picture arrives 200 ms late relative to its pulse.
+An endpoint-only check would accept this negative control.
+Inspecting all independently approved anchors detects it.
+
+The four-case replay repeated with identical output and the
+additional exact assertions passed, including strictly
+increasing video timestamps. It measures decoded frame
+placement, not perceptual playback or how every player
+schedules variable frame intervals.
