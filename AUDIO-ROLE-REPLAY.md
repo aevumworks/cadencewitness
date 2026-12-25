@@ -42,3 +42,41 @@ perceptual quality. It creates only temporary files. See also the
 ```sh
 python -m unittest test_audio_role_replay -v
 ```
+
+## Check a trusted lossless delivery
+
+Create a small JSON contract with one independently approved, distinct
+single-audio-track reference per intended role. Example:
+
+```json
+[
+  {"audio":"english.flac","language":"eng","default":true},
+  {"audio":"japanese.flac","language":"jpn","default":false}
+]
+```
+
+Then run:
+
+```sh
+python audio_role_receipt.py approved.json delivered.mkv
+```
+
+The checker matches decoded PCM identity independent of audio stream order
+(sample rate, mono/stereo layout, exact sample count and ordered 16-bit
+sample digest), then compares the approved exact language tag and default
+disposition. Declare exactly one intended default. It reports only track
+ordinals and changed metadata field names, not sample bytes or hashes.
+Exit 0 matches, 1 differs, 2 is ambiguous or unavailable.
+
+Supported inputs are trusted local files of at most 128 MiB, with 1–16
+approved distinct 16-bit mono/stereo FLAC tracks, up to 96 kHz and 60
+seconds per track. Files with more than the sample limit are rejected,
+not accepted on a matching prefix. Candidate non-FLAC audio is unsupported;
+a candidate with no audio differs. The command does not resample, downmix,
+infer spoken language, select audio itself, or inspect packet timestamps,
+delays, exact seek behavior, all disposition flags or any particular player.
+No input is modified. This is a decoded-sample and declared-role check.
+
+```sh
+python -m unittest test_audio_role_receipt test_audio_role_replay -v
+```
