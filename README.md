@@ -518,3 +518,12 @@ in this mode; two absent matrices compare as equally absent, not as a proven
 identity transform. Exact coefficient comparison is conservative and may
 flag equivalent representations. This is not an audit of player behavior,
 all rotation metadata, per-frame transforms, or subjective picture quality.
+
+### Compare subtitle delivery independently
+
+The [SubRip subtitle receipt](SUBTITLE-RECEIPT.md) checks ordered
+packet payloads and exact cue timing. On a real synthetic silent
+video, delaying only the middle subtitle by 200 ms left the video
+receipt unchanged but failed the subtitle check. Use it alongside
+the independent video receipt, not as a subtitle rendering or
+speech-alignment assessment.
