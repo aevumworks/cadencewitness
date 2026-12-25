@@ -41,3 +41,34 @@ codec or audio player behaves identically. For intentional routing
 changes, use an independently approved channel mapping; for lossy
 deliveries, use appropriate perceptual and timing tolerances rather
 than demanding byte equality.
+
+## Compare a trusted lossless delivery
+
+```sh
+python audio_channel_receipt.py approved.flac delivered.flac
+```
+
+The supplemental receipt is intentionally limited to a single
+16-bit stereo FLAC audio stream, with reported stereo layout, exact
+sample count, up to 96 kHz and 60 seconds, and a local file at most
+64 MiB. Other inputs return review-unavailable rather than being
+silently resampled or downmixed. The decoder must return the exact
+declared number of samples. Each channel is independently hashed
+using its ordered low-byte and high-byte sample planes; the hashes
+are not printed. The report identifies which channels differ, and
+whether they exactly match the reference in reverse order.
+
+Exit 0 means exact decoded samples and sample rate match, 1 means the
+comparison found differences, and 2 means it could not perform the
+review. The reference must be independently approved. This does
+not validate timestamp placement in a video, audio loudness,
+perceptual equivalence, or intentional editing decisions. No input
+is modified or exported.
+
+```sh
+python -m unittest test_audio_channel_receipt test_audio_channel_replay -v
+```
+
+Actual tests encode and decode a re-encoding, reversed channels,
+duplicate left channel, shortened audio, and a mono file. They also
+verify that a missing input does not yield a successful receipt.
