@@ -75,3 +75,47 @@ additional exact assertions passed, including strictly
 increasing video timestamps. It measures decoded frame
 placement, not perceptual playback or how every player
 schedules variable frame intervals.
+
+## Compare explicitly paired anchors
+
+The standalone receipt consumes independent reference/candidate
+anchor records. Each file is a JSON array such as:
+
+```json
+[
+  {"id":"first", "picture_ms":"400", "audio_ms":"400"},
+  {"id":"middle", "picture_ms":"1200", "audio_ms":"1210"}
+]
+```
+
+```sh
+python av_anchor_receipt.py approved.json observed.json --mode relative --tolerance-ms 5
+```
+
+Use relative to check the difference between observed and approved
+audio-minus-picture lag, preserving any approved nonzero lag.
+Use absolute to check both track timestamps individually, or
+both to require both contracts. A common timeline translation
+can pass relative while failing absolute. Tolerance is explicit
+and inclusive; time values must be exact integers, decimal
+strings, or rational strings (milliseconds), never JSON floats.
+No conversion to floating-point arithmetic or rounding is used.
+
+Anchor IDs must be unique and independently paired; row order
+does not matter. Missing or extra anchors fail the comparison.
+Duplicate IDs or JSON members, invalid values and unavailable
+input return exit 2, not a successful result. The reference has
+1–10,000 anchors, candidate 0–10,000, and each file is limited
+to 1 MiB. A match exits 0; any mismatch exits 1. Inputs are
+read-only. The receipt does not detect or infer anchors on
+arbitrary video, certify user playback, or establish whether
+decoded timestamp uncertainty is within the declared tolerance.
+
+```sh
+python -m unittest test_av_anchor_receipt -v
+```
+
+The tests use all four real synthetic mux outputs, check the
+middle-only violation, exact one-audio-sample offset (1/48 ms
+at 48 kHz), preserved nonzero reference lag, reordered IDs,
+missing/extra anchors and malformed input.
