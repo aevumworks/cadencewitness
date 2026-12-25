@@ -183,6 +183,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", type=Path)
     parser.add_argument("candidate", type=Path)
+    parser.add_argument("--reference-video-stream", type=int, default=0,
+                        help="zero-based reference video-stream ordinal (default: 0)")
+    parser.add_argument("--video-stream", type=int, default=0,
+                        help="zero-based candidate video-stream ordinal (default: 0)")
     parser.add_argument("--require-stream-duration", action="store_true",
                         help="also require exact reported video stream duration_ts")
     parser.add_argument("--require-reported-geometry", action="store_true",
@@ -191,18 +195,22 @@ def main():
                         help="compare reported matrix coefficients and explain the no-autorotate decode")
     args = parser.parse_args()
     try:
-        result = compare(read_video(args.reference), read_video(args.candidate))
+        r, c = args.reference_video_stream, args.video_stream
+        if min(r, c) < 0:
+            raise ValueError("video stream ordinals must be nonnegative")
+        result = compare(read_video(args.reference, r), read_video(args.candidate, c))
+        result.update(reference_video_stream=r, candidate_video_stream=c)
         if args.require_stream_duration:
-            result = require_duration(result, read_stream_duration(args.reference),
-                                      read_stream_duration(args.candidate))
+            result = require_duration(result, read_stream_duration(args.reference, r),
+                                      read_stream_duration(args.candidate, c))
         if args.require_reported_geometry:
-            result = require_geometry(result, read_stream_geometry(args.reference),
-                                      read_stream_geometry(args.candidate))
+            result = require_geometry(result, read_stream_geometry(args.reference, r),
+                                      read_stream_geometry(args.candidate, c))
         if args.require_display_matrix:
-            stored = compare(read_video(args.reference, autorotate=False),
-                             read_video(args.candidate, autorotate=False))
-            result = require_display_matrix(result, read_display_matrix(args.reference),
-                                            read_display_matrix(args.candidate), stored)
+            stored = compare(read_video(args.reference, r, autorotate=False),
+                             read_video(args.candidate, c, autorotate=False))
+            result = require_display_matrix(result, read_display_matrix(args.reference, r),
+                                            read_display_matrix(args.candidate, c), stored)
     except (OSError, ValueError, TypeError, ZeroDivisionError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))

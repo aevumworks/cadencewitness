@@ -519,6 +519,31 @@ identity transform. Exact coefficient comparison is conservative and may
 flag equivalent representations. This is not an audit of player behavior,
 all rotation metadata, per-frame transforms, or subjective picture quality.
 
+### Select the intended video track independently in each file
+
+The receipt normally checks video ordinal 0, not whichever track a player
+may choose. For an explicitly approved pair of tracks, use zero-based
+video-stream ordinals (not absolute container stream indices):
+
+```sh
+python timeline_receipt.py approved.mp4 delivered.mp4 --reference-video-stream 1 --video-stream 0 --require-stream-duration --require-reported-geometry --require-display-matrix
+```
+
+All requested checks use the same selected ordinals, which appear in the
+JSON report. Missing or negative ordinals are refused (exit 2). No
+automatic stream matching, default-track selection, or all-stream
+acceptance is inferred.
+
+Actual FFmpeg 7.1.6 silent synthetic MP4 replay: both files have a
+four-frame blue first track and a separate eight-frame default track.
+Only the latter track changes from red to green. The ordinary first-track
+receipt matches; selecting ordinal 1 on each side rejects the changed
+frames despite equal PTS, two-second reported duration and geometry.
+Reordering the unchanged reference tracks and selecting 1 → 0 matches
+with all three optional checks. The default disposition was independently
+probed; this does not establish player selection behavior. The fixture
+uses generated colors, no commercial media, and leaves files unchanged.
+
 ### Compare subtitle delivery independently
 
 The [SubRip subtitle receipt](SUBTITLE-RECEIPT.md) checks ordered
