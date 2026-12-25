@@ -117,3 +117,18 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+
+## Reusable local delivery command
+
+The replay is now also checked in as `subtitle_role_replay.py`. For an actual local delivery, create an independently approved JSON contract beside the SRT references:
+
+```json
+[
+  {"srt":"zh.srt","language":"zho","default":true,"forced":false},
+  {"srt":"en.srt","language":"eng","default":false,"forced":false}
+]
+```
+
+Run `python subtitle_role_receipt.py approved.json delivered.mkv`. Each approved track must have a distinct packet identity; all candidate subtitle streams must be SubRip. The checker supports 1–16 tracks, permits order changes, and reports missing/extra tracks, ambiguous matches and changed declared fields without printing subtitle text or hashes. Language tags are exact strings, not inferred or normalized. Exit 0 matches, 1 differs, 2 is ambiguous or cannot complete. It checks subtitle roles only, not video or player rendering.
+
+The local integration test `python -m unittest test_subtitle_role_receipt -v` passed six real Matroska cases, no-subtitle delivery, and duplicate approval rejection using FFmpeg/ffprobe 7.1.6. Input and candidate bytes were unchanged. Other FFmpeg versions remain unverified by this run.
