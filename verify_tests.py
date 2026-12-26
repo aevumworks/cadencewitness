@@ -6,19 +6,22 @@ import subprocess
 import unittest
 
 CORE_MODULES=("test_band","test_input","test_long_gaps","test_schedule_grid",
-              "test_sensitivity","test_short_count","test_trace","test_trace_oracle","test_verify_tests")
+              "test_sensitivity","test_short_count","test_trace","test_trace_oracle","test_verify_tests",
+              "test_mp4_layout_receipt.MP4LayoutTests.test_bounded_header_inventory")
 CORE_REQUIRED=(
     "test_band.BandTests.test_exhaustive_against_joint_oracle",
     "test_long_gaps.LongGapsTests.test_exhaustive_integer_oracle",
     "test_short_count.MinimumShortTest.test_independent_discrete_oracle",
     "test_trace_oracle.TraceOracleTest.test_exhaustive_small_boxes",
     "test_verify_tests.ReceiptResultTest.test_only_actual_success_is_recorded",
+    "test_mp4_layout_receipt.MP4LayoutTests.test_bounded_header_inventory",
 )
 NATIVE_REQUIRED=(
     "test_subtitle_font_replay.SubtitleFontReplayTest.test_actual_missing_cjk_fallback",
     "test_webvtt_settings_receipt.WebVTTSettingsTests.test_actual_native_cue_side_data_loss",
     "test_apng_playback_receipt.APNGPlaybackTests.test_native_single_play_decoding",
     "test_gif_loop_receipt.GifLoopTests.test_native_gif_same_frames_different_loop_declarations",
+    "test_mp4_layout_receipt.MP4LayoutTests.test_actual_faststart_same_packets_and_frames",
 )
 
 

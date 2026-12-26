@@ -874,3 +874,54 @@ python -B verify_tests.py --native
 The native job reports actual FFmpeg/ffprobe versions. Its test media
 are synthetic or the previously documented repository fixtures; the
 core job does not require media tools.
+
+
+## MP4 layout: equal media packets do not identify where movie metadata starts
+
+The native FFmpeg 7.1.6 experiment uses eight silent fictional 64×48
+frames and an ordinary MPEG-4 MP4. The second file is a real stream-copy
+remux using `-movflags +faststart`. FFprobe reports equal video packet
+payload hashes, PTS, DTS, durations and sizes; independently decoded
+RGB frames also agree exactly. The complete MP4 hashes remain different.
+
+| Native output | File bytes | Movie metadata offset | First media-data offset | Layout receipt |
+| --- | ---: | ---: | ---: | --- |
+| Default ordinary MP4 | 3,193 | 2,309 | 36 | 1 (after data) |
+| Stream-copy faststart | 3,193 | 28 | 920 | 0 (before data) |
+| Fragmented MP4 control | 3,328 | 32 | 988 | 2 (out of scope) |
+
+Reproduce the two ordinary files in a new empty directory with FFmpeg
+already installed. The commands refuse existing output paths:
+
+```sh
+ffmpeg -n -f lavfi -i testsrc2=size=64x48:rate=4:d=2 -c:v mpeg4 -q:v 4 tail.mp4
+ffmpeg -n -i tail.mp4 -c copy -movflags +faststart fast.mp4
+```
+
+The top-level box position is a separate delivery property. Before
+uploading or serving a trusted ordinary MP4, check a requirement for
+the movie box before the first media-data box:
+
+```sh
+python -B mp4_layout_receipt.py candidate.mp4
+```
+
+The stdlib-only receipt walks bounded top-level box headers with seeks,
+without reading media payloads or modifying the file. It reports the
+box positions and count of header bytes actually read, supports ordinary
+32-bit, extended 64-bit and end-of-file size declarations, and refuses
+malformed lengths, ambiguous/missing movie boxes, visible fragmented
+top-level markers and unsupported layout. Exit 0 means `moov` precedes
+all `mdat`, 1 means it does not, 2 means the review is unavailable.
+The limit is 64 GiB and 10,000 top-level boxes. This does **not** validate
+internal sample tables, edit lists, codec support, all fragmentation
+features, actual network playback/startup latency, or successful upload.
+A before-data layout is not sufficient to prove progressive playback.
+
+```sh
+python -B -m unittest test_mp4_layout_receipt -v
+```
+
+The first test uses invented headers; the required native test runs
+actual FFmpeg/FFprobe, checks every packet and all decoded frame bytes,
+and tests the three receipt outcomes before and after read-only review.
