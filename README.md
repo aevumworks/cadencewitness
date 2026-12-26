@@ -302,6 +302,13 @@ This isolates finite-precision arithmetic in this **ideal-grid replay**.
 The control is not a proposed patch, real device measurement, or evidence
 that the actual initial time fields should be changed in an application.
 
+## Frame counts can disagree with the actual clip
+
+[Twenty stored samples, only nineteen decoded frames](TRIM-DELIVERY.md)
+replays three real FFmpeg MP4 trims with identical container sample counts
+but different default decoded frame counts and reported durations. It
+also rejects swapped clips with the same counts, duration, and PTS.
+
 ## Video content witness: identical timestamps do not imply motion
 
 The timestamp audit cannot detect visually repeated content when presentation
