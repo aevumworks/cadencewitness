@@ -811,3 +811,38 @@ local standalone WebVTT files ≤16 MiB and 1–10,000 packets using native
 FFprobe's observed side-data hashes. Not a complete WebVTT parser,
 region/style/CSS audit, semantic equivalent-settings normalization,
 browser rendering test, or subtitle accessibility certification.
+
+### Subtitle text and timing can match while installed fonts change the picture
+
+A silent, authored ASS fixture with one bilingual cue (`Ready 建筑测试`)
+uses the same text, style, timestamps, and 384×192 black input in three
+native FFmpeg/libass renders. Each run uses an isolated Fontconfig
+directory and cache, with the explicitly named DejaVu Sans font and
+optionally Noto Sans CJK. Source ASS bytes never change.
+
+| Font environment | Unresolved glyph log lines | Rendered RGB24 |
+| --- | ---: | --- |
+| Latin + CJK fallback | 0 | Reference frame |
+| Latin font only | 4 | 3,330 pixels differ |
+| Repeat Latin + CJK | 0 | Byte-identical reference |
+
+This was measured with FFmpeg 7.1.6; the two complete independent
+replays yielded identical JSON. [Recorded font and frame hashes](observed-subtitle-fonts.json)
+and native fallback logs substantiate the result. FFmpeg exited
+successfully even in the missing-font case. Zero unresolved glyph
+warnings is not proof of correct typography, regional glyph forms,
+positioning or reading order; here the native fallback selected
+NotoSansCJKjp-Regular. Use the intended fonts and visually approved
+reference renders instead of assuming that matching caption packets
+establish matching burned-in subtitles.
+
+```sh
+python -B subtitle_font_replay.py --latin /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf --cjk /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+python -B -m unittest test_subtitle_font_replay -v
+```
+
+Requires Linux FFmpeg with libass/Fontconfig and the two explicit
+installed font files. Supply suitable paths in your own local
+environment; fonts are not bundled. The replay uses a temporary directory
+and a single synthetic frame, not arbitrary subtitle rendering, a
+font-coverage certification or a production quality assessment.

@@ -1,0 +1,30 @@
+{
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "subtitle_sha256": "c72388938ad843e440209e0d8cf96bec27a0ba6f28b0a72169030deeef3afa3a",
+  "latin_font_sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+  "cjk_font_sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+  "width": 384,
+  "height": 192,
+  "with_cjk": {
+    "sha256": "83ef7efcff1bf14ae025ba2b6ee07cb8144d8503060dcc1456a5e7bd748caeed",
+    "font_selection": [
+      "fontselect: (DejaVu Sans, 400, 0) -> <render-dir>/fonts/0.ttf, 0, DejaVuSans",
+      "fontselect: (DejaVu Sans, 400, 0) -> <render-dir>/fonts/1.ttc, 0, NotoSansCJKjp-Regular"
+    ],
+    "unresolved_glyph_lines": 0
+  },
+  "without_cjk": {
+    "sha256": "31363e86b50c56858282489dce885affcdd0dec2151ee022c09c87f3d63de7c6",
+    "font_selection": [
+      "fontselect: (DejaVu Sans, 400, 0) -> <render-dir>/fonts/0.ttf, 0, DejaVuSans",
+      "fontselect: failed to find any fallback with glyph 0x5EFA for font: (DejaVu Sans, 400, 0)",
+      "fontselect: failed to find any fallback with glyph 0x7B51 for font: (DejaVu Sans, 400, 0)",
+      "fontselect: failed to find any fallback with glyph 0x6D4B for font: (DejaVu Sans, 400, 0)",
+      "fontselect: failed to find any fallback with glyph 0x8BD5 for font: (DejaVu Sans, 400, 0)"
+    ],
+    "unresolved_glyph_lines": 4
+  },
+  "repeat_control_sha256": "83ef7efcff1bf14ae025ba2b6ee07cb8144d8503060dcc1456a5e7bd748caeed",
+  "different_pixels": 3330,
+  "same_font_control_matches": true
+}
