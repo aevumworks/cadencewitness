@@ -32,3 +32,35 @@ timecode samples, prove per-frame timecode continuity, or validate all
 container metadata. It is not a replacement for the timeline, packet or
 decoded-frame checks. Use independent source approval, not a timecode
 inferred from whichever delivery arrived.
+
+## Native editorial label-boundary replay
+
+One reason to preserve the exact source timecode declaration is that the
+same frame ordinal can carry a different label. With FFmpeg 7.1.6's
+`drawtext` filter at 30000/1001, starting from zero, we rendered the
+timecode dynamically and sampled these four zero-based ordinals. Eight
+dynamic decoded frame buffers matched independently rendered literal
+labels byte-for-byte (DejaVu Sans Mono font):
+
+| Frame ordinal | Drop-frame label | Non-drop label |
+|---:|---|---|
+| 1799 | 00:00:59;29 | 00:00:59:29 |
+| 1800 | 00:01:00;02 | 00:01:00:00 |
+| 17982 | 00:10:00;00 | 00:09:59:12 |
+| 18000 | 00:10:00;18 | 00:10:00:00 |
+
+The minute boundary skips **labels**, not frames. The ten-minute numeric
+label corresponds to ordinals 17982 and 18000 respectively, an 18-frame
+difference in this controlled zero-start case.
+
+```sh
+python timecode_label_replay.py --font /path/to/monospace.ttf
+```
+
+The optional replay requires FFmpeg with drawtext support and a local
+TrueType font containing the label glyphs. It renders fictional solid
+frames, samples the four positions, and compares them to literal label
+controls rendered with the same font. Two independent runs produced
+identical aggregate JSON. No NLE or actual conform process was tested;
+this is a native FFmpeg label experiment, separate from the stored MOV
+metadata check above.
