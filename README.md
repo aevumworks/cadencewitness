@@ -505,6 +505,11 @@ test and not a complete display-shape audit. It does not account for
 rotation matrices, crop/clean-aperture metadata, variable per-frame
 geometry, player scaling, color metadata or visual quality.
 
+A separate [chapter delivery receipt](CHAPTER-RECEIPT.md) checks exact chapter
+boundaries and titles. Native stream-copy controls retain the video packet
+hash and decoded pixels even when the entire chapter inventory disappears.
+It is a navigation metadata check, not a video quality score.
+
 An independent [color metadata receipt](COLOR-METADATA-RECEIPT.md)
 compares explicitly selected color declarations. A synthetic stream-copy
 replay shows identical packet data, native YUV samples and timestamps
