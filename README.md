@@ -647,3 +647,44 @@ resources using size, MIME and exact payload hashes, independently of decoded
 video equality. Run the native stream-copy regression with FFmpeg/FFprobe.
 
 - [Source timecode receipt](TIMECODE-RECEIPT.md): native MOV stream-copy controls preserve video packet/decoded hashes and timestamps while timecode changes or disappears.
+
+### Equal decoded frames can still carry different interlaced-field instructions
+
+The [field-order receipt](field_order_receipt.py) compares the first video
+stream's reported field-order declaration and the sequence of decoded frame
+flags. It is distinct from frame pixels, average frame rate, or timestamp
+acceptance. Unknown declarations or missing frame flags are unavailable,
+not a match.
+
+```sh
+python field_order_receipt.py reference.mkv delivered.mkv
+python -m unittest test_field_order_receipt -v
+```
+
+The native FFmpeg/ffprobe 7.1.6 replay generates eight 64×48 test-pattern
+frames at 8 fps, applies `setfield=prog/tff/bff`, and writes lossless
+FFV1 MKV. All three files' ordinary decoded YUV420p sequences have the
+same bytes and SHA-256. Applying the explicit filter
+`yadif=mode=send_field:parity=auto:deint=interlaced` with passthrough output
+timing yields:
+
+| Authored field flag | ffprobe stream order | Per-frame decoded flags | Ordinary frames | Explicit filter frames |
+| --- | --- | --- | ---: | ---: |
+| Progressive | progressive | progressive × 8 | 8 | 8 |
+| Top field first | tb | top first × 8 | 8 | 16 |
+| Bottom field first | bt | bottom first × 8 | 8 | 16 |
+
+The two explicitly filtered interlaced results also have different
+decoded byte digests. These are synthetic flag-only controls, not
+captured interlaced motion, automatic player behavior, or evidence that
+deinterlacing should be enabled for any particular video.
+
+The CLI exits 0 for matching declarations and complete flag order,
+1 for a known difference, and 2 when evidence cannot be obtained.
+It reports first differing overlapping frame index and differing
+flag counts without writing media. Frame flags are compared in ffprobe
+decoded order, not bound to independent PTS or content identity; those
+require separate frame/timeline receipts. The source-local pilot is
+restricted to a trusted local first video stream, capped at 100,000
+returned frames and a 60-second probe timeout. It is not a hard memory
+limit, track-selection audit, interlace detector or quality assessment.
