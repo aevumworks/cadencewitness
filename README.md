@@ -639,3 +639,9 @@ stream-copy retains the same raw PCM but can emit an altered or
 missing bext time reference. The local `bwf_origin_review.py` checks
 both the 64-bit sample reference and the independent PCM contract;
 missing is unknown, not zero. No audio or DAW placement is inferred.
+
+### Embedded attachment integrity
+
+[Matroska attachment receipt](ATTACHMENT-RECEIPT.md): verify named embedded
+resources using size, MIME and exact payload hashes, independently of decoded
+video equality. Run the native stream-copy regression with FFmpeg/FFprobe.
