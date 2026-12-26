@@ -846,3 +846,22 @@ installed font files. Supply suitable paths in your own local
 environment; fonts are not bundled. The replay uses a temporary directory
 and a single synthetic frame, not arbitrary subtitle rendering, a
 font-coverage certification or a production quality assessment.
+
+## Continuous test verification
+
+The [workflow](.github/workflows/test.yml) runs dependency-free
+timing and trace controls on Linux and Windows with Python 3.10/3.12.
+A separate Linux native job checks the full suite with FFmpeg, ffprobe,
+Pillow and the two explicit installed fonts. It requires actual passing
+tests for the subtitle font replay, WebVTT side-data receipt and native
+APNG/GIF controls; a skipped required check fails the receipt. Optional
+version-specific skips are reported separately, not counted as passes.
+
+```sh
+python -B verify_tests.py
+python -B verify_tests.py --native
+```
+
+The native job reports actual FFmpeg/ffprobe versions. Its test media
+are synthetic or the previously documented repository fixtures; the
+core job does not require media tools.

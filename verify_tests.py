@@ -1,0 +1,56 @@
+"""Report actual designated test passes separately from successful skips."""
+import argparse
+import json
+import shutil
+import subprocess
+import unittest
+
+CORE_MODULES=("test_band","test_input","test_long_gaps","test_schedule_grid",
+              "test_sensitivity","test_short_count","test_trace","test_trace_oracle","test_verify_tests")
+CORE_REQUIRED=(
+    "test_band.BandTests.test_exhaustive_against_joint_oracle",
+    "test_long_gaps.LongGapsTests.test_exhaustive_integer_oracle",
+    "test_short_count.MinimumShortTest.test_independent_discrete_oracle",
+    "test_trace_oracle.TraceOracleTest.test_exhaustive_small_boxes",
+    "test_verify_tests.ReceiptResultTest.test_only_actual_success_is_recorded",
+)
+NATIVE_REQUIRED=(
+    "test_subtitle_font_replay.SubtitleFontReplayTest.test_actual_missing_cjk_fallback",
+    "test_webvtt_settings_receipt.WebVTTSettingsTests.test_actual_native_cue_side_data_loss",
+    "test_apng_playback_receipt.APNGPlaybackTests.test_native_single_play_decoding",
+    "test_gif_loop_receipt.GifLoopTests.test_native_gif_same_frames_different_loop_declarations",
+)
+
+
+class ReceiptResult(unittest.TextTestResult):
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        self.passed=set()
+
+    def addSuccess(self,test):
+        self.passed.add(test.id())
+        super().addSuccess(test)
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--native",action="store_true")
+    args=p.parse_args()
+    if args.native:
+        for tool in ("ffmpeg","ffprobe"):
+            if not shutil.which(tool):
+                p.exit(2,f"required native tool missing: {tool}\n")
+            print(subprocess.check_output([tool,"-version"],text=True).splitlines()[0],flush=True)
+    loader=unittest.defaultTestLoader
+    suite=loader.discover(".") if args.native else loader.loadTestsFromNames(CORE_MODULES)
+    result=unittest.TextTestRunner(verbosity=2,resultclass=ReceiptResult).run(suite)
+    required=set(CORE_REQUIRED+(NATIVE_REQUIRED if args.native else ()))
+    missing=sorted(required-result.passed)
+    print(json.dumps({"tests":result.testsRun,"skipped":len(result.skipped),
+                      "required_passed":sorted(required & result.passed),
+                      "required_not_passed":missing,"suite_success":result.wasSuccessful()}))
+    return 0 if result.wasSuccessful() and not missing else 1
+
+
+if __name__=="__main__":
+    raise SystemExit(main())
