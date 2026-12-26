@@ -645,3 +645,5 @@ missing is unknown, not zero. No audio or DAW placement is inferred.
 [Matroska attachment receipt](ATTACHMENT-RECEIPT.md): verify named embedded
 resources using size, MIME and exact payload hashes, independently of decoded
 video equality. Run the native stream-copy regression with FFmpeg/FFprobe.
+
+- [Source timecode receipt](TIMECODE-RECEIPT.md): native MOV stream-copy controls preserve video packet/decoded hashes and timestamps while timecode changes or disappears.
