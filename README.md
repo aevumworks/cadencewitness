@@ -1,5 +1,7 @@
 # CadenceWitness
 
+[![Verify timing and media receipts](https://github.com/aevumworks/cadencewitness/actions/workflows/test.yml/badge.svg)](https://github.com/aevumworks/cadencewitness/actions/workflows/test.yml)
+
 **Same 30 Hz average. Same six gaps. Only one ordering proves a hard-spacing violation.**
 
 ## Try it offline
@@ -856,6 +858,13 @@ Pillow and the two explicit installed fonts. It requires actual passing
 tests for the subtitle font replay, WebVTT side-data receipt and native
 APNG/GIF controls; a skipped required check fails the receipt. Optional
 version-specific skips are reported separately, not counted as passes.
+
+The [first hosted run](https://github.com/aevumworks/cadencewitness/actions/runs/51984423986)
+passed all four core jobs (28 tests each, zero skips) and the Linux native
+job (114 tests, one version-qualified skip). FFmpeg 8.0.1 reproduced the
+four designated native font/WebVTT/APNG/GIF observations. The local
+FFmpeg 7.1.6 run passed all 114 tests, zero skips; see the actual runner
+logs for the different tool versions.
 
 ```sh
 python -B verify_tests.py
