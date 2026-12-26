@@ -732,3 +732,44 @@ one million blocks; it does not decode frame pixels, validate LZW or
 all GIF grammar, interpret other applications' extensions, certify
 timing or guarantee browser/player iteration. Pair with a real frame
 and viewer check where playback behavior matters.
+
+### APNG default image and actual played frames are independent
+
+A PNG fallback image can also be frame 1 of an APNG animation, or it
+can be a separate static image that is never played. The [PNG Third
+Edition animation specification](https://www.w3.org/TR/png-3/#4Concepts)
+and [Pillow APNG documentation](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#apng-sequences)
+distinguish these cases.
+
+Three original 4×4 solid-color APNGs written by Pillow 13.0.0 had
+three *indexed images* in all cases. Actual FFmpeg 7.1.6 single-play
+decoding with `-ignore_loop 1 -fps_mode passthrough` and RGB24 raw
+output emitted the following exact pixel sequences:
+
+| Fixture | Static fallback | Indexed images | Actual decoded played frames |
+| --- | --- | ---: | --- |
+| A, included default | red | 3 | red, green, blue |
+| B, separate default | red | 3 | green, blue |
+| C, separate default | yellow | 3 | green, blue |
+
+A/B match the static preview but not playback; B/C match playback
+but not the preview. Compare the intended contract explicitly:
+
+```sh
+python -m pip install Pillow==13.0.0
+python apng_playback_receipt.py approved.png delivered.png --scope playback
+python apng_playback_receipt.py approved.png delivered.png --scope both
+python -m unittest test_apng_playback_receipt -v
+```
+
+Use `--scope preview` for static fallback equality; `playback` for
+ordered Pillow-decoded RGBA canvas digests, exact declared delays and
+play count; `both` for both (not exact byte identity). Exit 0 matches,
+1 differs, 2 unavailable. The bounded control-chunk walk crosschecks
+the actual Pillow indexing and animation control count and sequence;
+CRC or incomplete control records fail. It accepts only trusted
+local noninterlaced 8-bit RGB/RGBA APNGs up to 32 MiB, a 1024×1024
+canvas, at most 256 played frames and a 32-million-pixel decode budget.
+No source modification, no color-management equivalence, no general PNG
+validator, no proof of browser playback, timing implementation or
+visual equivalence in other readers.
