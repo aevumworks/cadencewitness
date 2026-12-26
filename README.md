@@ -76,6 +76,9 @@ stream time base rather than rounded decimal display values. Use
 PTS are rejected. It does not measure display timing or infer an error
 bound for an earlier source clock. [Reproduce the rounding demonstration](FFPROBE-CASE.md).
 
+For editorial handoff with a declared continuous interval, [locate the
+exact frame and identify the source bytes](FRAME-LOCATION-RECEIPT.md).
+
 ## When the clock error is unknown
 
 Use `--sensitivity` instead of `--error-ms` to see exactly where the
