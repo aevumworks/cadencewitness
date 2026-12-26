@@ -616,3 +616,11 @@ observations from native and libvpx decoders. In a controlled actual
 WebM fixture with the same container declarations, 192 of 256 alpha
 pixels differ; a fully opaque control agrees. This documents known
 decoder capability differences rather than a discovered codec defect.
+
+### Broadcast Wave placement can change while PCM is identical
+
+[Declared BWF origin receipt](BWF-ORIGIN-RECEIPT.md): real FFmpeg
+stream-copy retains the same raw PCM but can emit an altered or
+missing bext time reference. The local `bwf_origin_review.py` checks
+both the 64-bit sample reference and the independent PCM contract;
+missing is unknown, not zero. No audio or DAW placement is inferred.
