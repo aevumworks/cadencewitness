@@ -773,3 +773,41 @@ canvas, at most 256 played frames and a 32-million-pixel decode budget.
 No source modification, no color-management equivalence, no general PNG
 validator, no proof of browser playback, timing implementation or
 visual equivalence in other readers.
+
+### WebVTT text and timestamps can match while cue settings are lost
+
+A subtitle conversion can preserve every decoded text packet and exact
+start/duration but lose cue IDs and placement settings. These are
+separate packet side-data observations in native FFprobe. Compare
+standalone WebVTT tracks explicitly:
+
+```sh
+python webvtt_settings_receipt.py reference.vtt delivered.vtt
+python -m unittest test_webvtt_settings_receipt -v
+```
+
+The receipt requires a reference with observed cue settings. It compares
+exact packet timing, payload sequence, optional observed WebVTT ID
+digests and observed WebVTT Settings digests independently. The output
+reports equality and changed cue indices when the text and timing
+sequences align, not cue text, IDs, or settings themselves. Exit 0
+matches all four, 1 differs, 2 cannot review. Missing digest support or
+ambiguous side-data entries fail unavailable.
+
+Actual FFmpeg/FFprobe 7.1.6 on two invented cues with explicit IDs and
+line/position/align/size settings:
+
+| Delivery path | Exact timing and payload | Cue ID differences | Cue settings differences | Receipt |
+| --- | --- | --- | --- | --- |
+| Native WebVTT stream copy | Same | None | None | Match |
+| Changed first cue line/position settings only | Same | None | Cue 0 | Mismatch |
+| Native WebVTT → SRT → WebVTT | Same | Cues 0,1 | Cues 0,1 | Mismatch |
+
+The last path loses IDs and placement side data even though the packet
+hashes and millisecond timing remain identical. This is an observed
+format-conversion boundary; it does not imply a bug in FFmpeg.
+The test checks that the source bytes remain unchanged. Scope trusted
+local standalone WebVTT files ≤16 MiB and 1–10,000 packets using native
+FFprobe's observed side-data hashes. Not a complete WebVTT parser,
+region/style/CSS audit, semantic equivalent-settings normalization,
+browser rendering test, or subtitle accessibility certification.
