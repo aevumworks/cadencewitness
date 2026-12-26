@@ -47,3 +47,47 @@ python -m unittest test_chapter_receipt -v
 A separate exact-time case verifies equivalent times under a 1/1000
 and a 1/90000 timebase, and detects a one-tick difference. The receipt
 never modifies the source.
+
+## End-to-end: three independent delivery gates
+
+This workflow separates what was requested, what the output means,
+and whether the accepted bytes arrived intact. Use the source checkout
+of each linked project, not older binary downloads.
+
+- [BatchReceipt exact-stage](https://github.com/aevumworks/batchreceipt/tree/144f0ef3c590e4542e371037becfcc905028cedf)
+  checks the declared regular-file inventory right after production.
+- CadenceWitness checks the approved reference chapter inventory.
+- [PackReceipt](https://github.com/aevumworks/packreceipt/tree/5a76e1385c3ba165d695dba45fca11e8a446cb69)
+  freezes the accepted folder by path and SHA-256, then verifies the receiving folder.
+
+With those two checked-out source roots alongside CadenceWitness, run:
+
+```sh
+python chapter_delivery_pipeline.py --batchreceipt ../batchreceipt --packreceipt ../packreceipt
+```
+
+The replay runs actual FFmpeg and the three command-line programs on
+fictional temporary files. On Linux/FFmpeg 7.1.6 two fresh replays
+produced byte-identical JSON results. Every video had identical decoded
+YUV frames. Exit codes for the individual gates were:
+
+| Controlled condition | Batch stage | Chapters | Transfer |
+| --- | ---: | ---: | ---: |
+| Intended output and intact delivery | 0 | 0 | 0 |
+| Missing chapters before a deliberately wrong freeze | 0 | 1 | 0 |
+| Approved output replaced by chapter-less remux after freeze | 0 | 1 | 1 |
+| Exact approved file plus one extra hidden file | 1 | 0 | 1 |
+
+In the second row, the byte receipt intentionally freezes the wrong
+artifact only as a counterfactual to show that file equality does not
+imply editorial correctness. **In a real workflow, freeze only after
+both batch and chapter acceptance pass.** In the third row BatchReceipt
+ran before the replacement, while the chapter and transfer receipts
+evaluated the received copy. The last row copies the exact approved bytes
+and changes only membership; PackReceipt explicitly detects one added
+file and zero content modifications.
+
+These are complementary checks, not evidence of complete media QC.
+They do not upload, repair, or approve anything; all output is synthetic
+and temporary. The replay is optional rather than part of the single-repo
+unit suite because it requires two additional local checkouts.
