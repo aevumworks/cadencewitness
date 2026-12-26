@@ -688,3 +688,47 @@ require separate frame/timeline receipts. The source-local pilot is
 restricted to a trusted local first video stream, capped at 100,000
 returned frames and a 60-second probe timeout. It is not a hard memory
 limit, track-selection audit, interlace detector or quality assessment.
+
+### Identical GIF frames do not establish identical looping behavior
+
+Loop declaration is a separate delivery contract from the decoded
+frame sequence and per-frame duration. A native FFmpeg 7.1.6 GIF replay
+encoded the same invented 32×24 test pattern at 2 fps, producing three
+500 ms images. Pillow 13.0.0 verified identical RGBA bytes and durations
+for each corresponding frame across all four actual outputs:
+
+| FFmpeg muxer option | Pillow reported loop | Image count | Frame comparison |
+| --- | --- | ---: | --- |
+| `-loop -1` | absent | 3 | exact |
+| `-loop 0` | 0 | 3 | exact |
+| `-loop 1` | 1 | 3 | exact |
+| `-loop 2` | 2 | 3 | exact |
+
+Two malformed controls insert an additional contradictory loop count 2
+before or after the original zero extension. Pillow 13.0.0 still reports
+three frames but chooses loop 0 or 2 respectively in the two orders.
+The strict declaration receipt refuses both rather than using first- or
+last-value selection.
+
+Here 0 is the explicitly declared infinite-loop convention of the
+FFmpeg muxer; the other integer values are the raw Netscape loop
+extension counts. Absence is not an explicit zero. No viewer playback
+or repeat-count interpretation across players was measured.
+
+```sh
+python gif_loop_receipt.py delivery.gif --expected-loop 0
+python gif_loop_receipt.py delivery.gif --expected-loop absent
+python -m unittest test_gif_loop_receipt -v
+```
+
+The read-only structural checker reports a single explicit
+NETSCAPE2.0 loop count or its absence and the number of image
+descriptors. It walks bounded GIF blocks and subblocks rather than
+searching compressed data for a marker. It refuses duplicate or late
+loop declarations, the alternate ANIMEXTS1.0 loop extension, incomplete
+blocks and trailing data. Exit 0 matches the requested raw declaration,
+1 differs, and 2 means unsupported or unavailable. Up to 64 MiB and
+one million blocks; it does not decode frame pixels, validate LZW or
+all GIF grammar, interpret other applications' extensions, certify
+timing or guarantee browser/player iteration. Pair with a real frame
+and viewer check where playback behavior matters.
