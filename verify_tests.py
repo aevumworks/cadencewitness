@@ -6,7 +6,7 @@ import subprocess
 import unittest
 
 CORE_MODULES=("test_band","test_input","test_long_gaps","test_schedule_grid",
-              "test_sensitivity","test_short_count","test_trace","test_trace_oracle","test_verify_tests",
+              "test_sensitivity","test_short_count","test_subtitle_script_replay","test_trace","test_trace_oracle","test_verify_tests",
               "test_mp4_layout_receipt.MP4LayoutTests.test_bounded_header_inventory")
 CORE_REQUIRED=(
     "test_band.BandTests.test_exhaustive_against_joint_oracle",
@@ -15,6 +15,7 @@ CORE_REQUIRED=(
     "test_trace_oracle.TraceOracleTest.test_exhaustive_small_boxes",
     "test_verify_tests.ReceiptResultTest.test_only_actual_success_is_recorded",
     "test_mp4_layout_receipt.MP4LayoutTests.test_bounded_header_inventory",
+    "test_subtitle_script_replay.ScriptDeclarationTests.test_explicit_script_labels_and_missing_evidence",
 )
 NATIVE_REQUIRED=(
     "test_subtitle_font_replay.SubtitleFontReplayTest.test_actual_missing_cjk_fallback",

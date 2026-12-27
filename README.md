@@ -570,6 +570,13 @@ receipt unchanged but failed the subtitle check. Use it alongside
 the independent video receipt, not as a subtitle rendering or
 speech-alignment assessment.
 
+The [explicit Chinese subtitle script replay](SUBTITLE-SCRIPT-REPLAY.md)
+uses native MKVToolNix to inspect and bind Matroska BCP 47 declarations
+to extracted packet identities. Legacy ffprobe `chi` labels can agree
+even when named scripts are reversed; legacy-only is unverified for
+the script-specific contract. No new core dependency.
+
+
 ### Audio track roles and default selection
 
 The [audio role replay](AUDIO-ROLE-REPLAY.md) shows how a lossless

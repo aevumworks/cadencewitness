@@ -1,0 +1,142 @@
+{
+  "cases": {
+    "correct": {
+      "ffprobe_matching_ordinals": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "ffprobe_role_receipt": "matches",
+      "mkvextract_track_ids_by_cue": [
+        0,
+        1
+      ],
+      "mkvmerge_bcp47_by_cue": [
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "mkvmerge_default_forced_by_cue": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "mkvmerge_legacy_by_cue": [
+        "chi",
+        "chi"
+      ],
+      "script_specific_receipt": "matches"
+    },
+    "legacy_only": {
+      "ffprobe_matching_ordinals": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "ffprobe_role_receipt": "matches",
+      "mkvextract_track_ids_by_cue": [
+        0,
+        1
+      ],
+      "mkvmerge_bcp47_by_cue": [
+        null,
+        null
+      ],
+      "mkvmerge_default_forced_by_cue": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "mkvmerge_legacy_by_cue": [
+        "chi",
+        "chi"
+      ],
+      "script_specific_receipt": "unverified"
+    },
+    "reordered": {
+      "ffprobe_matching_ordinals": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "ffprobe_role_receipt": "matches",
+      "mkvextract_track_ids_by_cue": [
+        1,
+        0
+      ],
+      "mkvmerge_bcp47_by_cue": [
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "mkvmerge_default_forced_by_cue": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "mkvmerge_legacy_by_cue": [
+        "chi",
+        "chi"
+      ],
+      "script_specific_receipt": "matches"
+    },
+    "swapped": {
+      "ffprobe_matching_ordinals": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "ffprobe_role_receipt": "matches",
+      "mkvextract_track_ids_by_cue": [
+        0,
+        1
+      ],
+      "mkvmerge_bcp47_by_cue": [
+        "zh-Hant",
+        "zh-Hans"
+      ],
+      "mkvmerge_default_forced_by_cue": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "mkvmerge_legacy_by_cue": [
+        "chi",
+        "chi"
+      ],
+      "script_specific_receipt": "differs"
+    }
+  },
+  "ffprobe": "ffprobe version 7.1.6-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers",
+  "mkvmerge": "mkvmerge v92.0 ('Everglow') 64-bit"
+}

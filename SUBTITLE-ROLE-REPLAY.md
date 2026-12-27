@@ -19,6 +19,16 @@ All six variants use the same 30-frame, three-second video. The script checks FF
 
 The declared default and forced flags are **hints, not a guarantee of player behavior**; see [Matroska RFC 9559 section 19](https://www.rfc-editor.org/rfc/rfc9559.html#section-19) and [FFmpeg Matroska muxer](https://ffmpeg.org/ffmpeg-formats.html#matroska). The approved language labels are supplied externally; the example does not infer language from text. No actual customer material, sound, translated media, or playback validation is involved.
 
+### The legacy language label is a narrower contract
+
+[Explicit Chinese script declaration replay](SUBTITLE-SCRIPT-REPLAY.md):
+two Matroska subtitle tracks retain identical legacy `chi` labels,
+approved cue identities and role flags while the preferred BCP 47
+declarations are reversed. The existing ffprobe role receipt is
+correctly scoped to the metadata it actually sees; it is not a proof
+of a script-specific delivery contract. A separate native MKVToolNix
+demonstration verifies declarations by extracting each track's cue identity.
+
 ## Reproduce
 
 Save the script below beside `subtitle_receipt.py` and `ffprobe_timestamps.py` from this repository, then run `python subtitle_role_replay.py` with FFmpeg and ffprobe on PATH. All newly created media are temporary.
