@@ -12,8 +12,10 @@ CORE_MODULES=("test_band","test_input","test_long_gaps","test_schedule_grid",
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_aggregate_never_drops_an_unverified_item",
               "test_trace","test_trace_oracle","test_verify_tests",
               "test_mp4_layout_receipt.MP4LayoutTests.test_bounded_header_inventory",
-              "test_keyframe_gap_receipt.KeyframeGapTests.test_exact_bound_tail_and_first_key")
+              "test_keyframe_gap_receipt.KeyframeGapTests.test_exact_bound_tail_and_first_key",
+              "test_keyframe_gap_batch.KeyframeGapBatchTests.test_manifest_and_aggregate_fail_closed")
 CORE_REQUIRED=(
+    "test_keyframe_gap_batch.KeyframeGapBatchTests.test_manifest_and_aggregate_fail_closed",
     "test_band.BandTests.test_exhaustive_against_joint_oracle",
     "test_long_gaps.LongGapsTests.test_exhaustive_integer_oracle",
     "test_short_count.MinimumShortTest.test_independent_discrete_oracle",
@@ -28,6 +30,7 @@ CORE_REQUIRED=(
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_aggregate_never_drops_an_unverified_item",
 )
 NATIVE_REQUIRED=(
+    "test_keyframe_gap_batch.KeyframeGapBatchTests.test_native_three_deliveries_and_missing_file",
     "test_keyframe_gap_receipt.KeyframeGapTests.test_native_lossless_equal_frames_different_gop",
     "test_display_matrix.DisplayMatrixTests.test_same_reported_angle_hides_reflection",
     "test_subtitle_font_replay.SubtitleFontReplayTest.test_actual_missing_cjk_fallback",

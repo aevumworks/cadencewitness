@@ -1032,3 +1032,41 @@ player-specific seek measurement, physical random-access proof, closed-GOP
 validation, keyframe decoding independence or measured quality guarantee.
 The approved maximum is a user-specific condition, not a universal
 recommended GOP setting.
+
+### Review an approved batch of video clips
+
+A clip can meet the reported spacing bound while being truncated. With
+an independently approved expected frame count, the batch receipt catches
+that difference too. Prepare a CSV manifest outside the generated
+output, listing only the approved clip inventory:
+
+```csv
+id,path,duration_ms,max_gap_ms,expected_frames,video_stream
+preview-a,shot-a.mp4,2000,250,24,0
+preview-b,shot-b.mp4,2000,250,24,0
+```
+
+```sh
+python -B keyframe_gap_batch.py approved.csv received-videos --require-manifest-sha256 "$APPROVED_MANIFEST_SHA256"
+```
+
+The [batch command](keyframe_gap_batch.py) checks exact manifest bytes
+before accessing candidate videos, reads at most 32 declared items, and
+preserves each item's ID in the matches/differs/unverified lists. Paths
+must be distinct ordinary relative paths under the nominated root; linked
+or unavailable candidates are unverified. Each item independently checks
+reported gap, approved frame count and source hash. Exit 0 requires every
+listed item to match, 1 means a difference with no unavailable item,
+and 2 means unavailable evidence (which takes priority). Unlisted files
+are deliberately outside scope. Manifest is UTF-8 comma CSV with optional
+BOM; no media is written or modified, and no inferred duration or frame
+count is accepted.
+
+The [native test](test_keyframe_gap_batch.py) creates three original
+lossless H.264 files and one missing candidate. The 24-frame dense GOP
+passes; the 24-frame sparse GOP fails the gap bound; the 23-frame dense
+GOP passes the 250 ms spacing bound but fails the independently approved
+24-frame count. The missing item remains visible and a wrong manifest
+pin is refused before item checks. Frame count is still not a proof of
+correct image identity or timeline; use the frame-sequence/timeline
+receipts for that separate condition.
