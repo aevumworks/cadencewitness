@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import unittest
 
-CORE_MODULES=("test_hevc_parameter_contract.HEVCContractTests.test_pin_and_exact_array_schema","test_hevc_sample_entry_receipt.HEVCParserTests","test_hdr_side_data_contract","test_hdr_side_data_batch.HDRBatchTests.test_pinned_manifest_and_unverified_never_disappears","test_hdr_side_data_receipt.HDRSideDataTests.test_exact_rationals_unknown_and_alignment","test_band","test_input","test_long_gaps","test_schedule_grid",
+CORE_MODULES=("test_hevc_parameter_batch.HEVCBatchTests.test_manifest_and_missing_evidence","test_hevc_parameter_contract.HEVCContractTests.test_pin_and_exact_array_schema","test_hevc_sample_entry_receipt.HEVCParserTests","test_hdr_side_data_contract","test_hdr_side_data_batch.HDRBatchTests.test_pinned_manifest_and_unverified_never_disappears","test_hdr_side_data_receipt.HDRSideDataTests.test_exact_rationals_unknown_and_alignment","test_band","test_input","test_long_gaps","test_schedule_grid",
               "test_sensitivity","test_short_count","test_subtitle_script_replay","test_subtitle_script_receipt.ScriptReceiptTests.test_scoped_identity_not_track_ordinal_or_legacy_language",
               "test_subtitle_script_receipt.ScriptReceiptTests.test_duplicate_contract_member_refuses_before_native_access",
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_manifest_rejects_duplicate_ids_paths_and_members",
@@ -15,6 +15,7 @@ CORE_MODULES=("test_hevc_parameter_contract.HEVCContractTests.test_pin_and_exact
               "test_keyframe_gap_receipt.KeyframeGapTests.test_exact_bound_tail_and_first_key",
               "test_keyframe_gap_batch.KeyframeGapBatchTests.test_manifest_and_aggregate_fail_closed")
 CORE_REQUIRED=(
+    "test_hevc_parameter_batch.HEVCBatchTests.test_manifest_and_missing_evidence",
     "test_hevc_parameter_contract.HEVCContractTests.test_pin_and_exact_array_schema",
     "test_hevc_sample_entry_receipt.HEVCParserTests.test_length_delimited_sample_and_config_headers",
     "test_hdr_side_data_contract.HDRContractTests.test_compact_exact_runs_and_invalid_contracts",
@@ -35,6 +36,7 @@ CORE_REQUIRED=(
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_aggregate_never_drops_an_unverified_item",
 )
 NATIVE_REQUIRED=(
+    "test_hevc_parameter_batch.HEVCBatchTests.test_native_batch_parameter_and_placement_distinction",
     "test_hevc_parameter_contract.HEVCContractTests.test_native_identical_samples_changed_sps_contract",
     "test_hevc_sample_entry_receipt.HEVCNativeTests.test_native_tag_only_relabel_and_parameter_set_filter",
     "test_try_hdr_delivery.HDRQuickstartTests.test_native_cli_demo",

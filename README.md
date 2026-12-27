@@ -1186,3 +1186,42 @@ packet bytes and decoded frame hashes are independently reproduced.
 ```sh
 python -B -m unittest test_hevc_parameter_contract -v
 ```
+
+### Check a whole HEVC delivery roster without silently losing failures
+
+For multiple videos, [the batch command](hevc_parameter_batch.py)
+checks separate independently retained parameter contracts against
+an explicitly approved CSV. Rows are never inferred from the files
+that happen to arrive. The CSV header is:
+
+```csv
+id,contract_path,received_path,contract_sha256
+clip01,approved.json,clip01.mp4,CONTRACT_HASH
+```
+
+```sh
+python -B hevc_parameter_batch.py plan.csv approved-contracts received-videos --require-manifest-sha256 PLAN_HASH
+```
+
+Use separate trusted quiet ordinary directories, relative paths and
+an independently retained manifest SHA-256. At most 32 rows.
+The selected stream is pinned by each compact contract. A missing
+contract/video or unavailable native probe is listed as unverified;
+known changed parameter bytes and placement violations are kept as
+differences. A match binds the received file SHA-256 so that subsequent
+delivery acceptance can check the same bytes; it is not a video
+authenticity or complete playback-quality claim. Original sources,
+contracts and videos are never changed.
+
+Actual native FFmpeg controls verify success-only (exit 0), a batch
+with exact SPS drift and in-band parameter placement differences
+(exit 1), and a five-row batch adding a missing delivery and a missing
+contract (exit 2). In the final receipt, all five IDs remain and the
+two known differences are **not** suppressed by unavailable evidence.
+The source and received SHA-256 hashes remain unchanged.
+The bounded manifest also rejects duplicate IDs/paths, conflicting
+contract pins, escaping paths and incorrect manifest pins.
+
+```sh
+python -B -m unittest test_hevc_parameter_batch -v
+```
