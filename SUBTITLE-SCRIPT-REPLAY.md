@@ -124,3 +124,37 @@ explicitly restored copy with expected exit codes 0/0/1/2/1/2/2/0.
 Input and reference file hashes remain unchanged across every review.
 No media is modified or published; this is not a validator of visual
 appearance, translations or player selection.
+
+
+### Review a batch with explicit per-input identities
+
+When delivering several videos or subtitle packages, keep a JSON list
+of up to 64 planned candidates and independently approved contracts
+(relative paths are resolved from the manifest directory):
+
+```json
+[
+  {"id":"001","contract":"episode01/approved.json","candidate":"episode01/output.mkv"},
+  {"id":"002","contract":"episode02/approved.json","candidate":"episode02/output.mkv"}
+]
+```
+
+Run `python -B subtitle_script_batch_receipt.py plan.json` with the same
+native tools. It does not scan directories, write reports into them,
+repair media, or infer script labels. Duplicate IDs, duplicate resolved
+candidate paths and ambiguous JSON members are refused before native
+checks. Individual reviews run sequentially; a missing or unsupported
+candidate produces an explicit unverified row rather than interrupting
+or silently dropping that input. The result records all input IDs in
+three separate lists: matches, differs and unverified. Aggregate exit
+0 means all match, 1 means confirmed differences with no unverified
+items, 2 means at least one unverified item or invalid manifest; the
+per-input lists still report both confirmed differences and unverified
+items in a mixed batch.
+
+The native test observes a missing candidate first, a swapped-script
+file, a legacy-only file and a correct file last: exit 2 with all four
+rows present, separate missing/legacy and swapped IDs, and unchanged
+input hashes. A confirmed-only failure exits 1; all-match exits 0.
+This is a local acceptance receipt, not an atomic snapshot, proof of
+physical file uniqueness, retry authorization or publish workflow.

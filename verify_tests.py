@@ -8,6 +8,8 @@ import unittest
 CORE_MODULES=("test_band","test_input","test_long_gaps","test_schedule_grid",
               "test_sensitivity","test_short_count","test_subtitle_script_replay","test_subtitle_script_receipt.ScriptReceiptTests.test_scoped_identity_not_track_ordinal_or_legacy_language",
               "test_subtitle_script_receipt.ScriptReceiptTests.test_duplicate_contract_member_refuses_before_native_access",
+    "test_subtitle_script_batch_receipt.ScriptBatchTests.test_manifest_rejects_duplicate_ids_paths_and_members",
+    "test_subtitle_script_batch_receipt.ScriptBatchTests.test_aggregate_never_drops_an_unverified_item",
               "test_trace","test_trace_oracle","test_verify_tests",
               "test_mp4_layout_receipt.MP4LayoutTests.test_bounded_header_inventory")
 CORE_REQUIRED=(
@@ -20,6 +22,8 @@ CORE_REQUIRED=(
     "test_subtitle_script_replay.ScriptDeclarationTests.test_explicit_script_labels_and_missing_evidence",
     "test_subtitle_script_receipt.ScriptReceiptTests.test_scoped_identity_not_track_ordinal_or_legacy_language",
     "test_subtitle_script_receipt.ScriptReceiptTests.test_duplicate_contract_member_refuses_before_native_access",
+    "test_subtitle_script_batch_receipt.ScriptBatchTests.test_manifest_rejects_duplicate_ids_paths_and_members",
+    "test_subtitle_script_batch_receipt.ScriptBatchTests.test_aggregate_never_drops_an_unverified_item",
 )
 NATIVE_REQUIRED=(
     "test_subtitle_font_replay.SubtitleFontReplayTest.test_actual_missing_cjk_fallback",

@@ -84,6 +84,24 @@ def read_extracted(candidate, mkvmerge, mkvextract):
     return result
 
 
+def review_file(contract, candidate, mkvmerge="mkvmerge", mkvextract="mkvextract"):
+    """Read one explicitly specified contract/candidate; do not write a delivery."""
+    try:
+        # The native-tool evidence is deliberately required, rather than
+        # pretending a legacy ffprobe projection establishes script.
+        approved = read_contract(contract, reject_duplicate_keys=True)
+        if any(row[1] not in SCRIPT_LABELS for row in approved):
+            raise ValueError("contract requires explicit zh-Hans or zh-Hant")
+        if not candidate.is_file() or candidate.suffix.lower() != ".mkv":
+            raise ValueError("expected a local Matroska .mkv file")
+        actual = read_candidate(candidate)
+        result = review(approved, actual, read_extracted(candidate, mkvmerge, mkvextract))
+    except (OSError, ValueError, ZeroDivisionError, TypeError, AttributeError, KeyError,
+            RecursionError, subprocess.SubprocessError):
+        result = {"status": "unverified", "reason": "required script, role or cue evidence unavailable"}
+    return result
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("contract", type=Path)
@@ -91,19 +109,7 @@ def main(argv=None):
     p.add_argument("--mkvmerge", default="mkvmerge")
     p.add_argument("--mkvextract", default="mkvextract")
     a = p.parse_args(argv)
-    try:
-        # The native-tool evidence is deliberately required, rather than
-        # pretending a legacy ffprobe projection establishes script.
-        approved = read_contract(a.contract, reject_duplicate_keys=True)
-        if any(row[1] not in SCRIPT_LABELS for row in approved):
-            raise ValueError("contract requires explicit zh-Hans or zh-Hant")
-        if not a.candidate.is_file() or a.candidate.suffix.lower() != ".mkv":
-            raise ValueError("expected a local Matroska .mkv file")
-        actual = read_candidate(a.candidate)
-        result = review(approved, actual, read_extracted(a.candidate, a.mkvmerge, a.mkvextract))
-    except (OSError, ValueError, ZeroDivisionError, TypeError, AttributeError, KeyError,
-            RecursionError, subprocess.SubprocessError):
-        result = {"status": "unverified", "reason": "required script, role or cue evidence unavailable"}
+    result = review_file(a.contract, a.candidate, a.mkvmerge, a.mkvextract)
     print(json.dumps(result, indent=2))
     return {"matches": 0, "differs": 1, "unverified": 2}[result["status"]]
 

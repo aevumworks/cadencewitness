@@ -54,4 +54,4 @@ jobs:
       - name: Verify actual script-specific acceptance CLI
         run: |
           command -v mkvmerge && command -v mkvextract && command -v mkvpropedit
-          python -B -m unittest test_subtitle_script_receipt -v
+          python -B -m unittest test_subtitle_script_receipt test_subtitle_script_batch_receipt -v
