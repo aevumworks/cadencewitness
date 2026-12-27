@@ -8,7 +8,7 @@ MAX_BYTES=64*1024*1024
 MAX_BLOCKS=1_000_000
 
 
-def inspect(raw):
+def inspect(raw, *, bounded_canvas=False):
     if not isinstance(raw,bytes) or not 13<=len(raw)<=MAX_BYTES:
         raise ValueError("expected bounded GIF bytes")
     header=raw[:6]
@@ -47,8 +47,10 @@ def inspect(raw):
             return {"loop_count":loop,"image_descriptors":frames,"extension_present":loop is not None}
         if tag==0x2c:
             data=take(9)
-            width,height=struct.unpack_from("<HH",data,4)
+            left,top,width,height=struct.unpack_from("<HHHH",data,0)
             if not width or not height:raise ValueError("invalid GIF image rectangle")
+            if bounded_canvas and (left+width>w or top+height>h):
+                raise ValueError("GIF image rectangle exceeds logical screen")
             palette(data[8])
             if not 2<=take(1)[0]<=8:raise ValueError("unsupported GIF LZW code size")
             subblocks();frames+=1

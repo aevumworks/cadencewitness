@@ -31,6 +31,8 @@ NATIVE_REQUIRED=(
     "test_webvtt_settings_receipt.WebVTTSettingsTests.test_actual_native_cue_side_data_loss",
     "test_apng_playback_receipt.APNGPlaybackTests.test_native_single_play_decoding",
     "test_gif_loop_receipt.GifLoopTests.test_native_gif_same_frames_different_loop_declarations",
+    "test_gif_playback_receipt.GifPlaybackTests.test_native_disposal_changes_following_frame",
+    "test_gif_playback_receipt.GifPlaybackTests.test_transparency_projection",
     "test_mp4_layout_receipt.MP4LayoutTests.test_actual_faststart_same_packets_and_frames",
     "test_color_metadata_receipt.ColorMetadataTests.test_remux_chroma_location_changes_declaration_not_native_samples",
     "test_color_metadata_receipt.ColorMetadataTests.test_pixel_format_distinguishes_equal_common_rgb_conversion",

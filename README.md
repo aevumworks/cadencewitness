@@ -944,3 +944,38 @@ python -B -m unittest test_mp4_layout_receipt -v
 The first test uses invented headers; the required native test runs
 actual FFmpeg/FFprobe, checks every packet and all decoded frame bytes,
 and tests the three receipt outcomes before and after read-only review.
+
+### Equal GIF image data and delays can still produce different played frames
+
+[GIF playback receipt](gif_playback_receipt.py) compares the complete
+Pillow-composited RGBA frame of each position, its reported duration
+and the declared loop count. A three-frame authored fixture retains
+every compressed image descriptor and byte except one graphic-control
+extension disposal field. Both actual Pillow 13.0.0 and FFmpeg 7.1.6
+produce the same canonical visible RGBA for all nine decoded frames:
+
+| Second frame disposal | First and second frames | Third frame at prior blue tile |
+| --- | --- | --- |
+| Preserve (1) | Equal | Blue |
+| Restore background (2) | Equal | Transparent |
+| Restore prior (3) | Equal | Red |
+
+Both changed variants keep the same three image-data blocks and 100 ms
+delays, yet differ in the third displayed frame. FFmpeg and Pillow
+can use different ignored RGB values under alpha zero; the comparison
+normalizes only those invisible bytes, preserving every opaque pixel.
+
+```sh
+python -B gif_playback_receipt.py approved.gif received.gif
+python -B -m unittest test_gif_playback_receipt -v
+```
+
+Exit 0 means the limited playback receipt matches; 1 means differences;
+2 means unavailable evidence. Trusted local GIFs only, at most 16 MiB,
+256 frames, a 1024 × 1024 canvas, and 8 million total canvas pixels;
+out-of-canvas rectangles and ambiguous loop extensions are refused.
+The tool requires Pillow and reports hashes indirectly through comparison,
+not image pixels or paths. FFmpeg is required only for the native replay.
+This is not a general GIF validator or a promise about all players'
+delay clamping, loop scheduling or rendering. The synthetic controls
+do not demonstrate a newly discovered decoder defect.
