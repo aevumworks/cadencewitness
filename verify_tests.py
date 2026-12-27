@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import unittest
 
-CORE_MODULES=("test_hdr_side_data_receipt.HDRSideDataTests.test_exact_rationals_unknown_and_alignment","test_band","test_input","test_long_gaps","test_schedule_grid",
+CORE_MODULES=("test_hdr_side_data_batch.HDRBatchTests.test_pinned_manifest_and_unverified_never_disappears","test_hdr_side_data_receipt.HDRSideDataTests.test_exact_rationals_unknown_and_alignment","test_band","test_input","test_long_gaps","test_schedule_grid",
               "test_sensitivity","test_short_count","test_subtitle_script_replay","test_subtitle_script_receipt.ScriptReceiptTests.test_scoped_identity_not_track_ordinal_or_legacy_language",
               "test_subtitle_script_receipt.ScriptReceiptTests.test_duplicate_contract_member_refuses_before_native_access",
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_manifest_rejects_duplicate_ids_paths_and_members",
@@ -15,6 +15,7 @@ CORE_MODULES=("test_hdr_side_data_receipt.HDRSideDataTests.test_exact_rationals_
               "test_keyframe_gap_receipt.KeyframeGapTests.test_exact_bound_tail_and_first_key",
               "test_keyframe_gap_batch.KeyframeGapBatchTests.test_manifest_and_aggregate_fail_closed")
 CORE_REQUIRED=(
+    "test_hdr_side_data_batch.HDRBatchTests.test_pinned_manifest_and_unverified_never_disappears",
     "test_hdr_side_data_receipt.HDRSideDataTests.test_exact_rationals_unknown_and_alignment",
     "test_keyframe_gap_batch.KeyframeGapBatchTests.test_manifest_and_aggregate_fail_closed",
     "test_band.BandTests.test_exhaustive_against_joint_oracle",
@@ -31,6 +32,7 @@ CORE_REQUIRED=(
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_aggregate_never_drops_an_unverified_item",
 )
 NATIVE_REQUIRED=(
+    "test_hdr_side_data_batch.HDRBatchTests.test_native_batch_preserves_known_differences_and_missing_files",
     "test_hdr_side_data_receipt.HDRSideDataTests.test_native_late_mastering_and_content_light_changes",
     "test_keyframe_gap_batch.KeyframeGapBatchTests.test_native_three_deliveries_and_missing_file",
     "test_keyframe_gap_receipt.KeyframeGapTests.test_native_lossless_equal_frames_different_gop",

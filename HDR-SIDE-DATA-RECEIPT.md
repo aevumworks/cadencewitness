@@ -50,3 +50,37 @@ python -B -m unittest test_hdr_side_data_receipt -v
 
 The native test creates only fictional silent media and requires
 FFmpeg with libx265. No external recordings are used.
+
+## Audit a whole delivery without losing unavailable items
+
+For a set of independently approved reference files and received videos
+in separate directories, use a UTF-8 CSV with one row per delivery stream:
+
+```csv
+id,approved_path,received_path,approved_sha256,fields,video_stream
+clip-001,reference.mkv,clip-001.mkv,REPLACE_WITH_APPROVED_64_HEX_DIGEST,mastering|content_light,0
+```
+
+```sh
+python -B hdr_side_data_batch.py contract.csv approved-folder delivered-folder
+```
+
+Optional `--require-manifest-sha256 HEX` pins the complete CSV. Each
+reference SHA-256 is required and checked before and after probing. Relative
+POSIX paths are confined to separate non-overlapping roots; repeated
+delivered stream identities, conflicting reference pins, linked paths
+and unknown fields are refused. Reusing the same separately approved
+reference for more than one delivery is allowed.
+
+The aggregate has `matches`, `differs` and `unverified` ID lists.
+A missing delivery, wrong reference pin, absent approved metadata or
+unavailable probe is not silently dropped. Exit 2 takes precedence over
+1 if any item is unverified, while known differences remain reported.
+Exit 0 means every declared item matches. No files are written by the
+checker. The batch is deliberately bounded to 32 rows and the underlying
+trusted-file/frame/probe budgets.
+
+In the actual four-item batch test, complete delivery matches, changed
+mastering differs, missing and unknown-reference clips stay unverified.
+Use the ID lists to investigate, not to automatically overwrite or rerender
+deliveries.
