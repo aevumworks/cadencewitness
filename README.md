@@ -979,3 +979,12 @@ not image pixels or paths. FFmpeg is required only for the native replay.
 This is not a general GIF validator or a promise about all players'
 delay clamping, loop scheduling or rendering. The synthetic controls
 do not demonstrate a newly discovered decoder defect.
+
+## WebP subframes can be identical while composited playback differs
+
+[Native animated-WebP blend replay](WEBP-BLEND-REPLAY.md) changes a
+single frame-header bit in a native lossless Pillow/libwebp fixture.
+The encoded tiles, geometry, durations and loop remain identical,
+but two pixels become transparent in the replace arm. Opaque
+controls agree. This demonstrates another delivery boundary separate
+from the raw tile and timing receipt.
