@@ -26,6 +26,7 @@ CORE_REQUIRED=(
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_aggregate_never_drops_an_unverified_item",
 )
 NATIVE_REQUIRED=(
+    "test_display_matrix.DisplayMatrixTests.test_same_reported_angle_hides_reflection",
     "test_subtitle_font_replay.SubtitleFontReplayTest.test_actual_missing_cjk_fallback",
     "test_webvtt_settings_receipt.WebVTTSettingsTests.test_actual_native_cue_side_data_loss",
     "test_apng_playback_receipt.APNGPlaybackTests.test_native_single_play_decoding",

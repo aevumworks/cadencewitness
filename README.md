@@ -536,6 +536,18 @@ identity transform. Exact coefficient comparison is conservative and may
 flag equivalent representations. This is not an audit of player behavior,
 all rotation metadata, per-frame transforms, or subjective picture quality.
 
+The stronger [same-angle native regression](test_display_matrix.py) shows why
+the full matrix matters. With FFmpeg 7.1.6, stream-copy with a 180° rotation
+and the same rotation plus a vertical reflection both report −180°, 96 × 64,
+and identical four encoded packet hashes, stored frames and PTS. The first
+two diagonal matrix coefficients are (−65536, −65536) versus
+(−65536, +65536); default autorotation produces different frame bytes. Manual
+software hflip + vflip and hflip respectively reproduce those exact decoded
+bytes, while an independently remuxed same-matrix control passes. The
+existing receipt flags the second delivery with the explicit matrix mode.
+This synthetic silent fixture is a renderer-specific control, not a claim
+about all players or missing matrix metadata.
+
 ### Select the intended video track independently in each file
 
 The receipt normally checks video ordinal 0, not whichever track a player
