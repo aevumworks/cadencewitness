@@ -1094,3 +1094,51 @@ HEVC concatenation preserves all eight 10-bit decoded frames, PTS and
 stream color fields, while mastering peak or MaxCLL/MaxFALL changes at the
 fifth frame. The bounded receipt identifies the exact first difference;
 it checks reported declarations, not display tone mapping.
+
+### An HEVC MP4 tag is not evidence of its NAL placement
+
+A delivery may explicitly require `hvc1`, complete configuration
+parameter-set arrays (VPS/SPS/PPS), and no VPS/SPS/PPS in the selected
+video samples. Merely relabelling an `hev1` file can change the
+FourCC and configuration completeness flags **without changing the
+in-band NAL units**. Native FFmpeg 7.1.6 / libx265 control:
+a silent 96×64, 8-frame synthetic test pattern encoded with repeated
+headers, then stream-copied into two variants.
+
+| File | Video tag | In-band VPS/SPS/PPS counts | Decoded frames and PTS | Strict policy |
+| --- | --- | --- | --- | --- |
+| Original repeated headers | hev1 | 1 / 1 / 1 | identical | reject |
+| Tag-only remux | hvc1 | 1 / 1 / 1 | identical | reject |
+| Filtered native control | hvc1 | 0 / 0 / 0 | identical | accept |
+
+The first two have byte-identical ordered packet hashes, PTS/DTS and
+durations; the third changes packet bytes but retains identical
+decoded frame records. This controlled comparison does not show
+actual playback on Apple devices or all HEVC decoders, nor does it
+suggest removing parameter sets from arbitrary files (their configuration
+can change over time). The filtered control is known synthetic data.
+
+The [HEVC sample receipt](hevc_sample_entry_receipt.py) checks this
+explicit local policy, not complete standards conformance. It requires
+an ordinary nonfragmented MP4 with a selected FFprobe-visible HEVC
+`hvc1` or `hev1` video stream. It reads the reported configuration
+record, validates length-delimited NAL headers and the configuration
+VPS/SPS/PPS counts/completeness flags, and reads actual packet byte
+ranges from the file. Each byte range must hash exactly to the native
+reported packet digest; all selected reported packets are inspected,
+not just the first packet. If the report/offsets or configuration are
+unavailable it refuses rather than guess. Bounded trusted quiet
+files: 512 MiB, up to 100,000 packets, up to 16 MiB each.
+No full bitstream, parameter-set evolution, sample-description
+switching, fragmented MP4, encryption, device compatibility or
+encoder correctness proof. No file is modified.
+
+```sh
+python -B hevc_sample_entry_receipt.py delivery.mp4 --video-index 0
+python -B -m unittest test_hevc_sample_entry_receipt -v
+```
+
+Exit 0: declared policy met; 1: declaration/placement differs; 2:
+unavailable or invalid evidence. The native replay checks actual
+CLI exits, decoded frame equality and packet-hash controls;
+the pure parser also tests bounded lengths and malformed inputs.
