@@ -32,6 +32,22 @@ Averages and histograms tie. A check of each pair in isolation accepts both.
 Using the printed numbers as exact timestamps would flag both. The global
 check instead returns a shortest conflicting span you can verify directly.
 
+### Try actual video delivery acceptance
+
+With Python 3.10+ and FFmpeg/ffprobe (libx265 enabled):
+
+```sh
+python3 -S -B try_hdr_delivery.py
+```
+
+Creates tiny synthetic lossless HDR videos in a temporary directory, checks
+that decoded samples are identical, then tests an approved delivery,
+a changed mastering declaration and missing inputs. No existing media is
+read or modified. The original reference is archived away from the
+review path; the compact pinned JSON contract is enough to verify the
+selected declarations. Expected batch exits: **0, 1, 2**. See the
+[HDR delivery guide](HDR-SIDE-DATA-RECEIPT.md).
+
 ## Check your own timestamps
 
 Replace the numbers after `100/3` with **absolute callback timestamps**

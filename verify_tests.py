@@ -33,6 +33,7 @@ CORE_REQUIRED=(
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_aggregate_never_drops_an_unverified_item",
 )
 NATIVE_REQUIRED=(
+    "test_try_hdr_delivery.HDRQuickstartTests.test_native_cli_demo",
     "test_hdr_side_data_batch.HDRBatchTests.test_native_batch_preserves_known_differences_and_missing_files",
     "test_hdr_side_data_receipt.HDRSideDataTests.test_native_late_mastering_and_content_light_changes",
     "test_keyframe_gap_batch.KeyframeGapBatchTests.test_native_three_deliveries_and_missing_file",

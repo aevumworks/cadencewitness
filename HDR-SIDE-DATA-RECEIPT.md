@@ -51,6 +51,20 @@ python -B -m unittest test_hdr_side_data_receipt -v
 The native test creates only fictional silent media and requires
 FFmpeg with libx265. No external recordings are used.
 
+## Try the complete workflow in one command
+
+```sh
+python -S -B try_hdr_delivery.py
+```
+
+No downloads or real files are needed beyond Python and FFmpeg with libx265.
+The demonstration uses temporary synthetic media, checks decoded YUV equality
+independently, captures a pinned contract, moves the original away and
+invokes the actual batch CLI with three manifests. It succeeds only if all
+three exit/status combinations match the expected classifications.
+The byte sizes are measured, not fixed across encoder versions.
+Missing dependencies and failed classifications produce exit 2.
+
 ## Audit a whole delivery without losing unavailable items
 
 For a set of independently approved reference files and received videos
