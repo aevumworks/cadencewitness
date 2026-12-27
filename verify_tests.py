@@ -11,7 +11,8 @@ CORE_MODULES=("test_band","test_input","test_long_gaps","test_schedule_grid",
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_manifest_rejects_duplicate_ids_paths_and_members",
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_aggregate_never_drops_an_unverified_item",
               "test_trace","test_trace_oracle","test_verify_tests",
-              "test_mp4_layout_receipt.MP4LayoutTests.test_bounded_header_inventory")
+              "test_mp4_layout_receipt.MP4LayoutTests.test_bounded_header_inventory",
+              "test_keyframe_gap_receipt.KeyframeGapTests.test_exact_bound_tail_and_first_key")
 CORE_REQUIRED=(
     "test_band.BandTests.test_exhaustive_against_joint_oracle",
     "test_long_gaps.LongGapsTests.test_exhaustive_integer_oracle",
@@ -19,6 +20,7 @@ CORE_REQUIRED=(
     "test_trace_oracle.TraceOracleTest.test_exhaustive_small_boxes",
     "test_verify_tests.ReceiptResultTest.test_only_actual_success_is_recorded",
     "test_mp4_layout_receipt.MP4LayoutTests.test_bounded_header_inventory",
+    "test_keyframe_gap_receipt.KeyframeGapTests.test_exact_bound_tail_and_first_key",
     "test_subtitle_script_replay.ScriptDeclarationTests.test_explicit_script_labels_and_missing_evidence",
     "test_subtitle_script_receipt.ScriptReceiptTests.test_scoped_identity_not_track_ordinal_or_legacy_language",
     "test_subtitle_script_receipt.ScriptReceiptTests.test_duplicate_contract_member_refuses_before_native_access",
@@ -26,6 +28,7 @@ CORE_REQUIRED=(
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_aggregate_never_drops_an_unverified_item",
 )
 NATIVE_REQUIRED=(
+    "test_keyframe_gap_receipt.KeyframeGapTests.test_native_lossless_equal_frames_different_gop",
     "test_display_matrix.DisplayMatrixTests.test_same_reported_angle_hides_reflection",
     "test_subtitle_font_replay.SubtitleFontReplayTest.test_actual_missing_cjk_fallback",
     "test_webvtt_settings_receipt.WebVTTSettingsTests.test_actual_native_cue_side_data_loss",

@@ -994,3 +994,41 @@ observes 16 actual option/fixture combinations: coalescing the
 transparent replace variant without enabling alpha first loses two
 transparent pixels; putting `-alpha on` before `-coalesce` restores
 exact RGBA agreement with the native Pillow fixture in this tool build.
+
+## Equal decoded frames can still have different reported keyframe spacing
+
+For workflows with an independently approved bound on reported sync-frame
+spacing (such as an editing proxy or a specific delivery checklist), an
+identical picture and frame timeline do not establish that bound.
+
+Two actual lossless H.264 clips encoded with FFmpeg 7.1.6/libx264 from
+its original synthetic test pattern have all 24 decoded YUV frames
+byte-identical and every presentation timestamp identical (12 fps,
+2 seconds). Only the configured GOP changes.
+
+| Native clip | Frames | Reported keyframes | Longest keyframe interval including final tail |
+| --- | ---: | ---: | ---: |
+| GOP 1 | 24 | 24 | 250/3 ms |
+| GOP 12 | 24 | 2 | 1000 ms |
+
+For a deliberately chosen 250 ms limit, the first clip matches and the
+second does not. This is not a codec error, quality score or measured
+seek performance. It is a distinct, explicit delivery condition.
+
+```sh
+python -B keyframe_gap_receipt.py received.mp4 --duration-ms 2000 --max-gap-ms 250
+python -B -m unittest test_keyframe_gap_receipt -v
+```
+
+The command uses ffprobe's decoded frame key_frame and exact integer PTS
+with the selected stream time base (default video ordinal 0). It requires
+a flagged first frame, strictly increasing timestamps and a separately
+declared presentation end relative to first PTS. It checks every interval
+between reported keyframes and the final tail against the inclusive
+approved bound. SHA-256 before/after identifies the ordinary stable source
+without editing it. Exit 0 matches, 1 differs, 2 unavailable. Scope:
+trusted local video up to 64 MiB, bounded frame inventory; no network,
+player-specific seek measurement, physical random-access proof, closed-GOP
+validation, keyframe decoding independence or measured quality guarantee.
+The approved maximum is a user-specific condition, not a universal
+recommended GOP setting.
