@@ -26,6 +26,43 @@ def run(*args):
                                    timeout=30)
 
 
+def inspect_case(mkvmerge, mkvextract, out, folder, reference, approved):
+    old = receipt(approved, read_candidate(out))
+    tracks = json.loads(run(mkvmerge, "-J", out))["tracks"]
+    if len(tracks) != 2 or any(t["type"] != "subtitles" for t in tracks):
+        raise RuntimeError("expected exactly two subtitle-only native tracks")
+    # Bind MKVToolNix metadata by extracting each identified track ID.
+    # Never assume that its ID equals ffprobe's stream ordinal.
+    modern = [None, None]
+    legacy = [None, None]
+    flags = [None, None]
+    ids = [None, None]
+    for t in tracks:
+        extract = folder / f"track-{t['id']}.srt"
+        run(mkvextract, out, "tracks", f"{t['id']}:{extract}")
+        cue = read_subtitles(extract)
+        identity = [i for i, ref in enumerate(reference) if ref == cue]
+        if len(identity) != 1 or ids[identity[0]] is not None:
+            raise RuntimeError("extracted cue identity unavailable or ambiguous")
+        i = identity[0]
+        prop = t["properties"]
+        ids[i] = t["id"]
+        modern[i] = prop.get("language_ietf")
+        legacy[i] = prop.get("language")
+        flags[i] = [prop.get("default_track"), prop.get("forced_track")]
+    if None in ids or flags != [[True, False], [False, False]] or old["status"] != "matches":
+        raise RuntimeError("native cue/default/forced control failed")
+    return {
+        "ffprobe_role_receipt": old["status"],
+        "ffprobe_matching_ordinals": old["matching_candidate_ordinals"],
+        "mkvextract_track_ids_by_cue": ids,
+        "mkvmerge_legacy_by_cue": legacy,
+        "mkvmerge_bcp47_by_cue": modern,
+        "mkvmerge_default_forced_by_cue": flags,
+        "script_specific_receipt": script_status(modern),
+    }
+
+
 def replay(mkvmerge, mkvextract):
     with TemporaryDirectory(prefix="subtitle-script-") as tmp:
         root = Path(tmp)
@@ -51,40 +88,7 @@ def replay(mkvmerge, mkvextract):
                 args += ["--language", "0:" + labels[i], "--default-track-flag",
                          "0:" + str(int(DEFAULTS[i])), refs[i]]
             run(*args)
-            old = receipt(approved, read_candidate(out))
-            tracks = json.loads(run(mkvmerge, "-J", out))["tracks"]
-            if len(tracks) != 2 or any(t["type"] != "subtitles" for t in tracks):
-                raise RuntimeError("expected exactly two subtitle-only native tracks")
-            # Bind MKVToolNix metadata by extracting each identified track ID.
-            # Never assume that its ID equals ffprobe's stream ordinal.
-            modern = [None, None]
-            legacy = [None, None]
-            flags = [None, None]
-            ids = [None, None]
-            for t in tracks:
-                extract = folder / f"track-{t['id']}.srt"
-                run(mkvextract, out, "tracks", f"{t['id']}:{extract}")
-                cue = read_subtitles(extract)
-                identity = [i for i, ref in enumerate(reference) if ref == cue]
-                if len(identity) != 1 or ids[identity[0]] is not None:
-                    raise RuntimeError("extracted cue identity unavailable or ambiguous")
-                i = identity[0]
-                prop = t["properties"]
-                ids[i] = t["id"]
-                modern[i] = prop.get("language_ietf")
-                legacy[i] = prop.get("language")
-                flags[i] = [prop.get("default_track"), prop.get("forced_track")]
-            if None in ids or flags != [[True, False], [False, False]] or old["status"] != "matches":
-                raise RuntimeError("native cue/default/forced control failed")
-            cases[name] = {
-                "ffprobe_role_receipt": old["status"],
-                "ffprobe_matching_ordinals": old["matching_candidate_ordinals"],
-                "mkvextract_track_ids_by_cue": ids,
-                "mkvmerge_legacy_by_cue": legacy,
-                "mkvmerge_bcp47_by_cue": modern,
-                "mkvmerge_default_forced_by_cue": flags,
-                "script_specific_receipt": script_status(modern),
-            }
+            cases[name] = inspect_case(mkvmerge, mkvextract, out, folder, reference, approved)
         want = {"correct": "matches", "swapped": "differs",
                 "reordered": "matches", "legacy_only": "unverified"}
         if any(cases[name]["script_specific_receipt"] != expected for name, expected in want.items()):

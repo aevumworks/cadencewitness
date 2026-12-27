@@ -46,3 +46,8 @@ jobs:
           python -B subtitle_script_replay.py > observed-script.json
           cat observed-script.json
           python -c 'import json; a=json.load(open("observed-script.json")); b=json.load(open("subtitle-script-observed.json")); assert a["cases"] == b["cases"]'
+      - name: Reproduce native FFmpeg subtitle declaration loss and explicit restoration
+        run: |
+          python -B subtitle_script_remux_replay.py > observed-script-remux.json
+          cat observed-script-remux.json
+          python -c 'import json; a=json.load(open("observed-script-remux.json")); b=json.load(open("subtitle-script-remux-observed.json")); assert all(a[k]==b[k] for k in ("cases","original_unchanged","stream_copy_unchanged"))'

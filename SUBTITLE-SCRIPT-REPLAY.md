@@ -43,3 +43,40 @@ predict player selection/appearance.
 The demo changes no core prerequisites and does not contact any service,
 use actual customer media, contain music or voice, or claim a bug in all
 FFmpeg releases. Only temporary invented subtitle files are created.
+
+
+## Actual FFmpeg stream copy can remove the preferred declaration
+
+With the same tools plus FFmpeg and mkvpropedit, run:
+
+```sh
+python -S -B subtitle_script_remux_replay.py
+```
+
+This second replay starts with the **correct** two-track original and
+uses an actual `ffmpeg -map 0:s -c copy -default_mode passthrough`
+operation on the subtitle-only Matroska file. The approved exact cue
+packets, rational timing, default and forced flags, and legacy `chi`
+labels still match, yet MKVToolNix reports neither preferred script
+declaration on the copy. This is loss of evidence through a real
+remux, not the authored swapped-label control above.
+
+| Native stage | LanguageBCP47 by approved cue | Legacy receipt | Script-specific receipt |
+| --- | --- | --- | --- |
+| Correct original | zh-Hans / zh-Hant | matches | matches |
+| FFmpeg stream copy | absent / absent | matches | unverified |
+| Separate metadata-restored copy | zh-Hans / zh-Hant | matches | matches |
+
+The repair copies the remux into a **new, fictional file**, binds each
+subtitle track ID to its extracted approved cue identity, then uses
+mkvpropedit to set the independently approved labels. Never infer
+labels or trust a track ordinal alone for real content. It checks cue
+identity and flags again after editing. Original and unmodified remux
+files remain byte-identical to their earlier hashes. No subtitle
+re-encoding is used and no sound/video is present. This does not prove
+that all other metadata is unchanged or a player will choose a track.
+
+[Recorded native report](subtitle-script-remux-observed.json) uses
+FFmpeg/ffprobe 7.1.6 and MKVToolNix 92.0. The exact outcome is scoped
+to these test fixtures and versions, not an assertion that every
+FFmpeg version loses the same data.
