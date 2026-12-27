@@ -45,3 +45,40 @@ class ColorMetadataTests(unittest.TestCase):
             self.assertEqual(digest(old, "packet"), digest(changed, "packet"))
             self.assertEqual(digest(old, "yuv420p"), digest(changed, "yuv420p"))
             self.assertNotEqual(digest(old, "rgb24"), digest(changed, "rgb24"))
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"),"requires FFmpeg and ffprobe")
+    def test_remux_chroma_location_changes_declaration_not_native_samples(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);base=root/"base.mkv";a=root/"reference.mkv";b=root/"left.mkv";c=root/"center.mkv"
+            subprocess.run(["ffmpeg","-v","error","-f","lavfi","-i","testsrc2=size=64x64:rate=4:duration=1",
+                "-an","-c:v","ffv1","-pix_fmt","yuv420p",str(base)],check=True,timeout=30)
+            for path,loc in ((a,"center"),(b,"left"),(c,"center")):
+                subprocess.run(["ffmpeg","-v","error","-i",str(base),"-map","0:v:0","-c","copy",
+                    "-chroma_sample_location",loc,str(path)],check=True,timeout=30)
+            def digest(path,args):
+                return hashlib.sha256(subprocess.check_output(["ffmpeg","-v","error","-i",str(path),
+                    "-map","0:v:0",*args,"-"],timeout=30)).hexdigest()
+            for path in (b,c):
+                for args in (["-c","copy","-f","hash"],["-an","-pix_fmt","yuv420p","-f","rawvideo"]):
+                    self.assertEqual(digest(a,args),digest(path,args))
+            self.assertEqual([probe(p)["chroma_location"] for p in (a,b,c)],["center","left","center"])
+            self.assertEqual([r["state"] for r in compare(probe(a),probe(b),["chroma_location","pix_fmt"])["fields"]],
+                             ["difference","match"])
+            self.assertTrue(compare(probe(a),probe(c),["chroma_location","pix_fmt"])["matches"])
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"),"requires FFmpeg and ffprobe")
+    def test_pixel_format_distinguishes_equal_common_rgb_conversion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);a=root/"eight.mkv";b=root/"ten.mkv"
+            subprocess.run(["ffmpeg","-v","error","-f","lavfi","-i","color=black:size=64x64:rate=4:duration=1",
+                "-an","-c:v","ffv1","-pix_fmt","yuv420p",str(a)],check=True,timeout=30)
+            subprocess.run(["ffmpeg","-v","error","-i",str(a),"-vf","format=yuv420p10le",
+                "-an","-c:v","ffv1",str(b)],check=True,timeout=30)
+            self.assertEqual([probe(p)["pix_fmt"] for p in (a,b)],["yuv420p","yuv420p10le"])
+            for mode in ("yuv420p","rgb24"):
+                def decoded(path):
+                    return subprocess.check_output(["ffmpeg","-v","error","-i",str(path),"-map","0:v:0",
+                        "-an","-pix_fmt",mode,"-f","rawvideo","-"],timeout=30)
+                x,y=decoded(a),decoded(b)
+                self.assertEqual(x,y);self.assertGreater(len(x),0)
+            self.assertEqual(compare(probe(a),probe(b),["pix_fmt"])["fields"][0]["state"],"difference")

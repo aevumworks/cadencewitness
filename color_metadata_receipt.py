@@ -1,10 +1,10 @@
-"""Compare explicitly selected video color declarations, not color fidelity."""
+"""Compare explicitly selected video color and pixel-representation declarations, not color fidelity."""
 import argparse
 import json
 from pathlib import Path
 import subprocess
 
-FIELDS = ("color_range", "color_space", "color_primaries", "color_transfer")
+FIELDS = ("color_range", "color_space", "color_primaries", "color_transfer", "chroma_location", "pix_fmt")
 UNKNOWN = {"", "unknown", "unspecified", "reserved", "n/a"}
 
 

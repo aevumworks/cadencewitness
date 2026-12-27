@@ -43,3 +43,34 @@ python -m unittest test_color_metadata_receipt -v
 
 The optional native replay generates the test clips locally and uses
 FFmpeg/ffprobe; no external recordings or audio are used.
+
+## Chroma location and native pixel format
+
+The same color receipt can explicitly require `chroma_location` or
+`pix_fmt` (the first video stream's reported decoded pixel format).
+
+```sh
+python color_metadata_receipt.py approved.mkv delivered.mkv --field chroma_location --field pix_fmt
+```
+
+Two additional synthetic FFmpeg 7.1.6 controls demonstrate why these
+declarations are independent of a common converted pixel comparison:
+
+- A four-frame 64×64 FFV1 Matroska fixture declared center chroma
+  location. Stream-copy remux to left preserves encoded packets and
+  decoded YUV420p bytes; the center control retains the declaration.
+  The actual default RGB24 conversion was also identical here, a
+  **negative visual result**, not evidence that all conversion paths
+  or players disregard chroma siting.
+- A generated black four-frame clip was encoded as yuv420p, then
+  converted and encoded as yuv420p10le. The explicitly converted
+  YUV420p and RGB24 byte streams were identical in the two clips.
+  The reported native pixel formats differed; the receipt detects
+  that representation change even when these common-output pixels
+  match. The fixture does not demonstrate additional captured dynamic
+  range or effective precision after an upconversion.
+
+Both native tests are required in hosted integration CI. No recording
+or audio is used. Stream declarations are not proof of per-frame
+metadata, actual sensor depth, chroma interpolation fidelity or
+playback equivalence.

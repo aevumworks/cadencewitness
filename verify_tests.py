@@ -22,6 +22,8 @@ NATIVE_REQUIRED=(
     "test_apng_playback_receipt.APNGPlaybackTests.test_native_single_play_decoding",
     "test_gif_loop_receipt.GifLoopTests.test_native_gif_same_frames_different_loop_declarations",
     "test_mp4_layout_receipt.MP4LayoutTests.test_actual_faststart_same_packets_and_frames",
+    "test_color_metadata_receipt.ColorMetadataTests.test_remux_chroma_location_changes_declaration_not_native_samples",
+    "test_color_metadata_receipt.ColorMetadataTests.test_pixel_format_distinguishes_equal_common_rgb_conversion",
 )
 
 
