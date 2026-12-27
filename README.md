@@ -1070,3 +1070,11 @@ GOP passes the 250 ms spacing bound but fails the independently approved
 pin is refused before item checks. Frame count is still not a proof of
 correct image identity or timeline; use the frame-sequence/timeline
 receipts for that separate condition.
+
+## Detect late HDR mastering / content-light metadata changes
+
+[HDR frame side-data receipt](HDR-SIDE-DATA-RECEIPT.md): actual lossless
+HEVC concatenation preserves all eight 10-bit decoded frames, PTS and
+stream color fields, while mastering peak or MaxCLL/MaxFALL changes at the
+fifth frame. The bounded receipt identifies the exact first difference;
+it checks reported declarations, not display tone mapping.
