@@ -1142,3 +1142,47 @@ Exit 0: declared policy met; 1: declaration/placement differs; 2:
 unavailable or invalid evidence. The native replay checks actual
 CLI exits, decoded frame equality and packet-hash controls;
 the pure parser also tests bounded lengths and malformed inputs.
+
+### Equal HEVC packets and correct hvc1 placement can hide different SPS bytes
+
+A second independent property is the exact approved configuration
+parameter arrays. Native FFmpeg 7.1.6 stream copy with
+`hevc_metadata=colour_primaries=9:transfer_characteristics=16:matrix_coefficients=9`
+changes the SPS video usability/color declarations of an already
+`hvc1` synthetic file. Both clips meet the preceding placement policy
+with no in-band VPS/SPS/PPS; their packet data hashes, ordered timestamps,
+durations and decoded frame records agree exactly. The approved VPS
+and PPS hashes still match; **only SPS (NAL type 33) differs**.
+This is an intentional native metadata edit, not a defect or a claim
+that the pictures look identical after display color processing.
+
+For a workflow requiring exact unchanged parameter arrays,
+[the parameter contract](hevc_parameter_contract.py) captures a small
+versioned JSON witness from a separately hash-approved input file,
+then verifies a recipient file against that independently retained
+contract SHA-256:
+
+```sh
+python -B hevc_parameter_contract.py capture approved.mp4 --require-source-sha256 SOURCE_HASH --out parameters.json
+python -B hevc_parameter_contract.py verify parameters.json candidate.mp4 --require-contract-sha256 CONTRACT_HASH
+```
+
+The contract pins the selected video ordinal, NAL length field width
+and ordered SHA-256 roster of VPS/SPS/PPS NAL bytes, including count
+and exact identity; it requires the existing hvc1 placement policy at
+capture and verification. It does not compare unrelated config arrays
+or overall extradata, prove sample-description switching, or validate
+actual syntax semantics/decoder compatibility. It is a preapproved
+exact-declaration check, not a mechanism for automatically altering
+color or decoding metadata. Output capture is exclusive and no source
+or candidate is modified. A contract hash establishes evidence
+identity, not provenance or authority by itself. Exit 0 matches,
+1 differs, 2 unavailable or invalid evidence.
+
+Native tests include exact remux acceptance, changed SPS rejection,
+wrong source/contract pins and original source preservation; equal
+packet bytes and decoded frame hashes are independently reproduced.
+
+```sh
+python -B -m unittest test_hevc_parameter_contract -v
+```

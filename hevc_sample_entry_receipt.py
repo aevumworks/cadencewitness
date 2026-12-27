@@ -34,23 +34,23 @@ def nal_type(nal):
     return (nal[0]>>1)&63
 
 
-def config(data):
+def config(data, *, include_hashes=False):
     if len(data)<23 or data[0]!=1:raise ValueError("expected HEVCDecoderConfigurationRecord")
     width=(data[21]&3)+1
     if width not in (1,2,4):raise ValueError("unsupported NAL length width")
-    p=23;counts=Counter();complete={}
+    p=23;counts=Counter();complete={};hashes={}
     for _ in range(data[22]):
         if p+3>len(data):raise ValueError("truncated config array")
         kind=data[p]&63;flag=bool(data[p]&128);count=int.from_bytes(data[p+1:p+3],"big");p+=3
         if kind in complete:raise ValueError("duplicate config NAL array")
-        complete[kind]=flag
+        complete[kind]=flag;hashes[kind]=[]
         for _ in range(count):
             if p+2>len(data):raise ValueError("truncated config NAL length")
             length=int.from_bytes(data[p:p+2],"big");p+=2
             if p+length>len(data) or nal_type(data[p:p+length])!=kind:raise ValueError("invalid config NAL")
-            counts[kind]+=1;p+=length
+            counts[kind]+=1;hashes[kind].append(hashlib.sha256(data[p:p+length]).hexdigest());p+=length
     if p!=len(data):raise ValueError("unexpected config tail")
-    return width,counts,complete
+    return (width,counts,complete,hashes) if include_hashes else (width,counts,complete)
 
 
 def sample(data,width):
@@ -82,7 +82,7 @@ def review(path,index=0):
               "stream=codec_name,codec_tag_string,extradata,extradata_size"],index)["streams"]
     if len(s)!=1 or s[0]["codec_name"]!="hevc" or s[0]["codec_tag_string"] not in ("hvc1","hev1"):
         raise ValueError("expected one selected HEVC MP4 video stream")
-    s=s[0];data=parse_hex_dump(s["extradata"],int(s["extradata_size"]));width,params,flags=config(data)
+    s=s[0];data=parse_hex_dump(s["extradata"],int(s["extradata_size"]));width,params,flags,hashes=config(data,include_hashes=True)
     packets=probe(path,["-show_packets","-show_data_hash","sha256","-show_entries","packet=pos,size,data_hash"],index)["packets"]
     if not 1<=len(packets)<=MAX_PACKETS:raise ValueError("packet budget")
     counts=Counter();affected=0;total=0
@@ -107,6 +107,8 @@ def review(path,index=0):
             "video_index":index,"codec_tag":s["codec_tag_string"],"packets":len(packets),
             "length_width":width,"config_parameter_counts":{str(k):params[k] for k in sorted(PARAMS)},
             "config_complete":{str(k):flags.get(k,False) for k in sorted(PARAMS)},
+            "config_parameter_sha256":{str(k):hashes.get(k,[]) for k in sorted(PARAMS)},
+            "configuration_sha256":hashlib.sha256(data).hexdigest(),
             "inband_parameter_counts":{str(k):counts[k] for k in sorted(PARAMS)},
             "packets_with_inband_parameters":affected,"native_packet_hashes_verified":True}
 
