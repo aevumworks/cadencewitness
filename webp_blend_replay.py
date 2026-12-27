@@ -69,8 +69,8 @@ def observe(data):
     return {"size":size,"loop":loop,"frames":fields,"playback":sequence}
 
 
-def replay():
-    from PIL import Image,features,__version__
+def fixtures():
+    from PIL import Image
     rows={}
     for kind in ("transparent","opaque"):
         with Image.new("RGBA",(4,2),R) as first, first.copy() as second:
@@ -86,8 +86,15 @@ def replay():
         difference=[i for i,(a,b) in enumerate(zip(blend,replace)) if a!=b]
         if len(blend)!=len(replace) or difference!=[frame_headers(data)[1]["flag_index"]]:
             raise ValueError("expected only one frame-header flag difference")
-        rows[kind]={"only_blend_flag_changed":True,
-                    "blend":observe(blend),"replace":observe(replace)}
+        rows[kind]={"blend":blend,"replace":replace}
+    return rows
+
+
+def replay():
+    from PIL import features,__version__
+    rows={kind:{"only_blend_flag_changed":True,
+                **{name:observe(data) for name,data in variants.items()}}
+          for kind,variants in fixtures().items()}
     return {"pillow":__version__,"libwebp":features.version("webp"),"cases":rows}
 
 

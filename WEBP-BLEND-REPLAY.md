@@ -42,3 +42,49 @@ This is a valid authored control, not evidence that a particular
 browser or export tool changed the flag, nor a universal WebP
 validator. Actual playback timing, color management and partially
 transparent blends are outside this test.
+
+## Actual conversion control: enable alpha before coalescing
+
+The same authored animations were also decoded and composited by
+ImageMagick 7.1.1-43 Q16 (Linux). Its native
+[`-coalesce`](https://imagemagick.org/script/command-line-options.php#coalesce)
+and [`-alpha`](https://imagemagick.org/script/command-line-options.php#alpha)
+options can be ordered differently. These are output observations,
+not an inference about a particular ImageMagick implementation defect.
+
+```sh
+python webp_imagemagick_replay.py
+python -m unittest test_webp_imagemagick_replay -v
+```
+
+For both blend declarations and both checker variants, the replay
+requests a raw RGBA8 stream of the fully coalesced frames. It verifies
+the actual 64-byte frame roster and compares every RGBA byte to the
+prior Pillow animation observation.
+
+| Native ImageMagick option order | Transparent checker, alpha-over | Transparent checker, replace | Opaque controls |
+| --- | --- | --- | --- |
+| `-coalesce` | exact | two pixels opaque | exact |
+| `-alpha on -coalesce` | exact | exact | exact |
+| `-coalesce -alpha on` | exact | two pixels opaque | exact |
+| `-background none -coalesce` | exact | two pixels opaque | exact |
+
+Both affected pixels are (2,0) and (3,1) of the second frame. The
+raw output turns expected transparent black into opaque black.
+Enabling alpha before coalescing preserves the expected transparency
+in all four authored cases; setting the background alone or enabling
+alpha afterward does not.
+
+For an intended alpha-preserving conversion, try the explicit
+order in a fresh output folder and check the actual images:
+
+```sh
+magick input.webp -alpha on -coalesce output-%03d.png
+```
+
+This is a local, exact fixture observation of one particular tool build,
+not a guarantee that this command is appropriate for all WebP assets or
+all versions. The independent Pillow native fixture is still required
+in CI; the ImageMagick-specific check is optional and version-scoped.
+Neither check infers actual browser playback or partially transparent
+compositing behavior.

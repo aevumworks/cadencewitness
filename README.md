@@ -988,3 +988,9 @@ The encoded tiles, geometry, durations and loop remain identical,
 but two pixels become transparent in the replace arm. Opaque
 controls agree. This demonstrates another delivery boundary separate
 from the raw tile and timing receipt.
+
+The [ImageMagick follow-up](WEBP-BLEND-REPLAY.md#actual-conversion-control-enable-alpha-before-coalescing)
+observes 16 actual option/fixture combinations: coalescing the
+transparent replace variant without enabling alpha first loses two
+transparent pixels; putting `-alpha on` before `-coalesce` restores
+exact RGBA agreement with the native Pillow fixture in this tool build.
