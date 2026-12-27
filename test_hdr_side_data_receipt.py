@@ -87,3 +87,35 @@ class HDRSideDataTests(unittest.TestCase):
                     self.assertEqual(result["fields"][field]["first_difference"]["frame_index"],4)
                     self.assertEqual(result["fields"][field]["first_difference"]["pts_seconds"],"1")
             self.assertEqual(before,{p:hashlib.sha256(p.read_bytes()).hexdigest() for p in before})
+            # A later recipient can check declarations without access to
+            # the approved media itself. Source remains unchanged.
+            contract=root/"approved-hdr.json";script=ROOT/"hdr_side_data_contract.py"
+            cmd=[sys.executable,"-S","-B",str(script),"capture",str(reference),"--field","mastering",
+                 "--field","content_light","--require-approved-sha256",before[reference],"--out",str(contract)]
+            capture=subprocess.run(cmd,capture_output=True,timeout=30)
+            self.assertEqual(capture.returncode,0,capture.stderr)
+            result=json.loads(capture.stdout);raw=contract.read_bytes()
+            self.assertEqual(result["runs"],1);self.assertEqual(result["frames"],8)
+            self.assertLess(len(raw),reference.stat().st_size)
+            self.assertEqual(result["contract_sha256"],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(subprocess.run(cmd,capture_output=True,timeout=30).returncode,2)
+            self.assertEqual(contract.read_bytes(),raw)
+            wrong=root/"wrong.json";bad=cmd.copy();bad[-1]=str(wrong);bad[bad.index(before[reference])]="0"*64
+            self.assertEqual(subprocess.run(bad,capture_output=True,timeout=30).returncode,2)
+            self.assertFalse(wrong.exists())
+            unknown=cmd.copy();unknown[unknown.index(str(reference))]=str(absent);unknown[unknown.index(before[reference])]=before[absent];unknown[-1]=str(wrong)
+            self.assertEqual(subprocess.run(unknown,capture_output=True,timeout=30).returncode,2)
+            self.assertFalse(wrong.exists())
+            same=root/"same-delivered.mkv";shutil.copyfile(reference,same)
+            archive=root/"archive";archive.mkdir();hidden=archive/reference.name;reference.rename(hidden)
+            self.assertFalse(reference.exists())
+            refused=subprocess.run([sys.executable,"-S","-B",str(script),"verify",str(contract),str(same),
+                "--require-contract-sha256","0"*64],capture_output=True,timeout=30)
+            self.assertEqual(refused.returncode,2);self.assertEqual(refused.stdout,b"")
+            for actual,status,field in ((same,0,None),(master_late,1,"mastering"),(light_late,1,"content_light")):
+                proc=subprocess.run([sys.executable,"-S","-B",str(script),"verify",str(contract),str(actual),
+                    "--require-contract-sha256",result["contract_sha256"]],capture_output=True,timeout=30)
+                self.assertEqual(proc.returncode,status,proc.stderr);receipt=json.loads(proc.stdout)
+                self.assertEqual(receipt["approved_sha256"],before[reference])
+                if field:self.assertEqual(receipt["fields"][field]["first_difference"]["frame_index"],4)
+            hidden.rename(reference);self.assertEqual(before,{p:hashlib.sha256(p.read_bytes()).hexdigest() for p in before})

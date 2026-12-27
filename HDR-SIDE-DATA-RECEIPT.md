@@ -84,3 +84,40 @@ In the actual four-item batch test, complete delivery matches, changed
 mastering differs, missing and unknown-reference clips stay unverified.
 Use the ID lists to investigate, not to automatically overwrite or rerender
 deliveries.
+
+## Verify the received file without sending the original reference video
+
+If an approved reference cannot be sent to every reviewer, export only
+its selected HDR declarations and exact rational frame times:
+
+```sh
+python -B hdr_side_data_contract.py capture approved.mkv --field mastering --field content_light --require-approved-sha256 APPROVED_VIDEO_HEX --out approved-hdr.json
+```
+
+This requires independently retained approved video bytes and digest,
+checks the video before and after probing, refuses missing selected
+reference metadata and never overwrites an existing output. It writes a
+bounded deterministic JSON contract containing the approved video digest,
+selected fields, stream ordinal, exact PTS values and contiguous equal
+declaration runs. The eight-frame constant-HDR fixture produces a single
+run instead of eight repeated metadata objects. No decoded pixels, audio
+or original video bytes are in the contract.
+
+Retain the printed contract SHA-256 independently, send the compact
+contract separately, then review the delivery:
+
+```sh
+python -B hdr_side_data_contract.py verify approved-hdr.json delivered.mkv --require-contract-sha256 APPROVED_CONTRACT_HEX
+```
+
+The recipient no longer needs the original video. The contract parser
+rejects duplicate keys, unknown selected declarations, malformed run
+counts/coverage, changed or noncanonical timestamps and mismatched pins.
+It applies the same exact-timeline and selected-declaration comparison as
+the original two-file receipt. An actual fixture test captures the
+reference and moves it out of its original path before verifying the
+unchanged delivery and both late HDR changes. This is an independent
+reference-declaration handoff, not a full-content digest or a
+cryptographic signature/authentication claim. It does not prove visual
+fidelity, source authorization or any property outside the selected HDR
+declarations and reported presentation times.
