@@ -1218,6 +1218,10 @@ with exact SPS drift and in-band parameter placement differences
 (exit 1), and a five-row batch adding a missing delivery and a missing
 contract (exit 2). In the final receipt, all five IDs remain and the
 two known differences are **not** suppressed by unavailable evidence.
+The wrong-placement control explicitly encodes repeated headers as
+hev1 and then stream-copies with the hvc1 tag. This qualifies the
+negative file before batch checking; direct hvc1 encoding in a
+different FFmpeg version may already normalize parameter placement.
 The source and received SHA-256 hashes remain unchanged.
 The bounded manifest also rejects duplicate IDs/paths, conflicting
 contract pins, escaping paths and incorrect manifest pins.
@@ -1225,3 +1229,22 @@ contract pins, escaping paths and incorrect manifest pins.
 ```sh
 python -B -m unittest test_hevc_parameter_batch -v
 ```
+
+### Try the HEVC delivery checks in a single native command
+
+Python 3.10+ and FFmpeg/FFprobe with libx265; no Python dependencies
+or network:
+
+```sh
+python -S -B try_hevc_delivery.py
+```
+
+The trial creates silent test-pattern files in its own temporary
+directory. It first qualifies an actually incorrect placement fixture
+by encoding hev1 with repeated parameter sets and stream-copy relabeling
+to hvc1. It captures a source-pinned contract; actual batch CLIs
+produce exits 0, 1 and 2. The changed SPS has equal decoded frame records,
+while the placement control fails separately. The four final IDs
+include a missing delivery, and every original file and contract stays
+unchanged. Results are fictional delivery controls, not a claim of
+compatibility with a particular playback device.

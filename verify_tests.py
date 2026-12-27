@@ -36,6 +36,7 @@ CORE_REQUIRED=(
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_aggregate_never_drops_an_unverified_item",
 )
 NATIVE_REQUIRED=(
+    "test_try_hevc_delivery.HEVCQuickstartTests.test_native_cli_trial",
     "test_hevc_parameter_batch.HEVCBatchTests.test_native_batch_parameter_and_placement_distinction",
     "test_hevc_parameter_contract.HEVCContractTests.test_native_identical_samples_changed_sps_contract",
     "test_hevc_sample_entry_receipt.HEVCNativeTests.test_native_tag_only_relabel_and_parameter_set_filter",

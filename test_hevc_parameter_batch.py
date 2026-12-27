@@ -3,6 +3,7 @@ from pathlib import Path
 from hdr_side_data_batch import read_contract_plan
 from hevc_parameter_batch import assess
 from hevc_parameter_contract import capture
+from hevc_sample_entry_receipt import review as placement_review
 
 ROOT=Path(__file__).resolve().parent
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -37,8 +38,17 @@ class HEVCBatchTests(unittest.TestCase):
                "-x265-params","pools=1:frame-threads=1:log-level=error","-tag:v","hvc1",source)
             ff("-i",source,"-map","0:v:0","-c","copy","-tag:v","hvc1",good)
             ff("-i",source,"-map","0:v:0","-c","copy","-bsf:v","hevc_metadata=colour_primaries=9:transfer_characteristics=16:matrix_coefficients=9","-tag:v","hvc1",changed)
+            # Direct hvc1 encoding can remove repeated headers in some
+            # FFmpeg versions. Deliberately reproduce the proven tag-only
+            # stream-copy control instead, and qualify the negative fixture.
+            repeated_source=root/"repeated-source.mp4"
             ff("-f","lavfi","-i","testsrc2=size=96x64:rate=8:duration=1","-an","-c:v","libx265",
-               "-x265-params","pools=1:frame-threads=1:log-level=error:repeat-headers=1","-tag:v","hvc1",repeat)
+               "-x265-params","pools=1:frame-threads=1:log-level=error:repeat-headers=1","-tag:v","hev1",repeated_source)
+            ff("-i",repeated_source,"-map","0:v:0","-c","copy","-tag:v","hvc1",repeat)
+            placement=placement_review(repeat)
+            self.assertEqual(placement["codec_tag"],"hvc1")
+            self.assertGreater(placement["packets_with_inband_parameters"],0)
+            self.assertFalse(placement["matches"])
             contract=ar/"approved.json";capture(source,sha(source),0,contract);pin=sha(contract)
             m=root/"plan.csv"
             rows=[("good",contract.name,good.name,pin),("changed",contract.name,changed.name,pin),
