@@ -121,3 +121,28 @@ reference-declaration handoff, not a full-content digest or a
 cryptographic signature/authentication claim. It does not prove visual
 fidelity, source authorization or any property outside the selected HDR
 declarations and reported presentation times.
+
+### Batch receive using contracts instead of reference media
+
+Store the independently pinned compact JSON contracts in a separate
+directory and use the contract-only CSV schema:
+
+```csv
+id,contract_path,received_path,contract_sha256
+clip-001,clip-001-hdr.json,clip-001.mkv,REPLACE_WITH_APPROVED_CONTRACT_64_HEX_DIGEST
+```
+
+```sh
+python -B hdr_side_data_batch.py contract-list.csv approved-contract-folder delivered-folder --contracts
+```
+
+Fields and stream ordinal come from the pinned contract, rather than
+being reinterpreted by the recipient. Each row requires the independently
+retained contract SHA-256; `--require-manifest-sha256 HEX` pins the CSV.
+This mode requires only one row per delivered video, permits reuse of the
+same pinned contract, and reports missing or changed contract, missing
+video and known metadata differences as separate outcomes. The native
+four-item fixture moves the original reference directory away before
+batch receipt; complete matches, changed differs, unavailable video and
+missing contract remain unverified. Neither mode sends, reconstructs
+or rerenders source media.

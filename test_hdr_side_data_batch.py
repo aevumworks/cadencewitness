@@ -8,7 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 from fractions import Fraction
-from hdr_side_data_batch import read_plan,assess
+from hdr_side_data_batch import read_plan,assess,read_contract_plan,assess_contracts
 
 ROOT=Path(__file__).resolve().parent
 HEADER=["id","approved_path","received_path","approved_sha256","fields","video_stream"]
@@ -40,6 +40,21 @@ class HDRBatchTests(unittest.TestCase):
             self.assertEqual(report["manifest_sha256"],sha(manifest))
             with self.assertRaises(ValueError):assess(a,a,plan,pin,project)
             with self.assertRaises(ValueError):read_plan(manifest,"0"*64)
+            def contract_csv(rows):
+                with manifest.open("w",encoding="utf8",newline="") as f:
+                    w=csv.writer(f);w.writerow(["id","contract_path","received_path","contract_sha256"]);w.writerows(rows)
+            good=("x","base.json","same.mkv","a"*64)
+            for items in ([good,("y","other.json","same.mkv","b"*64)],
+                          [good,("y","base.json","other.mkv","b"*64)],
+                          [("x","../base.json","same.mkv","a"*64)],
+                          [("x","base.json","same.mkv","wrong")]):
+                contract_csv(items)
+                with self.assertRaises(ValueError):read_contract_plan(manifest)
+            contract_csv([good]);pin,contract_plan=read_contract_plan(manifest)
+            self.assertEqual(pin,sha(manifest))
+            with self.assertRaises(ValueError):read_contract_plan(manifest,"0"*64)
+            with self.assertRaises(ValueError):assess_contracts(a,a,contract_plan,pin)
+
             bad=[[( "x","../base.mkv","same.mkv",base_hash,"mastering",0)],
                  [("x","base.mkv","../same.mkv",base_hash,"mastering",0)],
                  [rows[0],rows[0]], [rows[0],("x","base.mkv","same.mkv",base_hash,"mastering",0)],
@@ -80,3 +95,27 @@ class HDRBatchTests(unittest.TestCase):
                 if status:self.assertEqual(report["input_ids_by_status"]["differs"],["changed"])
                 if status==2:self.assertEqual(report["input_ids_by_status"]["unverified"],["absent","unknown"])
             self.assertEqual(pins,{p:sha(p) for p in pins})
+            # The independent compact contract can stand in for the media
+            # baseline during an actual recipient batch.
+            contracts=root/"contracts";contracts.mkdir();approved_contract=contracts/"base.json"
+            capture=subprocess.run([sys.executable,"-S","-B",str(ROOT/"hdr_side_data_contract.py"),"capture",str(base),
+                "--field","mastering","--field","content_light","--require-approved-sha256",pins[base],"--out",str(approved_contract)],
+                capture_output=True,timeout=30)
+            self.assertEqual(capture.returncode,0,capture.stderr)
+            cp=sha(approved_contract)
+            reference_archive=root/"reference-archive";a.rename(reference_archive)
+            self.assertFalse(a.exists())
+            contract_rows=[("good","base.json","complete.mkv",cp),("changed","base.json","changed.mkv",cp),
+                           ("absent","base.json","absent.mkv",cp),("missing-contract","missing.json","unknown.mkv",cp)]
+            for selected,status in [(contract_rows[:1],0),(contract_rows[:2],1),(contract_rows,2)]:
+                with manifest.open("w",encoding="utf-8-sig",newline="") as f:
+                    w=csv.writer(f);w.writerow(["id","contract_path","received_path","contract_sha256"]);w.writerows(selected)
+                proc=subprocess.run([sys.executable,"-S","-B",str(ROOT/"hdr_side_data_batch.py"),str(manifest),str(contracts),str(b),
+                    "--contracts","--require-manifest-sha256",sha(manifest)],capture_output=True,timeout=60)
+                self.assertEqual(proc.returncode,status,proc.stderr);report=json.loads(proc.stdout)
+                self.assertEqual(report["input_count"],len(selected))
+                self.assertEqual(report["input_ids_by_status"]["matches"],["good"])
+                if status:self.assertEqual(report["input_ids_by_status"]["differs"],["changed"])
+                if status==2:self.assertEqual(report["input_ids_by_status"]["unverified"],["absent","missing-contract"])
+            self.assertEqual(sha(approved_contract),cp)
+            reference_archive.rename(a);self.assertEqual(pins,{p:sha(p) for p in pins})
