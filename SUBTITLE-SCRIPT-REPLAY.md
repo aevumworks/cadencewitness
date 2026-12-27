@@ -80,3 +80,47 @@ that all other metadata is unchanged or a player will choose a track.
 FFmpeg/ffprobe 7.1.6 and MKVToolNix 92.0. The exact outcome is scoped
 to these test fixtures and versions, not an assertion that every
 FFmpeg version loses the same data.
+
+
+## Verify a real, independently approved local subtitle package
+
+The optional read-only CLI accepts a contract with explicitly approved
+Chinese scripts, relative SRT references, default and forced flags:
+
+```json
+[
+  {"srt":"hans.srt","language":"zh-Hans","default":true,"forced":false},
+  {"srt":"hant.srt","language":"zh-Hant","default":false,"forced":false}
+]
+```
+
+Save it next to the approved SRTs (not inferred from the delivered
+container), then run with a trusted local MKV, Python, FFmpeg/ffprobe
+and MKVToolNix:
+
+```sh
+python -B subtitle_script_receipt.py approved.json delivery.mkv
+```
+
+Optional `--mkvmerge` and `--mkvextract` take paths to trusted local
+executables. Output is JSON; exit 0 means the scoped declarations and
+cue roles match; 1 means confirmed differences; 2 means unverified
+(e.g. missing explicit script, ambiguous/duplicate extracted identity,
+disagreement between native tool observations, unsupported subtitles,
+or malformed contract). It binds MKVToolNix track metadata to the exact
+unique FFprobe packet identity by extracting each track in a private
+temporary directory. The legacy projection is reported separately,
+not used to infer script. Existing default/forced flags must agree
+between both native observers before acceptance. Duplicate contract
+members are rejected before reading references. This is intentionally
+limited to explicit `zh-Hans` and `zh-Hant`, 1–16 distinct SubRip
+tracks, and a recognized local Matroska container with `.mkv` suffix.
+Other tags, including region-only Chinese labels, are reported but
+unverified in this focused scope, not normalized or guessed.
+
+The actual CLI test covers correct, reordered, swapped, legacy-only,
+wrong flags, ambiguous duplicate, actual FFmpeg stream copy and
+explicitly restored copy with expected exit codes 0/0/1/2/1/2/2/0.
+Input and reference file hashes remain unchanged across every review.
+No media is modified or published; this is not a validator of visual
+appearance, translations or player selection.

@@ -7,12 +7,19 @@ import subprocess
 from subtitle_receipt import read_subtitles
 
 
-def read_contract(path):
+def read_contract(path, *, reject_duplicate_keys=False):
     with path.open(encoding="utf-8") as f:
         raw = f.read(65537)
     if len(raw) > 65536:
         raise ValueError("contract too large")
-    rows = json.loads(raw)
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate contract member")
+            result[key] = value
+        return result
+    rows = json.loads(raw, object_pairs_hook=unique if reject_duplicate_keys else None)
     if not isinstance(rows, list) or not 1 <= len(rows) <= 16:
         raise ValueError("expected 1 to 16 approved tracks")
     approved = []

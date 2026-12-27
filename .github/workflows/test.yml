@@ -51,3 +51,7 @@ jobs:
           python -B subtitle_script_remux_replay.py > observed-script-remux.json
           cat observed-script-remux.json
           python -c 'import json; a=json.load(open("observed-script-remux.json")); b=json.load(open("subtitle-script-remux-observed.json")); assert all(a[k]==b[k] for k in ("cases","original_unchanged","stream_copy_unchanged"))'
+      - name: Verify actual script-specific acceptance CLI
+        run: |
+          command -v mkvmerge && command -v mkvextract && command -v mkvpropedit
+          python -B -m unittest test_subtitle_script_receipt -v
