@@ -1303,3 +1303,31 @@ difference without claiming HLS validation.
 four original silent MP4 controls retain identical packets, timestamps
 and uncropped RGB bytes, yet container-aware cropping changes content.
 Compare exact declared aperture rationals and signed offsets.
+
+### Approve exact video slots in a batch before delivery
+
+```sh
+python -S -B timeline_batch_receipt.py plan.json approved-clips received-clips --require-manifest-sha256 APPROVED_SHA256
+```
+
+Create an independently approved JSON array with entries like
+`{"id":"001","reference":"scene-01.mp4","candidate":"scene-01.mp4","reference_sha256":"<64 lowercase hex characters>"}`.
+Save the manifest digest before examining the delivery. Use separate, quiet
+reference and recipient directories. The read-only batch invokes the existing
+native timeline receipt on each slot, requiring exact decoded frame sequence,
+rational PTS, reported duration and geometry. Every selected reference is
+hashed before and after. Missing files, stale reference pins and unavailable
+native evidence remain unverified instead of disappearing from the batch.
+Exit 0 means all approved slots match, 1 means known differences only, 2 means
+unverified evidence exists. It never retries, moves, encodes or deletes files.
+
+Native FFmpeg produces three tiny silent original color clips with matching
+timelines. A wrong clip in slot 2 (same frame count, PTS and duration) is
+reported as different; a missing slot 3 is unverified. After separately
+supplying slot 3, only slot 2 differs; with the correct slot 2 delivered, all
+match. A changed independent reference is unverified. Run
+`python -S -B -m unittest test_timeline_batch_receipt -v`.
+This checks selected video stream zero only; use a separate inventory or byte
+receipt for unexpected files, packaging or audio. Exact frame matching is not
+a general perceptual-quality or playback guarantee. Trusted local files only;
+no atomic filesystem snapshot.
