@@ -1341,3 +1341,11 @@ changes. Explicit reorder with identity-bound default preserved passes;
 missing or duplicate identities are not silently accepted. A read-only
 local CLI observes installed FFmpeg behavior without guessing player
 selection rules.
+
+### A cover-only MP4 can contain a video stream but no ordinary video
+
+[Native presence receipt](VIDEO-PRESENCE-RECEIPT.md) distinguishes the
+installed FFmpeg/FFprobe `v` and `V` stream rosters and actual bounded
+decoded frame minimum. Six native CLI controls separate a cover-only
+file, an audio-only file, an ordinary one-frame clip, a static multi-frame
+clip and a video plus cover. No audio/video content is exposed.

@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "approved_cover_count": 1,
+      "attached_picture_count_matches": true,
+      "attached_pictures": 1,
+      "case": "cover_only",
+      "exit": 1,
+      "matches": false,
+      "ordinary_stream_count_matches": false,
+      "ordinary_video_streams_V": 0,
+      "required_minimum_frames": 2,
+      "sampled_frame_counts": [],
+      "video_streams_v": 1
+    },
+    {
+      "approved_cover_count": 1,
+      "attached_picture_count_matches": false,
+      "attached_pictures": 0,
+      "case": "audio_only",
+      "exit": 1,
+      "matches": false,
+      "ordinary_stream_count_matches": false,
+      "ordinary_video_streams_V": 0,
+      "required_minimum_frames": 2,
+      "sampled_frame_counts": [],
+      "video_streams_v": 0
+    },
+    {
+      "approved_cover_count": 0,
+      "attached_picture_count_matches": true,
+      "attached_pictures": 0,
+      "case": "ordinary_static_frames",
+      "exit": 0,
+      "matches": true,
+      "ordinary_stream_count_matches": true,
+      "ordinary_video_streams_V": 1,
+      "required_minimum_frames": 2,
+      "sampled_frame_counts": [
+        2
+      ],
+      "video_streams_v": 1
+    },
+    {
+      "approved_cover_count": 0,
+      "attached_picture_count_matches": true,
+      "attached_pictures": 0,
+      "case": "one_frame",
+      "exit": 1,
+      "matches": false,
+      "ordinary_stream_count_matches": true,
+      "ordinary_video_streams_V": 1,
+      "required_minimum_frames": 2,
+      "sampled_frame_counts": [
+        1
+      ],
+      "video_streams_v": 1
+    },
+    {
+      "approved_cover_count": 1,
+      "attached_picture_count_matches": true,
+      "attached_pictures": 1,
+      "case": "video_with_cover",
+      "exit": 0,
+      "matches": true,
+      "ordinary_stream_count_matches": true,
+      "ordinary_video_streams_V": 1,
+      "required_minimum_frames": 2,
+      "sampled_frame_counts": [
+        2
+      ],
+      "video_streams_v": 2
+    },
+    {
+      "approved_cover_count": 0,
+      "attached_picture_count_matches": false,
+      "attached_pictures": 1,
+      "case": "video_with_cover",
+      "exit": 1,
+      "matches": false,
+      "ordinary_stream_count_matches": true,
+      "ordinary_video_streams_V": 1,
+      "required_minimum_frames": 2,
+      "sampled_frame_counts": [
+        2
+      ],
+      "video_streams_v": 2
+    }
+  ],
+  "source_unchanged": true
+}

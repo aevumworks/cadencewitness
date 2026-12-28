@@ -74,3 +74,7 @@ jobs:
         run: |
           python -S -B video_role_replay.py > video-role-run.json
           python -c "import json; assert json.load(open('video-role-run.json'))==json.load(open('video-role-observed.json'))"
+      - name: Require native cover-only and decoded video presence distinction
+        run: |
+          python -S -B video_presence_replay.py > video-presence-run.json
+          python -c "import json; assert json.load(open('video-presence-run.json'))==json.load(open('video-presence-observed.json'))"
