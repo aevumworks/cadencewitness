@@ -1,0 +1,63 @@
+{
+  "cases": [
+    {
+      "codec_tag": "hvc1",
+      "config_content_light": 1,
+      "config_mastering": 1,
+      "hvc1_parameter_policy": true,
+      "matches": false,
+      "name": "duplicate",
+      "packets": 4,
+      "packets_with_selected_sei": 1,
+      "sample_content_light": 1,
+      "sample_mastering": 1,
+      "scope": "static_hdr10_sei_message_placement_only"
+    },
+    {
+      "codec_tag": "hvc1",
+      "config_content_light": 1,
+      "config_mastering": 1,
+      "hvc1_parameter_policy": true,
+      "matches": true,
+      "name": "config_only",
+      "packets": 4,
+      "packets_with_selected_sei": 0,
+      "sample_content_light": 0,
+      "sample_mastering": 0,
+      "scope": "static_hdr10_sei_message_placement_only"
+    },
+    {
+      "codec_tag": "hvc1",
+      "config_content_light": 0,
+      "config_mastering": 0,
+      "hvc1_parameter_policy": true,
+      "matches": false,
+      "name": "no_selected",
+      "packets": 4,
+      "packets_with_selected_sei": 0,
+      "sample_content_light": 0,
+      "sample_mastering": 0,
+      "scope": "static_hdr10_sei_message_placement_only"
+    },
+    {
+      "codec_tag": "hvc1",
+      "config_content_light": 1,
+      "config_mastering": 1,
+      "hvc1_parameter_policy": true,
+      "matches": true,
+      "name": "master_option_only",
+      "packets": 4,
+      "packets_with_selected_sei": 0,
+      "sample_content_light": 0,
+      "sample_mastering": 0,
+      "scope": "static_hdr10_sei_message_placement_only"
+    }
+  ],
+  "configuration_equal": true,
+  "decoded_bytes": 49152,
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "master_option_only_known_light_frames": 0,
+  "pixels_equal": true,
+  "source_unchanged": true,
+  "timeline_and_reported_hdr_equal": true
+}

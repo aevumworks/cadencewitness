@@ -1292,3 +1292,9 @@ measure latency, or align streams.
 
 Run the native version-specific study with pytest 9.2.0 installed:
 `python -B pytest_duration_band_replay.py`.
+
+[Static HDR10 SEI placement diagnostic](HDR-SEI-PLACEMENT.md):
+native FFmpeg remuxes can share decoded frames, HDR values, exact
+configuration and hvc1 acceptance while differing in sample-level
+static metadata duplication. The new narrow check identifies the
+difference without claiming HLS validation.

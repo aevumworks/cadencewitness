@@ -60,3 +60,8 @@ jobs:
           python -m pip install pytest==9.2.0
           python -B pytest_duration_band_replay.py > observed-pytest-duration-run.json
           python -c "import json; assert json.load(open('observed-pytest-duration-run.json')) == json.load(open('observed-pytest-duration-band.json'))"
+      - name: Require native HDR10 SEI location distinction
+        run: |
+          python -B -m unittest test_hdr_sei_placement -v
+          python -B hdr_sei_placement_replay.py > observed-hdr-sei-location.json
+          python -c 'import json; a=json.load(open("observed-hdr-sei-location.json")); b=json.load(open("hdr-sei-placement-observed.json")); assert all(a[k]==b[k] for k in ("configuration_equal","decoded_bytes","pixels_equal","source_unchanged","timeline_and_reported_hdr_equal")); assert a["cases"][:3]==b["cases"][:3]'
