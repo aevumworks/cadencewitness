@@ -65,3 +65,8 @@ jobs:
           python -B -m unittest test_hdr_sei_placement -v
           python -B hdr_sei_placement_replay.py > observed-hdr-sei-location.json
           python -c 'import json; a=json.load(open("observed-hdr-sei-location.json")); b=json.load(open("hdr-sei-placement-observed.json")); assert all(a[k]==b[k] for k in ("configuration_equal","decoded_bytes","pixels_equal","source_unchanged","timeline_and_reported_hdr_equal")); assert a["cases"][:3]==b["cases"][:3]'
+      - name: Require native MP4 clean-aperture replay
+        run: |
+          python -B -m unittest test_clean_aperture_receipt -v
+          python -B clean_aperture_replay.py > observed-aperture.json
+          python -c "import json;assert json.load(open('observed-aperture.json'))==json.load(open('clean-aperture-observed.json'))"

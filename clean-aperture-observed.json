@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "aperture": null,
+      "case": "absent",
+      "container_crop_pixels_equal": true,
+      "declaration_match_full": false,
+      "decoded_bytes_with_crop": 36864,
+      "packets_and_pts_equal": true,
+      "uncropped_pixels_equal": true
+    },
+    {
+      "aperture": {
+        "height": "64",
+        "horizontal_offset": "0",
+        "vertical_offset": "0",
+        "width": "96"
+      },
+      "case": "full",
+      "container_crop_pixels_equal": true,
+      "declaration_match_full": true,
+      "decoded_bytes_with_crop": 36864,
+      "packets_and_pts_equal": true,
+      "uncropped_pixels_equal": true
+    },
+    {
+      "aperture": {
+        "height": "48",
+        "horizontal_offset": "0",
+        "vertical_offset": "0",
+        "width": "80"
+      },
+      "case": "crop",
+      "container_crop_pixels_equal": false,
+      "declaration_match_full": false,
+      "decoded_bytes_with_crop": 23040,
+      "packets_and_pts_equal": true,
+      "uncropped_pixels_equal": true
+    },
+    {
+      "aperture": {
+        "height": "48",
+        "horizontal_offset": "3/2",
+        "vertical_offset": "-3/2",
+        "width": "80"
+      },
+      "case": "offset",
+      "container_crop_pixels_equal": false,
+      "declaration_match_full": false,
+      "decoded_bytes_with_crop": 23040,
+      "packets_and_pts_equal": true,
+      "uncropped_pixels_equal": true
+    }
+  ],
+  "invalid_denominator_refused": true
+}

@@ -1298,3 +1298,8 @@ native FFmpeg remuxes can share decoded frames, HDR values, exact
 configuration and hvc1 acceptance while differing in sample-level
 static metadata duplication. The new narrow check identifies the
 difference without claiming HLS validation.
+
+[Clean-aperture declaration receipt](CLEAN-APERTURE-RECEIPT.md):
+four original silent MP4 controls retain identical packets, timestamps
+and uncropped RGB bytes, yet container-aware cropping changes content.
+Compare exact declared aperture rationals and signed offsets.
