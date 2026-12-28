@@ -1248,3 +1248,47 @@ while the placement control fails separately. The four final IDs
 include a missing delivery, and every original file and contract stays
 unchanged. Results are fictional delivery controls, not a claim of
 compatibility with a particular playback device.
+
+### Exact fractional duration tolerance
+
+Time comparisons can pass when the actual difference is outside the
+declared mathematical tolerance. [pytest #15779](https://github.com/pytest-dev/pytest/issues/15779)
+reports that `timedelta` multiplication rounds a sub-microsecond relative
+tolerance. With actual pytest 9.2.0, a 600 μs reference and 601 μs actual
+value pass at relative tolerance 0.001, even with explicit zero absolute
+tolerance. The exact decimal tolerance is 0.6 μs.
+
+The [native replay](pytest_duration_band_replay.py) compares 105,021 synthetic
+pairs: references from −2,500 to 2,500 μs, deltas −3 through 3 μs,
+three decimal relative tolerances, and explicit zero absolute tolerance.
+The pinned implementation accepts 11,004 pairs outside the exact band;
+none of the mathematically accepted pairs are rejected in this sweep.
+See [recorded results](observed-pytest-duration-band.json). This is a bounded
+version-specific test, not a claim about arbitrary pytest input types.
+
+The independent [duration-band receipt](duration_band_receipt.py) consumes
+integer-microsecond measurements as **decimal strings** and decimal
+tolerances as strings. Acceptance uses exactly
+`abs(actual-reference) <= max(abs(reference)*rel, abs_us)`, inclusive and
+without rounding intermediate tolerances. Row identity and an independently
+approved SHA-256 pin are required.
+
+```json
+{"schema":"cadencewitness.duration-band.v1","rows":[{"id":"frame-a","expected_us":"600","rel":"0.001","abs_us":"0"}]}
+```
+
+An observed manifest has the same schema and `id` with
+`"actual_us":"601"`. Verify:
+
+```sh
+python -S -B -m duration_band_receipt approved.json observed.json --require-approved-sha256 PIN
+```
+
+Exit 0 means every declared duration is inside its exact band, exit 1
+identifies missing/out-of-band rows or additional identities, exit 2 rejects
+invalid evidence. This example exits 1. The measurement itself must be
+independently observed; this does not repair clock precision already lost,
+measure latency, or align streams.
+
+Run the native version-specific study with pytest 9.2.0 installed:
+`python -B pytest_duration_band_replay.py`.

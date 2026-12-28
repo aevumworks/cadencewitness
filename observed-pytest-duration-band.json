@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "comparisons": 35007,
+      "false_negatives": 0,
+      "false_positives": 4000,
+      "relative_decimal": "0.0005"
+    },
+    {
+      "comparisons": 35007,
+      "false_negatives": 0,
+      "false_positives": 4004,
+      "relative_decimal": "0.001"
+    },
+    {
+      "comparisons": 35007,
+      "false_negatives": 0,
+      "false_positives": 3000,
+      "relative_decimal": "0.002"
+    }
+  ],
+  "pytest": "9.2.0",
+  "relative_only": true,
+  "reported_600_to_601_exact": false,
+  "reported_600_to_601_native": true,
+  "unit": "microseconds"
+}
