@@ -1,0 +1,113 @@
+{
+  "cases": [
+    {
+      "actual_ffmpeg_auto_selected_approved_identity": [
+        0
+      ],
+      "ambiguous_approved_tracks": [],
+      "candidate_ordinals": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "case": "copy",
+      "default_changed_tracks": [],
+      "exit": 0,
+      "missing_approved_tracks": [],
+      "status": "matches",
+      "unexpected_candidate_tracks": []
+    },
+    {
+      "actual_ffmpeg_auto_selected_approved_identity": [
+        0
+      ],
+      "ambiguous_approved_tracks": [],
+      "candidate_ordinals": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "case": "reordered",
+      "default_changed_tracks": [],
+      "exit": 0,
+      "missing_approved_tracks": [],
+      "status": "matches",
+      "unexpected_candidate_tracks": []
+    },
+    {
+      "actual_ffmpeg_auto_selected_approved_identity": [
+        1
+      ],
+      "ambiguous_approved_tracks": [],
+      "candidate_ordinals": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "case": "default_changed",
+      "default_changed_tracks": [
+        0,
+        1
+      ],
+      "exit": 1,
+      "missing_approved_tracks": [],
+      "status": "differs",
+      "unexpected_candidate_tracks": []
+    },
+    {
+      "actual_ffmpeg_auto_selected_approved_identity": [
+        1
+      ],
+      "ambiguous_approved_tracks": [],
+      "candidate_ordinals": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "case": "no_default",
+      "default_changed_tracks": [
+        0
+      ],
+      "exit": 1,
+      "missing_approved_tracks": [],
+      "status": "differs",
+      "unexpected_candidate_tracks": []
+    },
+    {
+      "actual_ffmpeg_auto_selected_approved_identity": [
+        0
+      ],
+      "ambiguous_approved_tracks": [
+        0
+      ],
+      "candidate_ordinals": [
+        [
+          0,
+          1
+        ],
+        []
+      ],
+      "case": "duplicate",
+      "default_changed_tracks": [],
+      "exit": 2,
+      "missing_approved_tracks": [
+        1
+      ],
+      "status": "unverified",
+      "unexpected_candidate_tracks": []
+    }
+  ],
+  "source_unchanged": true
+}

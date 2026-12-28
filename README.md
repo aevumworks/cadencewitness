@@ -1331,3 +1331,13 @@ This checks selected video stream zero only; use a separate inventory or byte
 receipt for unexpected files, packaging or audio. Exact frame matching is not
 a general perceptual-quality or playback guarantee. Trusted local files only;
 no atomic filesystem snapshot.
+
+### The actual video selected can change despite unchanged explicit tracks
+
+[Native video role replay](VIDEO-ROLE-REPLAY.md) uses two fictional short
+FFV1 video tracks. A stream-copy remux preserves both frame identities
+but changes FFmpeg's automatic selection when the default declaration
+changes. Explicit reorder with identity-bound default preserved passes;
+missing or duplicate identities are not silently accepted. A read-only
+local CLI observes installed FFmpeg behavior without guessing player
+selection rules.

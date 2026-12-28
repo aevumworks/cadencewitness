@@ -70,3 +70,7 @@ jobs:
           python -B -m unittest test_clean_aperture_receipt -v
           python -B clean_aperture_replay.py > observed-aperture.json
           python -c "import json;assert json.load(open('observed-aperture.json'))==json.load(open('clean-aperture-observed.json'))"
+      - name: Require native video role and actual automatic selection replay
+        run: |
+          python -S -B video_role_replay.py > video-role-run.json
+          python -c "import json; assert json.load(open('video-role-run.json'))==json.load(open('video-role-observed.json'))"
