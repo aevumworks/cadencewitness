@@ -849,6 +849,34 @@ FFprobe's observed side-data hashes. Not a complete WebVTT parser,
 region/style/CSS audit, semantic equivalent-settings normalization,
 browser rendering test, or subtitle accessibility certification.
 
+### WebVTT stream copy can discard STYLE and REGION blocks
+
+Even the cue-settings receipt above can match a native stream copy
+that removes the global declarations referenced by unchanged cues.
+
+```sh
+python -B webvtt_header_receipt.py approved.vtt delivered.vtt
+python -B -m unittest test_webvtt_header_receipt -v
+```
+
+Actual FFmpeg 7.1.6, two invented cues, one STYLE and one REGION block:
+the ordinary cue receipt matches the original, a stream copy, a
+color-only mutation, and a region-width-only mutation. The new gate
+accepts only the original. Native stream copy delivered zero declaration
+blocks; both literal edits delivered two blocks in their original
+order but with one changed block. Source bytes
+were unchanged. Exit 0 matches, 1 differs, 2 evidence unavailable.
+
+This is a bounded literal check of ordered STYLE/REGION declarations and
+observed cue packet evidence, not a CSS parser or rendering validation.
+It normalizes only UTF-8 BOM and line endings; comments are not compared.
+It expects a trusted standalone UTF-8 VTT, a blank signature separator,
+at least one pre-cue declaration and observed approved cue settings.
+Unsupported or late blocks are refused. No subtitle text, CSS, hashes,
+or region IDs are emitted. The CLI reads bounded snapshots and never
+edits its inputs. It does not normalize equivalent CSS or validate region
+references, browser behavior, or accessibility.
+
 ### Subtitle text and timing can match while installed fonts change the picture
 
 A silent, authored ASS fixture with one bilingual cue (`Ready 建筑测试`)
