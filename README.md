@@ -523,6 +523,12 @@ test and not a complete display-shape audit. It does not account for
 rotation matrices, crop/clean-aperture metadata, variable per-frame
 geometry, player scaling, color metadata or visual quality.
 
+A stronger [H.264 aspect-layer receipt](H264-ASPECT-LAYER-RECEIPT.md)
+checks the MP4 sample entry's explicit pixel-aspect ratio against the
+SAR independently reported for a copied elementary H.264 stream. The
+same reported 16:9 MP4 geometry and decoded pixels can come from a
+conflicting container-only override or matching coding declarations.
+
 A separate [chapter delivery receipt](CHAPTER-RECEIPT.md) checks exact chapter
 boundaries and titles. Native stream-copy controls retain the video packet
 hash and decoded pixels even when the entire chapter inventory disappears.

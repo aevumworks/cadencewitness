@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import unittest
 
-CORE_MODULES=("test_webvtt_header_receipt.HeaderTests.test_literal_blocks_and_refusals","test_timeline_batch_receipt.TimelineBatchTests.test_plan_and_fail_closed","test_clean_aperture_receipt","test_hdr_sei_placement","test_duration_band_receipt","test_hevc_parameter_batch.HEVCBatchTests.test_manifest_and_missing_evidence","test_hevc_parameter_contract.HEVCContractTests.test_pin_and_exact_array_schema","test_hevc_sample_entry_receipt.HEVCParserTests","test_hdr_side_data_contract","test_hdr_side_data_batch.HDRBatchTests.test_pinned_manifest_and_unverified_never_disappears","test_hdr_side_data_receipt.HDRSideDataTests.test_exact_rationals_unknown_and_alignment","test_band","test_input","test_long_gaps","test_schedule_grid",
+CORE_MODULES=("test_h264_aspect_layer_receipt.AspectLayerTests.test_pasp_explicit_and_ambiguous","test_webvtt_header_receipt.HeaderTests.test_literal_blocks_and_refusals","test_timeline_batch_receipt.TimelineBatchTests.test_plan_and_fail_closed","test_clean_aperture_receipt","test_hdr_sei_placement","test_duration_band_receipt","test_hevc_parameter_batch.HEVCBatchTests.test_manifest_and_missing_evidence","test_hevc_parameter_contract.HEVCContractTests.test_pin_and_exact_array_schema","test_hevc_sample_entry_receipt.HEVCParserTests","test_hdr_side_data_contract","test_hdr_side_data_batch.HDRBatchTests.test_pinned_manifest_and_unverified_never_disappears","test_hdr_side_data_receipt.HDRSideDataTests.test_exact_rationals_unknown_and_alignment","test_band","test_input","test_long_gaps","test_schedule_grid",
               "test_sensitivity","test_short_count","test_subtitle_script_replay","test_subtitle_script_receipt.ScriptReceiptTests.test_scoped_identity_not_track_ordinal_or_legacy_language",
               "test_subtitle_script_receipt.ScriptReceiptTests.test_duplicate_contract_member_refuses_before_native_access",
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_manifest_rejects_duplicate_ids_paths_and_members",
@@ -15,6 +15,7 @@ CORE_MODULES=("test_webvtt_header_receipt.HeaderTests.test_literal_blocks_and_re
               "test_keyframe_gap_receipt.KeyframeGapTests.test_exact_bound_tail_and_first_key",
               "test_keyframe_gap_batch.KeyframeGapBatchTests.test_manifest_and_aggregate_fail_closed")
 CORE_REQUIRED=(
+    "test_h264_aspect_layer_receipt.AspectLayerTests.test_pasp_explicit_and_ambiguous",
     "test_webvtt_header_receipt.HeaderTests.test_literal_blocks_and_refusals",
     "test_timeline_batch_receipt.TimelineBatchTests.test_plan_and_fail_closed",
     "test_clean_aperture_receipt.CleanApertureTests.test_exact_rational_and_presence",
@@ -44,6 +45,7 @@ CORE_REQUIRED=(
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_aggregate_never_drops_an_unverified_item",
 )
 NATIVE_REQUIRED=(
+    "test_h264_aspect_layer_receipt.AspectLayerTests.test_actual_pasp_and_elementary_sar_disagree_despite_equal_pixels",
     "test_webvtt_header_receipt.HeaderTests.test_native_copy_preserves_cues_but_drops_declarations",
     "test_timeline_batch_receipt.TimelineBatchTests.test_native_slot_identity",
     "test_try_hevc_delivery.HEVCQuickstartTests.test_native_cli_trial",
