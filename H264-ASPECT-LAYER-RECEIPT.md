@@ -44,3 +44,34 @@ reference.
 ```sh
 python -B -m unittest test_h264_aspect_layer_receipt -v
 ```
+
+## Check every reported decoded elementary frame
+
+The container/elementary stream summary check is unchanged by default.
+A summary can still hide an aspect change within the stream. For this
+stronger check on small trusted clips:
+
+```sh
+python -B h264_aspect_layer_receipt.py delivery.mp4 --require-frames
+```
+
+The native regression creates three independently encoded four-frame
+segments of the same silent synthetic test pattern and combines their
+H.264 elementary bytes. One sequence has SARs 1:1, 4:3, 1:1, the control
+4:3 throughout. Both synthetic MP4 sample entries are explicitly set
+to pasp 4:3 by an isolated box-payload edit. Both have the same extracted
+stream summary SAR (4:3) and identical decoded pixel hashes. The default
+layer receipt matches both; the stronger mode reports eight mismatching
+frames of twelve for the variable sequence, at decoded output ordinals
+0–3 and 8–11 (inclusive). The constant control passes all twelve. The native regression selects
+the tool’s observed summary (1:1 or 4:3) before making the synthetic
+container match it, and independently expects the appropriate mismatch
+spans in either case; FFmpeg 7.1.6 selected 4:3. No
+actual user media is edited or any production workflow prescribed.
+
+The extra receipt checks positive dimensions/SAR on every *reported
+decoded* elementary frame, reports a count and first sixteen contiguous
+mismatch spans, and refuses absent/malformed frame evidence or an
+excessive report. This is not a physical playback test, byte-level
+inventory of all SPS units, bitstream conformance audit, or guarantee
+that a damaged source produced every intended frame.

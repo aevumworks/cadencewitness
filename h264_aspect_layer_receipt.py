@@ -66,7 +66,31 @@ def stamp(st):
     return st.st_size,st.st_mtime_ns,st.st_ctime_ns,st.st_dev,st.st_ino
 
 
-def observe(path):
+def decoded_frame_review(frames, container):
+    if type(frames) is not list or not 1<=len(frames)<=100000:
+        raise ValueError("bounded decoded frame roster required")
+    count=0; spans=[]; total_spans=0; prev=-2
+    for i,frame in enumerate(frames):
+        if type(frame) is not dict or any(type(frame.get(k)) is not int or frame[k]<=0 for k in ("width","height")):
+            raise ValueError("frame geometry unavailable")
+        sar=frame.get("sample_aspect_ratio","")
+        if type(sar) is not str or not re.fullmatch(r"[1-9][0-9]{0,8}:[1-9][0-9]{0,8}",sar):
+            raise ValueError("frame SAR unavailable")
+        actual=ratio(*(int(x) for x in sar.split(":")))
+        if (frame["width"],frame["height"],actual)!=(container["width"],container["height"],container["pasp"]):
+            count+=1
+            if i!=prev+1:
+                total_spans+=1
+                if len(spans)<16:
+                    spans.append([i,i])
+            elif total_spans<=16:
+                spans[-1][1]=i
+            prev=i
+    return {"decoded_frame_count":len(frames),"mismatched_frames":count,
+            "first_mismatch_spans":spans,"span_count":total_spans}
+
+
+def observe(path, *, require_frames=False):
     path=Path(path).resolve(strict=True)
     before=stamp(path.stat())
     if not path.is_file() or not 1<=before[0]<=MAX_INPUT:
@@ -95,6 +119,16 @@ def observe(path):
         data=json.loads(subprocess.check_output(["ffprobe","-v","error","-f","h264",
                          "-show_entries","stream=width,height,sample_aspect_ratio",
                          "-of","json",str(elementary)],timeout=20))
+        frame_result=None
+        if require_frames:
+            if container["pasp"] is None:
+                raise ValueError("explicit container pasp required")
+            observed=subprocess.run(["ffprobe","-v","error","-f","h264","-select_streams","v:0",
+                        "-show_frames","-show_entries","frame=width,height,sample_aspect_ratio",
+                        "-of","json",str(elementary)],check=True,capture_output=True,timeout=30)
+            if observed.stderr or len(observed.stdout)>16*1024*1024:
+                raise ValueError("decoded frame evidence unavailable")
+            frame_result=decoded_frame_review(json.loads(observed.stdout).get("frames"),container)
     if stamp(path.stat())!=before:
         raise ValueError("source changed")
     streams=data.get("streams",[])
@@ -107,17 +141,22 @@ def observe(path):
     dims_equal=(stream.get("width"),stream.get("height"))==(container["width"],container["height"])
     if container["pasp"] is None:
         raise ValueError("explicit container pasp required")
-    return {"scope":"selected_avc1_pasp_vs_ffprobe_extracted_h264_stream",
+    result={"scope":"selected_avc1_pasp_vs_ffprobe_extracted_h264_stream",
             "matched":container["pasp"]==aspect and dims_equal,
             "container":container,"elementary_sar":aspect,
             "elementary_width":stream.get("width"),"elementary_height":stream.get("height")}
+    if frame_result is not None:
+        result["decoded_frame_review"]=frame_result
+        result["matched"]=result["matched"] and frame_result["mismatched_frames"]==0
+    return result
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("mp4",type=Path)
+    p.add_argument("--require-frames",action="store_true",help="also check every reported decoded elementary frame")
     a=p.parse_args()
-    try:r=observe(a.mp4)
+    try:r=observe(a.mp4,require_frames=a.require_frames)
     except (ValueError,OSError,struct.error,subprocess.SubprocessError,KeyError,TypeError):
         p.exit(2,"H.264 aspect-layer evidence unavailable\n")
     print(json.dumps(r,sort_keys=True))
