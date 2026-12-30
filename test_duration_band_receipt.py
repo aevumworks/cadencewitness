@@ -34,3 +34,40 @@ class DurationBandTests(unittest.TestCase):
                 self.assertEqual(r.returncode,code)
                 if code==1:self.assertEqual(len(json.loads(r.stdout)["rejected"]),1)
             with self.assertRaises(ValueError):review(a,q.read_bytes(),"0"*64)
+
+    def test_large_varied_bands_and_late_rows_against_decimal_oracle(self):
+        from decimal import Decimal,localcontext
+        import random
+        rng=random.Random(42)
+        for n in (1,256,257,4096):
+            approved=[];observed=[];wanted=[]
+            for i in range(n):
+                ref=rng.choice([-(2**63),2**63-1,-100,0,100,rng.randrange(-100000,100000)])
+                actual=min(2**63-1,max(-(2**63),ref+rng.randrange(-10,11)))
+                rel=rng.choice(["0","0.000000000000000001","0.1",f"0.{i+100000}"])
+                absolute=rng.choice(["0","0.9","1.0","5.5","9999999999999999999"])
+                approved.append({"id":str(i),"expected_us":str(ref),"rel":rel,"abs_us":absolute})
+                if i%17==4:
+                    wanted.append({"approved_ordinal":i,"reason":"missing"})
+                    continue
+                observed.append({"id":str(i),"actual_us":str(actual)})
+                with localcontext() as ctx:
+                    ctx.prec=80
+                    limit=max(abs(Decimal(ref))*Decimal(rel),Decimal(absolute))
+                    if abs(Decimal(actual)-Decimal(ref))>limit:
+                        wanted.append({"approved_ordinal":i,"reason":"outside_band"})
+            observed.reverse()
+            observed.append({"id":"extra","actual_us":"0"})
+            a,b=raw(approved),raw(observed)
+            result=review(a,b,sha(a))
+            self.assertEqual(result["rejected"],wanted)
+            self.assertEqual(result["unexpected_rows"],1)
+            self.assertEqual(result["approved_rows"],n)
+            self.assertEqual(result["observed_rows"],len(observed))
+            self.assertFalse(result["matched"])
+            bad=approved.copy();bad[-1]={**bad[-1],"rel":[]}
+            a=raw(bad)
+            with self.assertRaises(ValueError):review(a,b,sha(a))
+            bad=observed+[{"id":"late","actual_us":"99999999999999999999"}]
+            a=raw(approved)
+            with self.assertRaises(ValueError):review(a,raw(bad),sha(a))
