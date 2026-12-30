@@ -121,3 +121,5 @@ The JSON reports contain no audio. CI compares the actual frame and
 channel observations with the recorded fixture verdicts.
 
 For a dependency-free complete local trial, run `python -S -B try_wav_delivery.py`. It uses only invented PCM data, runs the actual acceptance CLI eight times and checks all exit codes. The unchanged reference passes, four changed deliveries are rejected and three unavailable/invalid controls are refused. See `try-wav-delivery-observed.json`.
+
+A complementary [WAV speaker-layout receipt](WAV-LAYOUT-RECEIPT.md) verifies the explicitly declared multichannel positions even when FFmpeg decodes identical ordered PCM payloads.

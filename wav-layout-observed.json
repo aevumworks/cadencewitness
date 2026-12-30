@@ -1,0 +1,150 @@
+{
+  "all_decoded_bytes_match": true,
+  "cases": [
+    {
+      "decoded_bytes_match": true,
+      "layout": "5.1",
+      "mask": 63,
+      "rate": 16000,
+      "receipt": {
+        "approved_mask": 63,
+        "matches": true,
+        "pcm_bytes_match": true,
+        "received_mask": 63,
+        "sample_shape_matches": true,
+        "scope": "extensible_pcm16_layout_and_exact_payload",
+        "speaker_mask_matches": true
+      },
+      "sample_frames": 160
+    },
+    {
+      "decoded_bytes_match": true,
+      "layout": "5.1(side)",
+      "mask": 1551,
+      "rate": 16000,
+      "receipt": {
+        "approved_mask": 63,
+        "matches": false,
+        "pcm_bytes_match": true,
+        "received_mask": 1551,
+        "sample_shape_matches": true,
+        "scope": "extensible_pcm16_layout_and_exact_payload",
+        "speaker_mask_matches": false
+      },
+      "sample_frames": 160
+    },
+    {
+      "decoded_bytes_match": true,
+      "layout": "hexagonal",
+      "mask": 311,
+      "rate": 16000,
+      "receipt": {
+        "approved_mask": 63,
+        "matches": false,
+        "pcm_bytes_match": true,
+        "received_mask": 311,
+        "sample_shape_matches": true,
+        "scope": "extensible_pcm16_layout_and_exact_payload",
+        "speaker_mask_matches": false
+      },
+      "sample_frames": 160
+    },
+    {
+      "decoded_bytes_match": true,
+      "layout": "5.1",
+      "mask": 63,
+      "rate": 48000,
+      "receipt": {
+        "approved_mask": 63,
+        "matches": true,
+        "pcm_bytes_match": true,
+        "received_mask": 63,
+        "sample_shape_matches": true,
+        "scope": "extensible_pcm16_layout_and_exact_payload",
+        "speaker_mask_matches": true
+      },
+      "sample_frames": 160
+    },
+    {
+      "decoded_bytes_match": true,
+      "layout": "5.1(side)",
+      "mask": 1551,
+      "rate": 48000,
+      "receipt": {
+        "approved_mask": 63,
+        "matches": false,
+        "pcm_bytes_match": true,
+        "received_mask": 1551,
+        "sample_shape_matches": true,
+        "scope": "extensible_pcm16_layout_and_exact_payload",
+        "speaker_mask_matches": false
+      },
+      "sample_frames": 160
+    },
+    {
+      "decoded_bytes_match": true,
+      "layout": "hexagonal",
+      "mask": 311,
+      "rate": 48000,
+      "receipt": {
+        "approved_mask": 63,
+        "matches": false,
+        "pcm_bytes_match": true,
+        "received_mask": 311,
+        "sample_shape_matches": true,
+        "scope": "extensible_pcm16_layout_and_exact_payload",
+        "speaker_mask_matches": false
+      },
+      "sample_frames": 160
+    },
+    {
+      "decoded_bytes_match": true,
+      "layout": "5.1",
+      "mask": 63,
+      "rate": 96000,
+      "receipt": {
+        "approved_mask": 63,
+        "matches": true,
+        "pcm_bytes_match": true,
+        "received_mask": 63,
+        "sample_shape_matches": true,
+        "scope": "extensible_pcm16_layout_and_exact_payload",
+        "speaker_mask_matches": true
+      },
+      "sample_frames": 160
+    },
+    {
+      "decoded_bytes_match": true,
+      "layout": "5.1(side)",
+      "mask": 1551,
+      "rate": 96000,
+      "receipt": {
+        "approved_mask": 63,
+        "matches": false,
+        "pcm_bytes_match": true,
+        "received_mask": 1551,
+        "sample_shape_matches": true,
+        "scope": "extensible_pcm16_layout_and_exact_payload",
+        "speaker_mask_matches": false
+      },
+      "sample_frames": 160
+    },
+    {
+      "decoded_bytes_match": true,
+      "layout": "hexagonal",
+      "mask": 311,
+      "rate": 96000,
+      "receipt": {
+        "approved_mask": 63,
+        "matches": false,
+        "pcm_bytes_match": true,
+        "received_mask": 311,
+        "sample_shape_matches": true,
+        "scope": "extensible_pcm16_layout_and_exact_payload",
+        "speaker_mask_matches": false
+      },
+      "sample_frames": 160
+    }
+  ],
+  "layout_matches": 3
+}

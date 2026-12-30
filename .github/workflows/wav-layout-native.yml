@@ -1,0 +1,24 @@
+name: Native extensible WAV speaker layout
+on:
+  push:
+    paths: ['.github/workflows/wav-layout-native.yml','wav_layout*.py','test_wav_layout_receipt.py','wav-layout-observed.json','WAV-LAYOUT-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/wav-layout-native.yml','wav_layout*.py','test_wav_layout_receipt.py','wav-layout-observed.json','WAV-LAYOUT-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_wav_layout_receipt
+      - run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then sudo apt-get update; sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          python -B wav_layout_replay.py > actual.json
+          python -c "import json; a=json.load(open('actual.json')); b=json.load(open('wav-layout-observed.json')); assert a==b and len(a['cases'])==9 and a['layout_matches']==3"
