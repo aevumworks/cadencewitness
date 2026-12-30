@@ -1,0 +1,54 @@
+{
+  "case_count": 8,
+  "cases": [
+    {
+      "case": "correct_delivery",
+      "exact_mono_sample_repeat": false,
+      "exit": 0,
+      "matched": true
+    },
+    {
+      "case": "twice_each_mono_sample",
+      "exact_mono_sample_repeat": true,
+      "exit": 1,
+      "matched": false
+    },
+    {
+      "case": "same_duration_changed_sample",
+      "exact_mono_sample_repeat": false,
+      "exit": 1,
+      "matched": false
+    },
+    {
+      "case": "same_samples_wrong_rate",
+      "exact_mono_sample_repeat": false,
+      "exit": 1,
+      "matched": false
+    },
+    {
+      "case": "two_channels_not_mono",
+      "exact_mono_sample_repeat": false,
+      "exit": 1,
+      "matched": false
+    },
+    {
+      "case": "truncated_pcm",
+      "exact_mono_sample_repeat": null,
+      "exit": 2,
+      "matched": null
+    },
+    {
+      "case": "missing_delivery",
+      "exact_mono_sample_repeat": null,
+      "exit": 2,
+      "matched": null
+    },
+    {
+      "case": "wrong_reference_approval",
+      "exact_mono_sample_repeat": null,
+      "exit": 2,
+      "matched": null
+    }
+  ],
+  "trial_ok": true
+}

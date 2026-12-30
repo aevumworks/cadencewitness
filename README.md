@@ -32,6 +32,19 @@ Averages and histograms tie. A check of each pair in isolation accepts both.
 Using the printed numbers as exact timestamps would flag both. The global
 check instead returns a shortest conflicting span you can verify directly.
 
+### Try audio delivery acceptance without FFmpeg
+
+```sh
+python3 -S -B try_wav_delivery.py
+```
+
+Runs eight actual PCM WAV delivery checks using Python only. Detects exact
+repeated mono samples, a same-duration sample change, wrong rate, unexpected
+stereo and missing/invalid evidence. The trial generates short non-musical
+diagnostic samples in a temporary folder and reads no existing media.
+[Expected JSON](try-wav-delivery-observed.json) ·
+[Use your own approved WAV](AUDIO-CHANNEL-REPLAY.md#a-mono-array-can-have-twice-the-intended-sample-count).
+
 ### Try actual video delivery acceptance
 
 With Python 3.10+ and FFmpeg/ffprobe (libx265 enabled):
