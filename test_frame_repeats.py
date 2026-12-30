@@ -6,7 +6,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from ffprobe_timestamps import probe
-from frame_repeats import inspect, parse_framehash, report
+from frame_repeats import inspect, parse_framehash, report, report_framehash_stream
 
 
 class RepeatTests(unittest.TestCase):
@@ -34,6 +34,27 @@ class RepeatTests(unittest.TestCase):
             with self.subTest(payload=payload):
                 with self.assertRaises((ValueError, ZeroDivisionError)):
                     parse_framehash(payload)
+
+    def test_streamed_receipt_matches_materialized_grid_and_runs(self):
+        import io,random
+        rng=random.Random(462)
+        for n in (1,2,3,31,1000):
+            for scale in ("1/30","1/30000","1001/30000"):
+                pts=[(i//2-17)*1001 for i in range(n)]
+                hashes=[rng.choice("abc") for _ in range(n)]
+                sizes=[rng.choice((100,101)) for _ in range(n)]
+                rows=[f"0,{p},{p},1,{size},{h*64}" for p,size,h in zip(pts,sizes,hashes)]
+                raw=f"#hash: SHA256\n#tb 0: {scale}\n"+"\n".join(rows)+"\n"
+                times,keys=parse_framehash(raw)
+                wanted=report(times,times,keys)
+                self.assertEqual(report_framehash_stream(times,io.StringIO(raw)),wanted)
+                for bad in (raw+rows[-1]+"\n",raw.replace(rows[-1]+"\n",""),
+                            raw+"#tb 0: 1/30\n",raw+"0,0,0,1,1,bad\n"):
+                    with self.assertRaises(ValueError):
+                        report_framehash_stream(times,io.StringIO(bad))
+                wrong=list(times);wrong[-1]+=1
+                with self.assertRaises(ValueError):
+                    report_framehash_stream(wrong,io.StringIO(raw))
 
 
 @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "requires FFmpeg")

@@ -108,3 +108,33 @@ runs of each parser gave medians 1.189 s before and 0.657 s after (about
 dictionary, not FFmpeg decoding or total CLI throughput. Runtime varies.
 The independent integer-rational oracle and native video tests run with
 `python -B -m unittest test_ffprobe_timestamps -v`.
+
+### Long framehash witness without a second in-memory frame table
+
+The optional repeated-frame inspector writes native SHA-256 framehash
+output to an automatically cleaned seekable scratch file, then
+independently compares each exact record with the source PTS while
+retaining only the current equal-content run and completed report runs.
+The actual source PTS list is still required. Header validation, hash
+and byte-count identity, exact rational grid and late malformed/count
+rejection are unchanged. There is no display-freeze inference.
+
+Compared with `4db6b89`, a synthetic 150,000-frame, 14,178,019-byte
+framehash capture (time base 1/30000, increment 1001, alternating
+SHA-256-shaped fixture values, identical frame sizes) gives the same
+complete report: zero equal adjacent pairs. With source times and
+input capture already allocated, local Python 3.12 extra traced peak
+during comparison was 60,067,334 bytes before and 17,789 after.
+Three-run median comparison time was 1.782 s vs 0.527 s. This is
+not total process memory or FFmpeg throughput; the scratch file
+requires disk space, and report size grows with actual repeat runs.
+
+Actual local FFmpeg 7.1.6 lossless FFV1 test video (64×64, 60 fps,
+60 seconds, one additional second of cloned frames, no audio) produced
+3,660 verified frames, 60 equal adjacent pairs and one repeat run
+in both implementations. Independent malformed, short, extra and
+wrong-grid controls retain rejection.
+
+```sh
+python -B -m unittest test_frame_repeats test_ffprobe_timestamps
+```
