@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import unittest
 
-CORE_MODULES=("test_wav_cue_receipt.CueTests.test_same_pcm_separate_marker_contract","test_wav_layout_receipt","test_animation_delivery_receipt.FileDeliveryTests","test_animation_delay_receipt.DelayTests","test_flat_alpha_receipt","test_h264_aspect_layer_receipt.AspectLayerTests.test_pasp_explicit_and_ambiguous","test_h264_aspect_layer_receipt.AspectLayerTests.test_bounded_frame_spans_and_missing_evidence","test_webvtt_header_receipt.HeaderTests.test_literal_blocks_and_refusals","test_timeline_batch_receipt.TimelineBatchTests.test_plan_and_fail_closed","test_clean_aperture_receipt","test_hdr_sei_placement","test_duration_band_receipt","test_hevc_parameter_batch.HEVCBatchTests.test_manifest_and_missing_evidence","test_hevc_parameter_contract.HEVCContractTests.test_pin_and_exact_array_schema","test_hevc_sample_entry_receipt.HEVCParserTests","test_hdr_side_data_contract","test_hdr_side_data_batch.HDRBatchTests.test_pinned_manifest_and_unverified_never_disappears","test_hdr_side_data_receipt.HDRSideDataTests.test_exact_rationals_unknown_and_alignment","test_band","test_input","test_long_gaps","test_schedule_grid",
+CORE_MODULES=("test_wav_loop_receipt.LoopTests.test_same_pcm_separate_loop_contract","test_wav_cue_receipt.CueTests.test_same_pcm_separate_marker_contract","test_wav_layout_receipt","test_animation_delivery_receipt.FileDeliveryTests","test_animation_delay_receipt.DelayTests","test_flat_alpha_receipt","test_h264_aspect_layer_receipt.AspectLayerTests.test_pasp_explicit_and_ambiguous","test_h264_aspect_layer_receipt.AspectLayerTests.test_bounded_frame_spans_and_missing_evidence","test_webvtt_header_receipt.HeaderTests.test_literal_blocks_and_refusals","test_timeline_batch_receipt.TimelineBatchTests.test_plan_and_fail_closed","test_clean_aperture_receipt","test_hdr_sei_placement","test_duration_band_receipt","test_hevc_parameter_batch.HEVCBatchTests.test_manifest_and_missing_evidence","test_hevc_parameter_contract.HEVCContractTests.test_pin_and_exact_array_schema","test_hevc_sample_entry_receipt.HEVCParserTests","test_hdr_side_data_contract","test_hdr_side_data_batch.HDRBatchTests.test_pinned_manifest_and_unverified_never_disappears","test_hdr_side_data_receipt.HDRSideDataTests.test_exact_rationals_unknown_and_alignment","test_band","test_input","test_long_gaps","test_schedule_grid",
               "test_sensitivity","test_short_count","test_subtitle_script_replay","test_subtitle_script_receipt.ScriptReceiptTests.test_scoped_identity_not_track_ordinal_or_legacy_language",
               "test_subtitle_script_receipt.ScriptReceiptTests.test_duplicate_contract_member_refuses_before_native_access",
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_manifest_rejects_duplicate_ids_paths_and_members",
@@ -15,6 +15,7 @@ CORE_MODULES=("test_wav_cue_receipt.CueTests.test_same_pcm_separate_marker_contr
               "test_keyframe_gap_receipt.KeyframeGapTests.test_exact_bound_tail_and_first_key",
               "test_keyframe_gap_batch.KeyframeGapBatchTests.test_manifest_and_aggregate_fail_closed")
 CORE_REQUIRED=(
+    "test_wav_loop_receipt.LoopTests.test_same_pcm_separate_loop_contract",
     "test_wav_cue_receipt.CueTests.test_same_pcm_separate_marker_contract",
     "test_wav_layout_receipt.WaveLayout.test_exact_samples_different_mask",
     "test_animation_delivery_receipt.FileDeliveryTests.test_policy_distinct_from_exact",
@@ -57,6 +58,7 @@ CORE_REQUIRED=(
 )
 NATIVE_REQUIRED=(
     "test_wav_cue_receipt.CueTests.test_native_stream_copy_loses_ordinary_cues",
+    "test_wav_loop_receipt.LoopTests.test_native_stream_copy_loses_sample_loops",
     "test_animation_delivery_receipt.NativeFileDeliveryTests.test_native_seven_file_verdicts",
     "test_animation_delay_receipt.NativeDelayTests.test_actual_webp_gif_apng_timing",
     "test_av_source_receipt.AVSourceTests.test_native_source_ownership",

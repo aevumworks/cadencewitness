@@ -8,7 +8,7 @@ import struct
 LIMIT = 64 * 1024 * 1024
 
 
-def inventory(path, pin=None):
+def read_pcm_chunks(path, pin=None, selected=()):
     with Path(path).open("rb") as f:
         raw = f.read(LIMIT+1)
     if (not 12 <= len(raw) <= LIMIT or raw[:4] != b"RIFF" or raw[8:12] != b"WAVE"
@@ -25,7 +25,7 @@ def inventory(path, pin=None):
         end = at+8+size
         if end+(size%2) > len(raw):
             raise ValueError("invalid chunk extent")
-        if tag in (b"fmt ", b"data", b"cue "):
+        if tag in (b"fmt ", b"data", *selected):
             if tag in chunks:
                 raise ValueError("duplicate selected chunk")
             chunks[tag] = raw[at+8:end]
@@ -38,6 +38,13 @@ def inventory(path, pin=None):
     if tag!=1 or bits!=16 or not 1<=ch<=2 or not 8000<=rate<=192000 or align!=2*ch or byte_rate!=rate*align or not data or len(data)%align:
         raise ValueError("bounded ordinary mono/stereo PCM16 required")
     frames=len(data)//align
+    return {"channels":ch,"sample_rate":rate,"frames":frames,
+            "pcm_sha256":hashlib.sha256(data).hexdigest()}, chunks
+
+
+def inventory(path, pin=None):
+    pcm, chunks = read_pcm_chunks(path, pin, (b"cue ",))
+    frames = pcm["frames"]
     cues={}
     if b"cue " in chunks:
         block=chunks[b"cue "]
@@ -52,8 +59,7 @@ def inventory(path, pin=None):
             if ident in cues or target!=b"data" or start or blockstart or offset>=frames:
                 raise ValueError("unsupported or ambiguous cue")
             cues[ident]={"id":ident,"position":pos,"sample_offset":offset}
-    return {"channels":ch,"sample_rate":rate,"frames":frames,
-            "pcm_sha256":hashlib.sha256(data).hexdigest(),"cues":cues}
+    return {**pcm,"cues":cues}
 
 
 def review(reference, candidate, pin):
