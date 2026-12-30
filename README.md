@@ -1368,6 +1368,8 @@ no atomic filesystem snapshot.
 
 ### The actual video selected can change despite unchanged explicit tracks
 
+[Flat alpha composite receipt](FLAT-ALPHA-RECEIPT.md) checks an approved constant-color overlay and its rotated mask without trusting native blend output.
+
 [AV source receipt](AV-SOURCE-RECEIPT.md) checks independently approved video and audio input identities after a merge.
 
 [Native video role replay](VIDEO-ROLE-REPLAY.md) uses two fictional short
