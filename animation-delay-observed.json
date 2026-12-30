@@ -1,0 +1,442 @@
+{
+  "cases": [
+    {
+      "approved_ms": [
+        17,
+        33,
+        41,
+        59
+      ],
+      "cumulative_available": true,
+      "routes": {
+        "apng": {
+          "approved_total_ms": 150,
+          "boundary_errors_ms": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "different_frames": 0,
+          "final_drift_ms": 0,
+          "matched": true,
+          "max_abs_boundary_error_ms": 0,
+          "observed_ms": [
+            17,
+            33,
+            41,
+            59
+          ],
+          "observed_total_ms": 150,
+          "pixels_match": true,
+          "requested_ms": [
+            17,
+            33,
+            41,
+            59
+          ],
+          "state": "observed"
+        },
+        "gif_cumulative": {
+          "approved_total_ms": 150,
+          "boundary_errors_ms": [
+            3,
+            0,
+            -1,
+            0
+          ],
+          "different_frames": 4,
+          "final_drift_ms": 0,
+          "matched": false,
+          "max_abs_boundary_error_ms": 3,
+          "observed_ms": [
+            20,
+            30,
+            40,
+            60
+          ],
+          "observed_total_ms": 150,
+          "pixels_match": true,
+          "requested_ms": [
+            20,
+            30,
+            40,
+            60
+          ],
+          "state": "observed"
+        },
+        "gif_default": {
+          "approved_total_ms": 150,
+          "boundary_errors_ms": [
+            -7,
+            -10,
+            -11,
+            -20
+          ],
+          "different_frames": 4,
+          "final_drift_ms": -20,
+          "matched": false,
+          "max_abs_boundary_error_ms": 20,
+          "observed_ms": [
+            10,
+            30,
+            40,
+            50
+          ],
+          "observed_total_ms": 130,
+          "pixels_match": true,
+          "requested_ms": [
+            17,
+            33,
+            41,
+            59
+          ],
+          "state": "observed"
+        }
+      }
+    },
+    {
+      "approved_ms": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "cumulative_available": true,
+      "routes": {
+        "apng": {
+          "approved_total_ms": 64,
+          "boundary_errors_ms": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "different_frames": 0,
+          "final_drift_ms": 0,
+          "matched": true,
+          "max_abs_boundary_error_ms": 0,
+          "observed_ms": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "observed_total_ms": 64,
+          "pixels_match": true,
+          "requested_ms": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "state": "observed"
+        },
+        "gif_cumulative": {
+          "approved_total_ms": 64,
+          "boundary_errors_ms": [
+            4,
+            -2,
+            2,
+            -4
+          ],
+          "different_frames": 4,
+          "final_drift_ms": -4,
+          "matched": false,
+          "max_abs_boundary_error_ms": 4,
+          "observed_ms": [
+            20,
+            10,
+            20,
+            10
+          ],
+          "observed_total_ms": 60,
+          "pixels_match": true,
+          "requested_ms": [
+            20,
+            10,
+            20,
+            10
+          ],
+          "state": "observed"
+        },
+        "gif_default": {
+          "approved_total_ms": 64,
+          "boundary_errors_ms": [
+            -6,
+            -12,
+            -18,
+            -24
+          ],
+          "different_frames": 4,
+          "final_drift_ms": -24,
+          "matched": false,
+          "max_abs_boundary_error_ms": 24,
+          "observed_ms": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "observed_total_ms": 40,
+          "pixels_match": true,
+          "requested_ms": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "state": "observed"
+        }
+      }
+    },
+    {
+      "approved_ms": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "cumulative_available": true,
+      "routes": {
+        "apng": {
+          "approved_total_ms": 100,
+          "boundary_errors_ms": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "different_frames": 0,
+          "final_drift_ms": 0,
+          "matched": true,
+          "max_abs_boundary_error_ms": 0,
+          "observed_ms": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "observed_total_ms": 100,
+          "pixels_match": true,
+          "requested_ms": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "state": "observed"
+        },
+        "gif_cumulative": {
+          "approved_total_ms": 100,
+          "boundary_errors_ms": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "different_frames": 0,
+          "final_drift_ms": 0,
+          "matched": true,
+          "max_abs_boundary_error_ms": 0,
+          "observed_ms": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "observed_total_ms": 100,
+          "pixels_match": true,
+          "requested_ms": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "state": "observed"
+        },
+        "gif_default": {
+          "approved_total_ms": 100,
+          "boundary_errors_ms": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "different_frames": 0,
+          "final_drift_ms": 0,
+          "matched": true,
+          "max_abs_boundary_error_ms": 0,
+          "observed_ms": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "observed_total_ms": 100,
+          "pixels_match": true,
+          "requested_ms": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "state": "observed"
+        }
+      }
+    },
+    {
+      "approved_ms": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "cumulative_available": true,
+      "routes": {
+        "apng": {
+          "approved_total_ms": 96,
+          "boundary_errors_ms": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "different_frames": 0,
+          "final_drift_ms": 0,
+          "matched": true,
+          "max_abs_boundary_error_ms": 0,
+          "observed_ms": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "observed_total_ms": 96,
+          "pixels_match": true,
+          "requested_ms": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "state": "observed"
+        },
+        "gif_cumulative": {
+          "approved_total_ms": 96,
+          "boundary_errors_ms": [
+            -4,
+            2,
+            -2,
+            4
+          ],
+          "different_frames": 4,
+          "final_drift_ms": 4,
+          "matched": false,
+          "max_abs_boundary_error_ms": 4,
+          "observed_ms": [
+            20,
+            30,
+            20,
+            30
+          ],
+          "observed_total_ms": 100,
+          "pixels_match": true,
+          "requested_ms": [
+            20,
+            30,
+            20,
+            30
+          ],
+          "state": "observed"
+        },
+        "gif_default": {
+          "approved_total_ms": 96,
+          "boundary_errors_ms": [
+            -4,
+            -8,
+            -12,
+            -16
+          ],
+          "different_frames": 4,
+          "final_drift_ms": -16,
+          "matched": false,
+          "max_abs_boundary_error_ms": 16,
+          "observed_ms": [
+            20,
+            20,
+            20,
+            20
+          ],
+          "observed_total_ms": 80,
+          "pixels_match": true,
+          "requested_ms": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "state": "observed"
+        }
+      }
+    },
+    {
+      "approved_ms": [
+        1,
+        9,
+        10,
+        11
+      ],
+      "cumulative_available": false,
+      "routes": {
+        "apng": {
+          "approved_total_ms": 31,
+          "boundary_errors_ms": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "different_frames": 0,
+          "final_drift_ms": 0,
+          "matched": true,
+          "max_abs_boundary_error_ms": 0,
+          "observed_ms": [
+            1,
+            9,
+            10,
+            11
+          ],
+          "observed_total_ms": 31,
+          "pixels_match": true,
+          "requested_ms": [
+            1,
+            9,
+            10,
+            11
+          ],
+          "state": "observed"
+        },
+        "gif_default": {
+          "matched": false,
+          "observed_ms": [
+            null,
+            0,
+            10,
+            10
+          ],
+          "pixels_match": true,
+          "requested_ms": [
+            1,
+            9,
+            10,
+            11
+          ],
+          "state": "unavailable_delay"
+        }
+      }
+    }
+  ],
+  "pillow": "13.0.0",
+  "webp": "1.6.0"
+}

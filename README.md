@@ -1402,3 +1402,11 @@ installed FFmpeg/FFprobe `v` and `V` stream rosters and actual bounded
 decoded frame minimum. Six native CLI controls separate a cover-only
 file, an audio-only file, an ordinary one-frame clip, a static multi-frame
 clip and a video plus cover. No audio/video content is exposed.
+
+### Cross-format animation delays
+
+[Native WebP/GIF/APNG replay](ANIMATION-DELAY-RECEIPT.md): identical
+decoded color frames, but ordinary GIF export loses up to 24 ms
+of declared duration in the tested profiles. An explicit nearest
+cumulative delay proposal limits boundary error to 5 ms when
+representable; verifies final declarations, not real playback timing.
