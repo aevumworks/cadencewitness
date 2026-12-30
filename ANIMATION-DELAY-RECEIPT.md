@@ -87,3 +87,40 @@ balanced GIF exact mismatch, balanced GIF approved schedule, wrong
 pixel order, missing delay, and wrong destination format. All source
 and delivered fixture hashes remain unchanged.
 [Recorded trial](animation-delivery-observed.json).
+
+## Positive bounded GIF schedule when nearest rounding refuses
+
+An opt-in constrained policy retains every frame and first selects the
+nearest feasible final duration (ties round up). GIF frames must each
+receive 1–65,535 centiseconds, so the feasible total is clamped to
+`[frame_count, 65535 * frame_count]` ticks. Among schedules with that
+fixed total, it minimizes the maximum absolute cumulative boundary
+error in integer milliseconds. Forward reachable tick intervals remain
+contiguous; integer binary search finds the smallest feasible error band,
+then backward reconstruction produces a deterministic schedule. This is
+an exact minimax result **conditional on the selected final duration**,
+not a wall-clock player guarantee.
+
+| Approved (ms) | Constrained plan (ms) | Final drift | Maximum error |
+|---|---|---:|---:|
+| 1, 19, 20 | 10, 10, 20 | 0 ms | 9 ms |
+| 1, 9, 10, 11 | 10, 10, 10, 10 | +9 ms | 10 ms |
+| 655349, 1, 655350 | 655340, 10, 655350 | 0 ms | 9 ms |
+
+All 1,331 short three-frame profiles are checked against an independent
+exhaustive schedule enumeration, plus explicit maximum-delay and
+256-frame controls. In a real, silent Pillow WebP-to-GIF fixture with
+delays 1,19,20, the native GIF reports 10,10,20 with the same three
+ordered decoded pixel hashes and zero final-duration drift. The original
+strict policy still refuses this ideal-rounding case; exact timing
+still does not match. Sub-10 ms delays may be clamped by actual players;
+this never certifies playback equivalence.
+
+```sh
+python -S -B animation_delay_receipt.py approved.json --quantize-gif-constrained
+python -B animation_delivery_receipt.py source.webp received.gif --require-source-sha256 APPROVED_SHA256 --mode constrained-gif
+```
+
+Only the explicitly requested constrained mode accepts this deterministic
+plan; existing exact and cumulative-gif modes retain their semantics.
+Both commands are read-only; neither generates media.

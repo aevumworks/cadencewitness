@@ -2,7 +2,7 @@
 import argparse,hashlib,io,json,struct
 from fractions import Fraction
 from pathlib import Path
-from animation_delay_receipt import compare,quantize_gif
+from animation_delay_receipt import compare,quantize_gif,quantize_gif_constrained
 
 MAX_BYTES=16*1024*1024
 
@@ -47,9 +47,9 @@ def capture(path):
 def review(a,b,pin,mode):
     if a["sha256"]!=pin:raise ValueError("approved source hash mismatch")
     if mode=="exact":wanted=a["delays"]
-    elif mode=="cumulative-gif":
+    elif mode in ("cumulative-gif","constrained-gif"):
         if b["format"]!="GIF":raise ValueError("GIF schedule requires GIF destination")
-        wanted=quantize_gif(a["delays"])
+        wanted=quantize_gif_constrained(a["delays"]) if mode=="constrained-gif" else quantize_gif(a["delays"])
     else:raise ValueError("explicit timing policy required")
     timing=compare(wanted,b["delays"])
     actual=compare(a["delays"],b["delays"])
@@ -68,7 +68,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("approved",type=Path);p.add_argument("observed",type=Path)
     p.add_argument("--require-source-sha256",required=True)
-    p.add_argument("--mode",required=True,choices=("exact","cumulative-gif"));a=p.parse_args()
+    p.add_argument("--mode",required=True,choices=("exact","cumulative-gif","constrained-gif"));a=p.parse_args()
     try:r=review(capture(a.approved),capture(a.observed),a.require_source_sha256,a.mode)
     except (OSError,ValueError,TypeError,EOFError,struct.error,ImportError):p.exit(2,"animation delivery evidence unavailable\n")
     print(json.dumps(r,sort_keys=True));return r["exit"]

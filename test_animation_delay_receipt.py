@@ -1,6 +1,6 @@
 import importlib.util,itertools,json,subprocess,sys,tempfile,unittest
 from pathlib import Path
-from animation_delay_receipt import compare,quantize_gif
+from animation_delay_receipt import compare,quantize_gif,quantize_gif_constrained
 
 class DelayTests(unittest.TestCase):
     def test_cumulative_boundary_oracle(self):
@@ -13,6 +13,27 @@ class DelayTests(unittest.TestCase):
             self.assertEqual(sum(b),min(range(0,sum(a)+11,10),key=lambda x:(abs(x-sum(a)),-x)))
             count+=1
         self.assertEqual(count,27000)
+
+    def test_constrained_minimax_against_all_small_schedules(self):
+        from itertools import accumulate
+        values=(1,4,5,9,10,11,15,19,20,29,35)
+        for delays in itertools.product(values,repeat=3):
+            total=max(3,(sum(delays)+5)//10)
+            candidates=([10*a,10*b,10*(total-a-b)]
+                        for a in range(1,total-1) for b in range(1,total-a))
+            def error(candidate):
+                return max(abs(a-b) for a,b in zip(accumulate(delays),accumulate(candidate)))
+            best=min(map(error,candidates))
+            actual=quantize_gif_constrained(list(delays))
+            self.assertEqual(sum(actual),total*10)
+            self.assertEqual(error(actual),best)
+            self.assertTrue(all(10<=v<=655350 and not v%10 for v in actual))
+        self.assertEqual(quantize_gif_constrained([1,19,20]),[10,10,20])
+        self.assertEqual(quantize_gif_constrained([1,9,10,11]),[10]*4)
+        self.assertEqual(quantize_gif_constrained([655349,1,655350]),[655340,10,655350])
+        self.assertEqual(quantize_gif_constrained([655350]*256),[655350]*256)
+        for invalid in ([],[0],[True],[655351]):
+            with self.assertRaises(ValueError):quantize_gif_constrained(invalid)
 
     def test_exact_unavailable_and_quantization(self):
         self.assertTrue(compare([10,20],[10,20])["matched"])
@@ -34,6 +55,10 @@ class DelayTests(unittest.TestCase):
             q=subprocess.run([sys.executable,"-S","-B",str(tool),str(a),"--quantize-gif"],capture_output=True,text=True)
             self.assertEqual(q.returncode,0);self.assertEqual(json.loads(q.stdout)["delays_ms"],[20,10,20,10])
             self.assertEqual((a.read_bytes(),b.read_bytes()),before)
+            a.write_text("[1,19,20]")
+            q=subprocess.run([sys.executable,"-S","-B",str(tool),str(a),"--quantize-gif-constrained"],capture_output=True)
+            self.assertEqual(q.returncode,0);self.assertEqual(json.loads(q.stdout)["delays_ms"],[10,10,20])
+            self.assertEqual(a.read_text(),"[1,19,20]")
 
 @unittest.skipUnless(importlib.util.find_spec("PIL"),"requires native Pillow")
 class NativeDelayTests(unittest.TestCase):

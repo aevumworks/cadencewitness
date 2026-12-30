@@ -31,3 +31,32 @@ class NativeFileDeliveryTests(unittest.TestCase):
         self.assertEqual(data,expected)
         self.assertEqual([c["exit"] for c in data["cases"]],[0,1,1,0,1,2,2])
         self.assertTrue(data["originals_unchanged"])
+
+
+    def test_native_constrained_gif_preserves_frames_and_total(self):
+        from PIL import Image
+        from tempfile import TemporaryDirectory
+        from animation_delivery_receipt import capture
+        from animation_delay_receipt import quantize_gif_constrained
+        import subprocess,sys
+        delays=[1,19,20];wanted=quantize_gif_constrained(delays)
+        frames=[Image.new("RGB",(8,8),c) for c in ("red","green","blue")]
+        with TemporaryDirectory() as tmp:
+            a=Path(tmp)/"source.webp";b=Path(tmp)/"received.gif"
+            frames[0].save(a,save_all=True,append_images=frames[1:],duration=delays,lossless=True,loop=2)
+            frames[0].save(b,save_all=True,append_images=frames[1:],duration=wanted,loop=2)
+            src,obs=capture(a),capture(b)
+            self.assertEqual(src["delays"],delays)
+            self.assertEqual(obs["delays"],wanted)
+            report=review(src,obs,src["sha256"],"constrained-gif")
+            self.assertTrue(report["matched"])
+            self.assertFalse(report["exact_source_delays_match"])
+            self.assertTrue(report["pixel_roster_matches"])
+            self.assertEqual(report["source_boundary_review"]["final_drift_ms"],0)
+            self.assertEqual(report["source_boundary_review"]["max_abs_boundary_error_ms"],9)
+            with self.assertRaises(ValueError):review(src,obs,src["sha256"],"cumulative-gif")
+            cmd=[sys.executable,"-B","animation_delivery_receipt.py",str(a),str(b),
+                 "--require-source-sha256",src["sha256"],"--mode","constrained-gif"]
+            result=subprocess.run(cmd,capture_output=True)
+            self.assertEqual(result.returncode,0,result.stderr)
+            self.assertEqual(json.loads(result.stdout),report)
