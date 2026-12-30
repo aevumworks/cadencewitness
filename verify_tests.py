@@ -46,6 +46,7 @@ CORE_REQUIRED=(
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_aggregate_never_drops_an_unverified_item",
 )
 NATIVE_REQUIRED=(
+    "test_av_source_receipt.AVSourceTests.test_native_source_ownership",
     "test_h264_aspect_layer_receipt.AspectLayerTests.test_actual_midstream_aspect_drift_hidden_by_agreeing_summaries",
     "test_h264_aspect_layer_receipt.AspectLayerTests.test_actual_pasp_and_elementary_sar_disagree_despite_equal_pixels",
     "test_webvtt_header_receipt.HeaderTests.test_native_copy_preserves_cues_but_drops_declarations",

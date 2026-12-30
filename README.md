@@ -1368,6 +1368,8 @@ no atomic filesystem snapshot.
 
 ### The actual video selected can change despite unchanged explicit tracks
 
+[AV source receipt](AV-SOURCE-RECEIPT.md) checks independently approved video and audio input identities after a merge.
+
 [Native video role replay](VIDEO-ROLE-REPLAY.md) uses two fictional short
 FFV1 video tracks. A stream-copy remux preserves both frame identities
 but changes FFmpeg's automatic selection when the default declaration

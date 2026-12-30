@@ -1,0 +1,27 @@
+name: Native AV source receipt
+on:
+  push:
+    paths: ['.github/workflows/av-source-native.yml','av_source_receipt.py','av_source_replay.py','test_av_source_receipt.py','audio_role_receipt.py','video_role_receipt.py','AV-SOURCE-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/av-source-native.yml','av_source_receipt.py','av_source_replay.py','test_av_source_receipt.py','audio_role_receipt.py','video_role_receipt.py','AV-SOURCE-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version | head -1
+      - run: python -B -m unittest test_av_source_receipt -v
+      - run: python -B av_source_replay.py
