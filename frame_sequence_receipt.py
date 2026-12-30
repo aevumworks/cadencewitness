@@ -1,6 +1,7 @@
 """Check one explicitly approved numbered image-sequence inventory before encoding."""
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -20,21 +21,34 @@ def inspect(directory, pattern, start, count):
     width = int(width or 0)
     if width > 12:
         raise ValueError("padding width exceeds 12")
-    def name(index):
-        return prefix + str(index).zfill(width) + suffix
-    expected = {name(i): i for i in range(start, start+count)}
-    matching = re.compile(re.escape(prefix) + r"[0-9]+" + re.escape(suffix))
-    observed = {}
-    for n, path in enumerate(Path(directory).iterdir(), 1):
-        if n > MAX_ENTRIES:
-            raise ValueError("directory entry budget exceeded")
-        if matching.fullmatch(path.name):
-            observed[path.name] = not path.is_symlink() and path.is_file() and path.stat().st_size > 0
-    missing = sorted(expected[k] for k in expected.keys()-observed.keys())
-    invalid = sorted(expected[k] for k in expected.keys() & observed.keys() if not observed[k])
-    unexpected = sorted(observed.keys()-expected.keys())
+    # Keep one byte per approved index, not a dict of generated names
+    # plus a second dict of observed paths. Preserve exact padding semantics
+    # and scan the directory without staging its entire filename inventory.
+    states = bytearray(count)
+    matching = re.compile(re.escape(prefix) + r"([0-9]+)" + re.escape(suffix))
+    unexpected = []
+    observed_count = 0
+    with os.scandir(directory) as entries:
+        for n, entry in enumerate(entries, 1):
+            if n > MAX_ENTRIES:
+                raise ValueError("directory entry budget exceeded")
+            match = matching.fullmatch(entry.name)
+            if not match:
+                continue
+            observed_count += 1
+            valid = (not entry.is_symlink() and entry.is_file(follow_symlinks=False)
+                     and entry.stat(follow_symlinks=False).st_size > 0)
+            digits = match[1]
+            index = int(digits)
+            if start <= index < start + count and digits == str(index).zfill(width):
+                states[index-start] = 1 if valid else 2
+            else:
+                unexpected.append(entry.name)
+    missing = [start+i for i, state in enumerate(states) if state == 0]
+    invalid = [start+i for i, state in enumerate(states) if state == 2]
+    unexpected.sort()
     return {"matched": not (missing or invalid or unexpected), "expected_count": count,
-            "observed_matching_names": len(observed), "missing_indices": missing,
+            "observed_matching_names": observed_count, "missing_indices": missing,
             "nonregular_or_empty_indices": invalid, "unexpected_names": unexpected}
 
 

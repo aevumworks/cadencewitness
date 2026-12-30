@@ -44,3 +44,18 @@ unavailable. It does not decode or hash the images, check concurrent
 changes, substitute missing frames, or prove the resulting video includes
 those images. Use a separate approved output reference with
 `timeline_receipt.py` to check decoded identities and timing.
+
+
+## Large directory acceptance
+
+The inventory receipt scans one directory entry at a time and records one
+byte per declared index. It retains the complete missing, invalid and
+unexpected lists, not just a count. On a trusted synthetic directory of
+20,000 numbered one-byte files (index 100 empty, plus frame_99999.png),
+the complete old and new reports were identical. Python 3.12 tracemalloc
+peak additional allocation fell from 6,325,431 to 23,148 bytes (99.6%);
+one untraced warm pass took 0.204 and 0.065 seconds respectively. This is
+a local synthetic measurement, not a universal filesystem throughput
+claim. Output lists still grow with the number of discrepancies.
+The independent roster test covers 72 width/start/count combinations,
+including leading zero alternatives and numeric prefix and suffix.

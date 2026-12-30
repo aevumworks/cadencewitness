@@ -27,6 +27,40 @@ class FrameSequenceTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     inspect(p,pattern,start,count)
 
+    def test_numeric_prefix_suffix_and_canonical_padding(self):
+        import random
+        rng = random.Random(22)
+        with TemporaryDirectory() as t:
+            p = Path(t)
+            observations = {}
+            prefix, suffix = "cam2_", "3.png"
+            for i in range(125):
+                for digits in sorted({str(i), str(i).zfill(3), str(i).zfill(5)}):
+                    if rng.random() < 0.5:
+                        continue
+                    name = prefix + digits + suffix
+                    ok = rng.random() > 0.25
+                    observations[name] = ok
+                    (p/name).write_bytes(b'x' if ok else b'')
+            (p/"unrelated.png").write_bytes(b'x')
+            for width in (0, 1, 2, 3, 5, 12):
+                placeholder = "%d" if width == 0 else f"%0{width}d"
+                for start in (0, 9, 99, 124):
+                    for count in (1, 6, 20):
+                        expected = {prefix+str(i).zfill(width)+suffix:i
+                                    for i in range(start,start+count)}
+                        missing = sorted(expected[k] for k in expected.keys()-observations.keys())
+                        invalid = sorted(expected[k] for k in expected.keys()&observations.keys()
+                                         if not observations[k])
+                        extra = sorted(observations.keys()-expected.keys())
+                        self.assertEqual(inspect(p,prefix+placeholder+suffix,start,count),
+                                         {"matched": not(missing or invalid or extra),
+                                          "expected_count":count,
+                                          "observed_matching_names":len(observations),
+                                          "missing_indices":missing,
+                                          "nonregular_or_empty_indices":invalid,
+                                          "unexpected_names":extra})
+
     @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'),'requires FFmpeg tools')
     def test_actual_numbered_image_input(self):
         with TemporaryDirectory() as t:
