@@ -15,6 +15,8 @@ CORE_MODULES=("test_frame_repeats.RepeatTests","test_ffprobe_timestamps.ParserTe
               "test_keyframe_gap_receipt.KeyframeGapTests.test_exact_bound_tail_and_first_key",
               "test_keyframe_gap_batch.KeyframeGapBatchTests.test_manifest_and_aggregate_fail_closed")
 CORE_REQUIRED=(
+    "test_schedule_grid.GridTest.test_integer_grid_matches_independent_fraction_oracle",
+    "test_schedule_grid.GridTest.test_large_fractional_grid_retains_exact_roster",
     "test_frame_repeats.RepeatTests.test_streamed_receipt_matches_materialized_grid_and_runs",
     "test_ffprobe_timestamps.ParserTests.test_positive_scale_integer_order_and_exact_millisecond_oracle",
     "test_frame_sequence_receipt.FrameSequenceTest.test_inventory_boundaries",

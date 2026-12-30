@@ -7,8 +7,8 @@ its delay stays below one refresh interval but individual gaps can be short.
 """
 import argparse
 from fractions import Fraction
+from itertools import islice
 import json
-from math import ceil
 
 
 def _rate(value):
@@ -26,16 +26,30 @@ def _rate(value):
 def _measure(ticks, refresh, cap):
     period = 1000 / cap
     tick_ms = 1000 / refresh
-    gaps = [b - a for a, b in zip(ticks, ticks[1:])]
-    if min(gaps) <= 0:
+    # On the fixed integer refresh grid a gap is short iff it is
+    # strictly below the exact ceil(refresh/cap) threshold.
+    step = refresh / cap
+    threshold = -(-step.numerator // step.denominator)
+    if len(ticks) < 2:
+        raise ValueError("callbacks must occupy distinct increasing ticks")
+    minimum = None
+    short = 0
+    previous = ticks[0]
+    for current in islice(ticks, 1, None):
+        gap = current - previous
+        minimum = gap if minimum is None else min(minimum, gap)
+        short += gap < threshold
+        previous = current
+    count = len(ticks)-1
+    if minimum is None or minimum <= 0:
         raise ValueError("callbacks must occupy distinct increasing ticks")
     elapsed = ticks[-1] * tick_ms
     return {
         "ticks": ticks,
-        "mean_hz": str(1000 * len(gaps) / elapsed),
-        "min_gap_ms": str(min(gaps) * tick_ms),
-        "short_gaps": sum(gap * tick_ms < period for gap in gaps),
-        "endpoint_error_ms": str(elapsed - len(gaps) * period),
+        "mean_hz": str(1000 * count / elapsed),
+        "min_gap_ms": str(minimum * tick_ms),
+        "short_gaps": short,
+        "endpoint_error_ms": str(elapsed - count * period),
     }
 
 
@@ -47,8 +61,11 @@ def compare(refresh=60, cap=24, intervals=24):
     if type(intervals) is not int or intervals < 1:
         raise ValueError("intervals must be a positive integer")
     step = refresh / cap
-    strict = [n * ceil(step) for n in range(intervals + 1)]
-    phase = [ceil(n * step) for n in range(intervals + 1)]
+    numerator, denominator = step.numerator, step.denominator
+    threshold = -(-numerator // denominator)
+    strict = [n * threshold for n in range(intervals + 1)]
+    phase = [(n * numerator + denominator - 1) // denominator
+             for n in range(intervals + 1)]
     return {
         "model": "ideal fixed refresh, one callback at most per tick",
         "refresh_hz": str(refresh),

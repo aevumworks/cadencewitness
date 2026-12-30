@@ -45,3 +45,39 @@ class GridTest(unittest.TestCase):
                      (True, 1), (60.0, 20), (60, 24, 0), (60, 24, True)):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 compare(*args)
+
+    def test_integer_grid_matches_independent_fraction_oracle(self):
+        from math import ceil
+
+        for refresh in map(F, ("60", "60000/1001", "120.01", "165", "1000/3")):
+            for cap in map(F, ("1/7", "23.976", "24", "25", "50", "60")):
+                if cap > refresh:
+                    continue
+                for n in (1, 2, 3, 17, 101, 1001):
+                    with self.subTest(refresh=refresh, cap=cap, intervals=n):
+                        result = compare(refresh, cap, n)
+                        for mode in ("strict", "phase"):
+                            ratio = refresh / cap
+                            ticks = [
+                                j * ceil(ratio) if mode == "strict" else ceil(j * ratio)
+                                for j in range(n + 1)
+                            ]
+                            period, tick_ms = F(1000) / cap, F(1000) / refresh
+                            elapsed = ticks[-1] * tick_ms
+                            gaps = [(b-a)*tick_ms for a,b in zip(ticks,ticks[1:])]
+                            self.assertEqual(result[mode], {
+                                "ticks": ticks,
+                                "mean_hz": str(1000*n/elapsed),
+                                "min_gap_ms": str(min(gaps)),
+                                "short_gaps": sum(gap < period for gap in gaps),
+                                "endpoint_error_ms": str(elapsed-n*period),
+                            })
+
+    def test_large_fractional_grid_retains_exact_roster(self):
+        report = compare("60000/1001", "24", 100_000)
+        phase = report["phase"]
+        self.assertEqual(len(phase["ticks"]), 100_001)
+        self.assertEqual(phase["ticks"][-1], 249_751)
+        # Every gap is 2 or 3; the total uniquely determines both counts.
+        self.assertEqual(phase["short_gaps"], 300_000 - 249_751)
+        self.assertEqual(report["strict"]["short_gaps"], 0)
