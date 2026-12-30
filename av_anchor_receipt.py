@@ -68,14 +68,23 @@ def compare(reference, candidate, *, mode, tolerance):
         p, a = before[key]
         q, b = after[key]
         errors = {}
+        # Compare unreduced integer differences against the exact threshold.
+        # Canonical rational text is only needed for a mismatch.
+        picture_n = q.numerator*p.denominator-p.numerator*q.denominator
+        picture_d = q.denominator*p.denominator
+        audio_n = b.numerator*a.denominator-a.numerator*b.denominator
+        audio_d = b.denominator*a.denominator
+        limit_n,limit_d=tolerance.numerator,tolerance.denominator
         if mode in ("absolute", "both"):
-            for label, delta in (("picture_ms", q-p), ("audio_ms", b-a)):
-                if abs(delta) > tolerance:
-                    errors[label] = str(delta)
+            for label,n,d in (("picture_ms",picture_n,picture_d),
+                              ("audio_ms",audio_n,audio_d)):
+                if abs(n)*limit_d > limit_n*d:
+                    errors[label]=str(Fraction(n,d))
         if mode in ("relative", "both"):
-            delta = (b-q)-(a-p)
-            if abs(delta) > tolerance:
-                errors["lag_ms"] = str(delta)
+            n=audio_n*picture_d-picture_n*audio_d
+            d=audio_d*picture_d
+            if abs(n)*limit_d > limit_n*d:
+                errors["lag_ms"]=str(Fraction(n,d))
         if errors:
             issues.append({"id": key, "status": "mismatch", "delta_ms": errors})
     return {"matched": not issues, "mode": mode, "tolerance_ms": str(tolerance), "issues": issues}

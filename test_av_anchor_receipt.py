@@ -32,6 +32,24 @@ class AnchorReceiptTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 compare(ref, malformed, mode="both", tolerance=0)
 
+    def test_exact_unreduced_differences_against_fraction_oracle(self):
+        from fractions import Fraction
+        from random import Random
+        rng=Random(52)
+        def rational():
+            return str(Fraction(rng.randrange(-10**22,10**22),rng.choice((1,3,48,97,1001,99991))))
+        for _ in range(96):
+            p,a,q,b=[rational() for _ in range(4)]
+            reference=[row("mark",p,a)];candidate=[row("mark",q,b)]
+            abs_p,abs_a=Fraction(q)-Fraction(p),Fraction(b)-Fraction(a)
+            deltas=dict(picture_ms=abs_p,audio_ms=abs_a,lag_ms=abs_a-abs_p)
+            for mode,keys in (("relative",("lag_ms",)),("absolute",("picture_ms","audio_ms")),("both",tuple(deltas))):
+                for tolerance in (Fraction(0),abs(abs_p),abs(abs_a),abs(deltas["lag_ms"])):
+                    errors={k:str(deltas[k]) for k in keys if abs(deltas[k])>tolerance}
+                    got=compare(reference,candidate,mode=mode,tolerance=str(tolerance))
+                    self.assertEqual(got["issues"],[{"id":"mark","status":"mismatch","delta_ms":errors}] if errors else [])
+                    self.assertEqual(got["matched"],not errors)
+
     def test_cli_duplicate_json(self):
         with tempfile.TemporaryDirectory() as root:
             p = Path(root) / "duplicate.json"
