@@ -19,6 +19,25 @@ class ParserTests(unittest.TestCase):
     def test_exact_signed_and_duplicate_pts(self):
         self.assertEqual(timestamps(self.sample()), [F(-1001,30), F(0), F(1001,30), F(1001,30)])
 
+    def test_positive_scale_integer_order_and_exact_millisecond_oracle(self):
+        # Large signed integers, duplicate timestamps, textual PTS, and
+        # non-unit time-base numerators must remain exact without float.
+        points = [-10**22, -1001, -1, 0, 0, 1, 1001, 10**22]
+        for numerator in (1, 2, 1001, 123456789):
+            for denominator in (1, 3, 1000, 30000, 90001, 10**18 + 3):
+                for index in (0, 12):
+                    with self.subTest(n=numerator, d=denominator, stream=index):
+                        data = {"streams": [{"index": str(index),
+                                             "time_base": f"{numerator}/{denominator}"}],
+                                "frames": [{"stream_index": index,
+                                            "pts": str(p) if i % 2 else p}
+                                           for i, p in enumerate(points)]}
+                        expected = [F(p * numerator * 1000, denominator) for p in points]
+                        self.assertEqual(timestamps(data), expected)
+                        data["frames"][-1]["pts"] = -1
+                        with self.assertRaisesRegex(ValueError, "decreasing PTS at frame 7"):
+                            timestamps(data)
+
     def test_bad_timebase_or_multiple_streams(self):
         for bad in ("0/1", "1/0", "N/A", "0.1", None):
             d = self.sample()

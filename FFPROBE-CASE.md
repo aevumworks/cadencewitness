@@ -91,3 +91,20 @@ clips (90 frames, zero adjacent equal hashes). This is a controlled media
 fixture, not a claim about actual display, subjective motion, dropped
 frames, or all containers. The accompanying automated test uses the
 built-in MPEG-4 encoder with B-frames and verifies the distinction.
+
+### Exact timestamp conversion cost
+
+The parser checks ordering on integer PTS (the stream scale is strictly
+positive), computes the milliseconds-per-tick rational once, and converts
+each PTS once. Negative and repeated PTS remain legal; a decreasing PTS
+still fails at its original frame. The resulting list contains exact
+`Fraction` values, not floating-point timestamps.
+
+A local Python 3.12 comparison to commit `8bea38a` used 300,000 synthetic
+frame rows, stream index 0, time base `1/30000`, and PTS
+`(i // 2 - 100) * 1001`. All 300,000 values matched. Four alternating
+runs of each parser gave medians 1.189 s before and 0.657 s after (about
+45% less conversion time). This measures conversion of an already parsed
+dictionary, not FFmpeg decoding or total CLI throughput. Runtime varies.
+The independent integer-rational oracle and native video tests run with
+`python -B -m unittest test_ffprobe_timestamps -v`.

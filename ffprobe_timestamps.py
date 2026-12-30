@@ -25,17 +25,22 @@ def timestamps(data):
     base = stream.get("time_base")
     if not isinstance(base, str) or not re.fullmatch(r"[0-9]+/[0-9]+", base):
         raise ValueError("missing or invalid stream time base")
-    step = Fraction(base)
+    step = 1000 * Fraction(base)
     if step <= 0:
         raise ValueError("nonpositive stream time base")
+    # The scale is positive, so raw integer PTS has exactly the same ordering.
+    # Compute the millisecond scale once instead of reducing two Fractions
+    # per frame and comparing rational timestamps.
     times = []
+    previous_pts = None
     for n, frame in enumerate(data.get("frames", [])):
         if integer(frame.get("stream_index"), "frame stream index") != index:
             raise ValueError("frame from a different stream")
-        value = integer(frame.get("pts"), f"PTS at frame {n}") * step * 1000
-        if times and value < times[-1]:
+        pts = integer(frame.get("pts"), f"PTS at frame {n}")
+        if previous_pts is not None and pts < previous_pts:
             raise ValueError(f"decreasing PTS at frame {n}; no reordering performed")
-        times.append(value)
+        times.append(pts * step)
+        previous_pts = pts
     if not times:
         raise ValueError("no frames with PTS")
     return times
