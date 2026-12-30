@@ -1414,3 +1414,5 @@ representable; verifies final declarations, not real playback timing.
 [WAV cue marker receipt](WAV-CUE-RECEIPT.md): verify stored edit marker offsets independently of exact PCM samples.
 
 [WAV sampler loop receipt](WAV-LOOP-RECEIPT.md): check repeat-region records separately from exact PCM.
+
+[HLS WebVTT segmented cue receipt](HLS-VTT-RECEIPT.md): full interval and per-segment membership independent of transcript.
