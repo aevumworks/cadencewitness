@@ -1,0 +1,31 @@
+name: Native MoviePy orientation evidence
+on:
+  push:
+    paths: ['.github/workflows/moviepy-rotation-native.yml','moviepy_rotation_replay.py','moviepy-rotation-*-observed.json','MOVIEPY-ROTATION-REPLAY.md']
+  pull_request:
+    paths: ['.github/workflows/moviepy-rotation-native.yml','moviepy_rotation_replay.py','moviepy-rotation-*-observed.json','MOVIEPY-ROTATION-REPLAY.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          if ! command -v ffprobe >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          python -m pip install moviepy==2.2.1 numpy==2.3.5 imageio-ffmpeg==0.8.2 imageio==2.39.0 opencv-python-headless==5.1.0.95 pillow==11.3.0 decorator==5.3.2 proglog==0.1.12
+          work="$(mktemp -d)"
+          sha=211e4b15f6ce4f34a6a9efbfff40590e43a68f77
+          curl -fsSL "https://codeload.github.com/Zulko/moviepy/tar.gz/$sha" -o "$work/source.tgz"
+          gzip -dc "$work/source.tgz" > "$work/source.tar"
+          test "$(git get-tar-commit-id < "$work/source.tar")" = "$sha"
+          tar xf "$work/source.tar" -C "$work" --strip-components=1
+          ROTATION_FFMPEG=bundled python -B moviepy_rotation_replay.py > release.json
+          ROTATION_FFMPEG=bundled PYTHONPATH="$work" python -B moviepy_rotation_replay.py > master.json
+          ROTATION_FFMPEG=bundled ROTATION_CONTROL=1 python -B moviepy_rotation_replay.py > control.json
+          python -c "import json; assert json.load(open('release.json')) == json.load(open('moviepy-rotation-release-bundled-observed.json')); assert json.load(open('master.json')) == json.load(open('moviepy-rotation-master-bundled-observed.json')); assert json.load(open('control.json')) == json.load(open('moviepy-rotation-release-bundled-control-observed.json'))"

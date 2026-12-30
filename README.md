@@ -542,6 +542,8 @@ grading or display fidelity audit.
 
 ### Explain a difference caused by declared orientation
 
+[MoviePy orientation replay](MOVIEPY-ROTATION-REPLAY.md): distinguish the reported scalar rotation from actual decoded frame shape and RGB bytes.
+
 ```sh
 python timeline_receipt.py approved.mp4 delivered.mp4 --require-display-matrix
 ```
