@@ -1410,3 +1410,5 @@ decoded color frames, but ordinary GIF export loses up to 24 ms
 of declared duration in the tested profiles. An explicit nearest
 cumulative delay proposal limits boundary error to 5 ms when
 representable; verifies final declarations, not real playback timing.
+
+[WAV cue marker receipt](WAV-CUE-RECEIPT.md): verify stored edit marker offsets independently of exact PCM samples.
