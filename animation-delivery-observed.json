@@ -1,0 +1,130 @@
+{
+  "cases": [
+    {
+      "case": "apng_exact",
+      "exact_source_delays_match": true,
+      "exit": 0,
+      "matched": true,
+      "pixel_roster_matches": true,
+      "source_boundary_review": {
+        "approved_total_ms": 150,
+        "boundary_errors_ms": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "different_frames": 0,
+        "final_drift_ms": 0,
+        "matched": true,
+        "max_abs_boundary_error_ms": 0,
+        "observed_total_ms": 150,
+        "state": "observed"
+      }
+    },
+    {
+      "case": "floor_exact",
+      "exact_source_delays_match": false,
+      "exit": 1,
+      "matched": false,
+      "pixel_roster_matches": true,
+      "source_boundary_review": {
+        "approved_total_ms": 150,
+        "boundary_errors_ms": [
+          -7,
+          -10,
+          -11,
+          -20
+        ],
+        "different_frames": 4,
+        "final_drift_ms": -20,
+        "matched": false,
+        "max_abs_boundary_error_ms": 20,
+        "observed_total_ms": 130,
+        "state": "observed"
+      }
+    },
+    {
+      "case": "balanced_exact",
+      "exact_source_delays_match": false,
+      "exit": 1,
+      "matched": false,
+      "pixel_roster_matches": true,
+      "source_boundary_review": {
+        "approved_total_ms": 150,
+        "boundary_errors_ms": [
+          3,
+          0,
+          -1,
+          0
+        ],
+        "different_frames": 4,
+        "final_drift_ms": 0,
+        "matched": false,
+        "max_abs_boundary_error_ms": 3,
+        "observed_total_ms": 150,
+        "state": "observed"
+      }
+    },
+    {
+      "case": "balanced_policy",
+      "exact_source_delays_match": false,
+      "exit": 0,
+      "matched": true,
+      "pixel_roster_matches": true,
+      "source_boundary_review": {
+        "approved_total_ms": 150,
+        "boundary_errors_ms": [
+          3,
+          0,
+          -1,
+          0
+        ],
+        "different_frames": 4,
+        "final_drift_ms": 0,
+        "matched": false,
+        "max_abs_boundary_error_ms": 3,
+        "observed_total_ms": 150,
+        "state": "observed"
+      }
+    },
+    {
+      "case": "wrong_pixels",
+      "exact_source_delays_match": false,
+      "exit": 1,
+      "matched": false,
+      "pixel_roster_matches": false,
+      "source_boundary_review": {
+        "approved_total_ms": 150,
+        "boundary_errors_ms": [
+          3,
+          0,
+          -1,
+          0
+        ],
+        "different_frames": 4,
+        "final_drift_ms": 0,
+        "matched": false,
+        "max_abs_boundary_error_ms": 3,
+        "observed_total_ms": 150,
+        "state": "observed"
+      }
+    },
+    {
+      "case": "missing_delay",
+      "exact_source_delays_match": false,
+      "exit": 2,
+      "matched": false,
+      "pixel_roster_matches": true,
+      "source_boundary_review": {
+        "matched": false,
+        "state": "unavailable_delay"
+      }
+    },
+    {
+      "case": "wrong_destination",
+      "exit": 2
+    }
+  ],
+  "originals_unchanged": true
+}

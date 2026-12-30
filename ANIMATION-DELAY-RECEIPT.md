@@ -55,3 +55,35 @@ and player minimum-delay clamping are outside this scoped test.
 No external assets or music used.
 
 [Actual native observations](animation-delay-observed.json)
+
+## Verify an actual delivered animation file
+
+For trusted small local opaque animated WebP, GIF, or APNG (included
+default frame only), independently pin the approved source bytes and
+compare its decoded frame roster with the received file:
+
+```sh
+python -B animation_delivery_receipt.py source.webp received.png --require-source-sha256 APPROVED_SHA256 --mode exact
+python -B animation_delivery_receipt.py source.webp received.gif --require-source-sha256 APPROVED_SHA256 --mode cumulative-gif
+```
+
+The first requires identical ordered RGBA frames, canvas and exact
+declared millisecond delays. The second explicitly accepts the
+nearest cumulative GIF schedule **only** for GIF output, with the
+same pixel roster; it separately reports whether original delays
+match exactly and the source boundary drift. It never treats a
+quantized pass as exact timing. Unknown native delay exits 2 unless
+there is a known pixel discrepancy, which exits 1. Both inputs
+remain unchanged, and no output media is generated. Scope: 16 MiB
+per file, 2–256 frames, canvas up to 1024 each dimension, at most
+8M decoded pixel positions, opaque frames, integer millisecond
+delays. APNG timing uses its exact rational control values; fractional
+milliseconds and separate fallback are outside scope. No loop
+semantics, color-managed playback, actual player time, or audio claim.
+
+`python -B animation_delivery_trial.py` generates local fictional
+files. Seven native CLI cases distinguish exact APNG, ordinary GIF,
+balanced GIF exact mismatch, balanced GIF approved schedule, wrong
+pixel order, missing delay, and wrong destination format. All source
+and delivered fixture hashes remain unchanged.
+[Recorded trial](animation-delivery-observed.json).
