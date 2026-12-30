@@ -1,0 +1,30 @@
+name: Native mono PCM sample delivery
+on:
+  push:
+    paths: ['.github/workflows/mono-audio-native.yml','audio_channel_receipt.py','test_wav_pcm_receipt.py','moviepy_mono_audio_replay.py','moviepy-mono-*-observed.json','AUDIO-CHANNEL-REPLAY.md']
+  pull_request:
+    paths: ['.github/workflows/mono-audio-native.yml','audio_channel_receipt.py','test_wav_pcm_receipt.py','moviepy_mono_audio_replay.py','moviepy-mono-*-observed.json','AUDIO-CHANNEL-REPLAY.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_wav_pcm_receipt
+      - run: |
+          python -m pip install moviepy==2.2.1 numpy==2.3.5 imageio==2.39.0 imageio-ffmpeg==0.8.2 opencv-python-headless==5.1.0.95 pillow==11.3.0 decorator==5.3.2 proglog==0.1.12
+          work="$(mktemp -d)"
+          sha=211e4b15f6ce4f34a6a9efbfff40590e43a68f77
+          curl -fsSL "https://codeload.github.com/Zulko/moviepy/tar.gz/$sha" -o "$work/source.tgz"
+          gzip -dc "$work/source.tgz" > "$work/source.tar"
+          test "$(git get-tar-commit-id < "$work/source.tar")" = "$sha"
+          tar xf "$work/source.tar" -C "$work" --strip-components=1
+          FFMPEG_BINARY=ffmpeg-imageio python -B moviepy_mono_audio_replay.py > release.json
+          FFMPEG_BINARY=ffmpeg-imageio PYTHONPATH="$work" python -B moviepy_mono_audio_replay.py > master.json
+          python -c "import json; assert json.load(open('release.json')) == json.load(open('moviepy-mono-release-observed.json')); assert json.load(open('master.json')) == json.load(open('moviepy-mono-master-observed.json'))"

@@ -72,3 +72,50 @@ python -m unittest test_audio_channel_receipt test_audio_channel_replay -v
 Actual tests encode and decode a re-encoding, reversed channels,
 duplicate left channel, shortened audio, and a mono file. They also
 verify that a missing input does not yield a successful receipt.
+
+## A mono array can have twice the intended sample count
+
+[MoviePy #2597](https://github.com/Zulko/moviepy/issues/2597) describes
+slowed mono audio from an Nx1 array. We generated diagnostic integer PCM
+ramps, not speech or music, and wrote lossless WAV using the actual MoviePy
+2.2.1 distribution (its module reports 2.1.2) and the exact public source
+`211e4b15f6ce4f34a6a9efbfff40590e43a68f77` (module reports 2.2.1).
+Both used NumPy 2.3.5 and system FFmpeg 7.1.6.
+
+For each route, three sample counts, three sample rates, two writer buffer
+sizes and mono/stereo inputs give 36 native exports and 36 independent
+explicit-channel callback controls. Every native mono export had twice
+the intended frame count and each original sample repeated exactly twice
+at the same sample rate. All 18 native stereo exports matched, and every
+explicit-channel callback export matched the independent PCM WAV reference.
+This is an observed lossless WAV boundary, not a perceptual claim about
+the report's MP3/TTS example.
+
+To check the intended PCM WAV against a delivered PCM WAV:
+
+```sh
+python -S -B audio_channel_receipt.py approved.wav delivered.wav --wav-pcm16 --require-reference-sha256 SHA256
+```
+
+This optional mode uses only Python's local WAV reader and approves the
+reference file by SHA-256. It checks declared sample rate, channel count,
+frame count and exact ordered 16-bit sample bytes. The bounded diagnostic
+`exact_mono_sample_repeat` identifies same-rate mono outputs whose count
+is twice the reference and whose consecutive sample pairs exactly equal
+the original sample. It does not modify, resample or re-export audio.
+
+Limits: ordinary PCM16 mono/stereo WAV, up to 96 kHz, 60 seconds and
+64 MiB per input. Rejects incomplete samples, unsupported formats and
+missing reference approval. This checks selected PCM data, not other RIFF
+chunks, timestamps, loudness, artistic quality or arbitrary WAV validity.
+The existing default stereo FLAC mode and result shape are unchanged.
+
+Native replay:
+
+```sh
+python -m pip install moviepy==2.2.1 numpy==2.3.5
+FFMPEG_BINARY=ffmpeg-imageio python -B moviepy_mono_audio_replay.py
+```
+
+The JSON reports contain no audio. CI compares the actual frame and
+channel observations with the recorded fixture verdicts.
