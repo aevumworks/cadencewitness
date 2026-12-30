@@ -1,0 +1,25 @@
+name: Native animation delivery receipts
+on:
+  push:
+    paths: ['.github/workflows/animation-native.yml','animation_*.py','animation-*-observed.json','test_animation_*.py','gif_playback_receipt.py','gif_loop_receipt.py','apng_playback_receipt.py','ANIMATION-DELAY-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/animation-native.yml','animation_*.py','animation-*-observed.json','test_animation_*.py','gif_playback_receipt.py','gif_loop_receipt.py','apng_playback_receipt.py','ANIMATION-DELAY-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==13.0.0
+      - run: python -B -m unittest test_animation_delay_receipt test_animation_delivery_receipt
+      - run: |
+          python -B animation_delay_replay.py > actual-delay.json
+          python -B animation_delivery_trial.py > actual-delivery.json
+          python -c "import json; a=json.load(open('actual-delay.json')); b=json.load(open('animation-delay-observed.json')); assert a['cases']==b['cases']; assert json.load(open('actual-delivery.json'))==json.load(open('animation-delivery-observed.json'))"
