@@ -24,5 +24,5 @@ jobs:
           curl -fsSL https://codeload.github.com/Zulko/moviepy/tar.gz/211e4b15f6ce4f34a6a9efbfff40590e43a68f77 -o /tmp/moviepy-pinned/source.tgz
           test "$(gzip -dc /tmp/moviepy-pinned/source.tgz | git get-tar-commit-id)" = 211e4b15f6ce4f34a6a9efbfff40590e43a68f77
           tar -xzf /tmp/moviepy-pinned/source.tgz -C /tmp/moviepy-pinned --strip-components=1
-          FFMPEG_BINARY=ffmpeg PYTHONPATH=/tmp/moviepy-pinned python -B moviepy_flat_alpha_replay.py > /tmp/flat-alpha-actual.json
+          FFMPEG_BINARY=ffmpeg-imageio PYTHONPATH=/tmp/moviepy-pinned python -B moviepy_flat_alpha_replay.py > /tmp/flat-alpha-actual.json
           python -c "import json;a=json.load(open('/tmp/flat-alpha-actual.json'));b=json.load(open('flat-alpha-observed.json'));assert a['counts']==b['counts']"
