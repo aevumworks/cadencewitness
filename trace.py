@@ -147,27 +147,49 @@ def minimum_short_gaps(bounds, minimum, max_short=8):
         return {"status": "exact", "minimum_short_gaps": 0,
                 "witness": monotone, "short_gap_indices": []}
 
+    hard_witness, _ = _earliest(bounds, minimum)
+    if hard_witness is not None:
+        return {"status": "exact", "minimum_short_gaps": 0,
+                "witness": hard_witness, "short_gap_indices": []}
     limit = min(max_short, len(bounds) - 1)
-    previous = [bounds[0][0]]
-    choices = [bytearray(1)]
-    for i, (lo, hi) in enumerate(bounds[1:], 1):
-        width = min(limit, i) + 1
-        current = [None] * width
-        row = bytearray(width)
-        for k in range(width):
-            hard = previous[k] if k < len(previous) else None
-            soft = previous[k - 1] if k else None
-            hard = max(lo, hard + minimum) if hard is not None else None
-            soft = max(lo, soft) if soft is not None else None
-            if hard is not None and (soft is None or hard <= soft):
-                if hard <= hi:
-                    current[k], row[k] = hard, 1
-            elif soft is not None and soft <= hi:
-                current[k], row[k] = soft, 2
-        if not any(row):
+    if limit == 0:
+        return {"status": "over_budget", "lower_bound": 1}
+
+    def search(width_limit):
+        previous = [bounds[0][0]]
+        choices = [bytearray(1)]
+        for i, (lo, hi) in enumerate(bounds[1:], 1):
+            width = min(width_limit, i) + 1
+            current = [None] * width
+            row = bytearray(width)
+            for k in range(width):
+                hard = previous[k] if k < len(previous) else None
+                soft = previous[k - 1] if k else None
+                hard = max(lo, hard + minimum) if hard is not None else None
+                soft = max(lo, soft) if soft is not None else None
+                if hard is not None and (soft is None or hard <= soft):
+                    if hard <= hi:
+                        current[k], row[k] = hard, 1
+                elif soft is not None and soft <= hi:
+                    current[k], row[k] = soft, 2
+            if not any(row):
+                return None
+            previous = current
+            choices.append(row)
+        return previous, choices
+
+    # A state with k relaxed gaps depends only on states k and k-1.
+    # Narrower searches retain identical choices for any feasible k,
+    # so widen until the optimum is admitted, not the maximum budget.
+    width_limit = 1
+    while True:
+        answer = search(width_limit)
+        if answer is not None:
+            previous, choices = answer
+            break
+        if width_limit == limit:
             return {"status": "over_budget", "lower_bound": limit + 1}
-        previous = current
-        choices.append(row)
+        width_limit = min(limit, width_limit * 2)
 
     count = next(k for k, value in enumerate(previous) if value is not None)
     k = count

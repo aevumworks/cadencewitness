@@ -1416,3 +1416,27 @@ representable; verifies final declarations, not real playback timing.
 [WAV sampler loop receipt](WAV-LOOP-RECEIPT.md): check repeat-region records separately from exact PCM.
 
 [HLS WebVTT segmented cue receipt](HLS-VTT-RECEIPT.md): full interval and per-segment membership independent of transcript.
+
+### Adaptive exact short-gap search
+
+The development count solver first checks whether the minimum-gap
+constraint is feasible without any relaxed gaps. If not, it widens
+the reconstruction-state budget geometrically up to the caller's
+declared maximum. Each state with k relaxations depends only on k
+and k−1 from the preceding callback, so a narrower successful run has
+the same optimal count and choices as the full-budget run. A refusal
+still reports the declared budget plus one as the certified lower
+bound. Worst-case time remains bounded by the original state budget.
+
+```sh
+python -S -B benchmark_short_budget.py
+```
+
+On Python 3.12.16 two original 10,000-point exact-clock fixtures
+and maximum short-gap budget 32 produced identical previous/current
+complete witness reports: zero short gaps took 1.059→0.085 seconds,
+three short gaps took 1.155→0.241 seconds in one local run.
+The benchmark verifies witness values against exact invented
+timestamps; the independent discrete oracle and budget checks
+remain part of the tests. No measured device clocks or performance
+guarantee are implied.

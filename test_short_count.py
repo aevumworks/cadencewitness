@@ -73,3 +73,17 @@ class MinimumShortTest(unittest.TestCase):
         for gap, budget in [(-1, 0), (0, -1), (0, False), (0.5, 1)]:
             with self.assertRaises(ValueError):
                 minimum_short_gaps([], gap, budget)
+
+    def test_adaptive_width_preserves_optimum_and_witness(self):
+        for count in (0,1,3,7):
+            chosen=[10,20,30,40,50,60,70][:count]
+            vals=[i*10-sum(5 for p in chosen if p<=i) for i in range(100)]
+            bounds=[(v,v) for v in vals]
+            for budget in (0,1,2,3,4,7,8,32):
+                result=minimum_short_gaps(bounds,10,budget)
+                if budget<count:
+                    self.assertEqual(result,{"status":"over_budget","lower_bound":budget+1})
+                else:
+                    self.assertEqual(result["minimum_short_gaps"],count)
+                    self.assertEqual(result["witness"],vals)
+                    self.assertEqual(result["short_gap_indices"],[i-1 for i in chosen])
