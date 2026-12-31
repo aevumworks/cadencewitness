@@ -1,0 +1,88 @@
+{
+  "api_called": false,
+  "case_count": 10,
+  "cases": [
+    {
+      "case": "direct_partial",
+      "destination_exists": true,
+      "prior_retained": false,
+      "producer_success": false,
+      "receipt_exit": 1,
+      "temporary_files_removed": true
+    },
+    {
+      "case": "split_success",
+      "destination_exists": true,
+      "prior_retained": false,
+      "producer_success": true,
+      "receipt_exit": 0,
+      "temporary_files_removed": true
+    },
+    {
+      "case": "cancel_existing",
+      "destination_exists": true,
+      "prior_retained": true,
+      "producer_success": false,
+      "receipt_exit": 0,
+      "temporary_files_removed": true
+    },
+    {
+      "case": "cancel_absent",
+      "destination_exists": false,
+      "prior_retained": false,
+      "producer_success": false,
+      "receipt_exit": 2,
+      "temporary_files_removed": true
+    },
+    {
+      "case": "producer_close_failed",
+      "destination_exists": true,
+      "prior_retained": true,
+      "producer_success": false,
+      "receipt_exit": 0,
+      "temporary_files_removed": true
+    },
+    {
+      "case": "odd_bytes",
+      "destination_exists": true,
+      "prior_retained": true,
+      "producer_success": false,
+      "receipt_exit": 0,
+      "temporary_files_removed": true
+    },
+    {
+      "case": "missing_terminal",
+      "destination_exists": true,
+      "prior_retained": true,
+      "producer_success": false,
+      "receipt_exit": 0,
+      "temporary_files_removed": true
+    },
+    {
+      "case": "empty_terminal",
+      "destination_exists": true,
+      "prior_retained": true,
+      "producer_success": false,
+      "receipt_exit": 0,
+      "temporary_files_removed": true
+    },
+    {
+      "case": "replace_failed",
+      "destination_exists": true,
+      "prior_retained": true,
+      "producer_success": false,
+      "receipt_exit": 0,
+      "temporary_files_removed": true
+    },
+    {
+      "case": "oversize",
+      "destination_exists": true,
+      "prior_retained": true,
+      "producer_success": false,
+      "receipt_exit": 0,
+      "temporary_files_removed": true
+    }
+  ],
+  "input_references_unchanged": true,
+  "trial_ok": true
+}

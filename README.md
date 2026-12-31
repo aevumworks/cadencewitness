@@ -1446,4 +1446,4 @@ guarantee are implied.
 frame-count, exact-60 PCM and leading empty-edit controls distinguish the
 final picture start, decoded end and movie-track clocks.
 
-[Staged PCM WAV delivery](STAGED-PCM-WAV.md): 48 local mocked-event comparisons demonstrate why successful terminal delivery must precede replacement of an existing audio file.
+[Staged PCM WAV delivery](STAGED-PCM-WAV.md): Run `python -S -B try_staged_pcm_wav.py` for ten actual local outcomes; 48 separate mocked-event comparisons demonstrate why successful terminal delivery must precede replacement of an existing audio file.

@@ -56,6 +56,19 @@ This is not an fsync/power-loss guarantee, a multiple-writer transaction,
 a speech-quality check or a guarantee that the caller selected the right
 response. No automatic retry or external access is implemented.
 
+## One-command handoff trial (no package or upstream example needed)
+
+Run `python -S -B try_staged_pcm_wav.py`. This synthetic comparison creates
+separate approved prior/new WAVs from short integer test samples, runs ten
+actual local delivery cases, and independently calls the existing
+PCM receipt CLI. A direct-write fragment fails prior-file acceptance even
+though it is a readable WAV; the new complete delivery passes against the
+new reference; seven prior-file failure controls preserve the previous
+reference (including true asyncio cancellation and simulated replace
+failure), while a cancelled absent destination remains absent. Both
+references stay byte-identical. This standalone trial does not execute
+the upstream example or any real service.
+
 ## Reproduce
 
 ```sh
