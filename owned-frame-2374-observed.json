@@ -1,0 +1,162 @@
+{
+  "imageio": "2.37.4",
+  "numpy": "2.3.5",
+  "pillow": "13.0.0",
+  "rows": [
+    {
+      "channels": null,
+      "dtype": "uint8",
+      "format": "TIFF",
+      "native_count": 3,
+      "native_match": false,
+      "native_wrong_positions": [
+        0,
+        1
+      ],
+      "owned_match": true,
+      "strided": false
+    },
+    {
+      "channels": null,
+      "dtype": "uint8",
+      "format": "TIFF",
+      "native_count": 3,
+      "native_match": true,
+      "native_wrong_positions": [],
+      "owned_match": true,
+      "strided": true
+    },
+    {
+      "channels": null,
+      "dtype": "uint16",
+      "format": "TIFF",
+      "native_count": 3,
+      "native_match": false,
+      "native_wrong_positions": [
+        0,
+        1
+      ],
+      "owned_match": true,
+      "strided": false
+    },
+    {
+      "channels": null,
+      "dtype": "uint16",
+      "format": "TIFF",
+      "native_count": 3,
+      "native_match": true,
+      "native_wrong_positions": [],
+      "owned_match": true,
+      "strided": true
+    },
+    {
+      "channels": 3,
+      "dtype": "uint8",
+      "format": "TIFF",
+      "native_count": 3,
+      "native_match": true,
+      "native_wrong_positions": [],
+      "owned_match": true,
+      "strided": false
+    },
+    {
+      "channels": 3,
+      "dtype": "uint8",
+      "format": "TIFF",
+      "native_count": 3,
+      "native_match": true,
+      "native_wrong_positions": [],
+      "owned_match": true,
+      "strided": true
+    },
+    {
+      "channels": 4,
+      "dtype": "uint8",
+      "format": "TIFF",
+      "native_count": 3,
+      "native_match": false,
+      "native_wrong_positions": [
+        0,
+        1
+      ],
+      "owned_match": true,
+      "strided": false
+    },
+    {
+      "channels": 4,
+      "dtype": "uint8",
+      "format": "TIFF",
+      "native_count": 3,
+      "native_match": true,
+      "native_wrong_positions": [],
+      "owned_match": true,
+      "strided": true
+    },
+    {
+      "channels": null,
+      "dtype": "uint8",
+      "format": "APNG",
+      "native_count": 3,
+      "native_match": false,
+      "native_wrong_positions": [
+        0,
+        1
+      ],
+      "owned_match": true,
+      "strided": false
+    },
+    {
+      "channels": null,
+      "dtype": "uint8",
+      "format": "APNG",
+      "native_count": 3,
+      "native_match": true,
+      "native_wrong_positions": [],
+      "owned_match": true,
+      "strided": true
+    },
+    {
+      "channels": 3,
+      "dtype": "uint8",
+      "format": "APNG",
+      "native_count": 3,
+      "native_match": true,
+      "native_wrong_positions": [],
+      "owned_match": true,
+      "strided": false
+    },
+    {
+      "channels": 3,
+      "dtype": "uint8",
+      "format": "APNG",
+      "native_count": 3,
+      "native_match": true,
+      "native_wrong_positions": [],
+      "owned_match": true,
+      "strided": true
+    },
+    {
+      "channels": 4,
+      "dtype": "uint8",
+      "format": "APNG",
+      "native_count": 3,
+      "native_match": false,
+      "native_wrong_positions": [
+        0,
+        1
+      ],
+      "owned_match": true,
+      "strided": false
+    },
+    {
+      "channels": 4,
+      "dtype": "uint8",
+      "format": "APNG",
+      "native_count": 3,
+      "native_match": true,
+      "native_wrong_positions": [],
+      "owned_match": true,
+      "strided": true
+    }
+  ]
+}

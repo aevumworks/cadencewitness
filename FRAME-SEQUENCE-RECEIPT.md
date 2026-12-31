@@ -61,3 +61,5 @@ The independent roster test covers 72 width/start/count combinations,
 including leading zero alternatives and numeric prefix and suffix.
 
 [NPZ frame order receipt](NPZ-FRAME-ORDER-RECEIPT.md) distinguishes named-array identity from decoded sequence order.
+
+[Owned incremental frame encoding](OWNED-FRAME-ENCODE.md) checks pixels separately when a producer reuses its buffer.
