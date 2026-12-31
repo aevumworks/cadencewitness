@@ -1,0 +1,30 @@
+name: Native checked animation options
+on:
+  push:
+    paths: ['checked_animation_encode*.py','test_checked_animation_encode.py','animation-options-*-observed.json','.github/workflows/checked-animation-encode.yml']
+  pull_request:
+    paths: ['checked_animation_encode*.py','test_checked_animation_encode.py','animation-options-*-observed.json','.github/workflows/checked-animation-encode.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - pillow: '12.2.0'
+            capture: '1220'
+          - pillow: '13.0.0'
+            capture: '1300'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==${{ matrix.pillow }}
+      - run: |
+          python -B checked_animation_encode_replay.py > actual.json
+          cmp actual.json animation-options-${{ matrix.capture }}-observed.json
+          python -S -B -m unittest test_checked_animation_encode
