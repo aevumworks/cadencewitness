@@ -59,3 +59,5 @@ a local synthetic measurement, not a universal filesystem throughput
 claim. Output lists still grow with the number of discrepancies.
 The independent roster test covers 72 width/start/count combinations,
 including leading zero alternatives and numeric prefix and suffix.
+
+[NPZ frame order receipt](NPZ-FRAME-ORDER-RECEIPT.md) distinguishes named-array identity from decoded sequence order.
