@@ -34,7 +34,7 @@ or evidence about any particular DAW's placement behavior.
 ## Try with your own pinned reference and candidate
 
 ```sh
-python bwf_origin_review.py original.wav delivered.wav
+python bwf_origin_review.py original.wav delivered.wav --require-approved-sha256 APPROVED_DIGEST
 python -m unittest test_bwf_origin_review -v
 ```
 
@@ -47,6 +47,8 @@ The channel mask is reported but **not** part of this limited PCM/origin
 contract; this is not channel-layout validation. Exit 0 requires
 identical PCM contract and present, equal sample references; differing
 or unknown references return 1; malformed/unsupported data returns 2.
+The optional approved digest pins the reference's exact bytes; an invalid
+pin or unknown BEXT version is unavailable. Versions 0–2 are supported.
 Even two missing references do not satisfy an explicit placement
 contract. A reported seconds delta is meaningful only when a common
 date and origin have independently been established.
@@ -56,3 +58,19 @@ interpretation, editing software integration or audible-quality
 assessment. Compare a known approved source, not a newly reconstructed
 reference. The optional native integration tests actual FFmpeg and
 ffprobe using generated calibration inputs.
+
+## Independent reader agreement
+
+[OnsetWitness has a related explicit origin-and-PCM receipt](https://github.com/aevumworks/onsetwitness/tree/159d623a6a96f8f67236948a4368aca33562c4ae). It requires an approved byte pin and a present reference, while this CadenceWitness reader additionally reports the rational sample/time delta and treats an absent reference as unknown. They are overlapping acceptance scopes, not two separate inventions. Choose CadenceWitness for the delta report; use OnsetWitness when a mandatory approved-source pin and explicit reference are required.
+
+Both independent implementations agreed across 12 synthetic same-rate
+controls and deliberately distinct or unavailable cases (24 CLI calls):
+explicit zero/high word, one-sample shift, absence, changed rate, unsupported
+version and incomplete file. Run with the exact reviewed OnsetWitness source
+checkout linked above:
+
+```sh
+python -S -B bwf_reader_agreement.py --onset-source ../onsetwitness
+```
+[Observed comparison](bwf-reader-agreement-observed.json). The overlapping
+scope is independently verified; other supported format variations differ.

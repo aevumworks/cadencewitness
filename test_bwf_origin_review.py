@@ -1,4 +1,6 @@
 import json
+import hashlib
+import sys
 from pathlib import Path
 import shutil
 import struct
@@ -47,6 +49,27 @@ class BWFOriginTest(unittest.TestCase):
             insert(b"bext" + struct.pack("<I", 2) + b"ab")
             with self.assertRaises(ValueError):
                 read(path)
+
+    def test_explicit_source_pin_and_version_scope(self):
+        with tempfile.TemporaryDirectory(prefix="广播 BWF ") as tmp:
+            a,b=Path(tmp)/"approved.wav",Path(tmp)/"delivered.wav"
+            synthetic(a);raw=a.read_bytes()
+            def build(version,reference):
+                bext=bytearray(602);struct.pack_into("<QH",bext,338,reference,version)
+                body=raw[8:12]+b"bext"+struct.pack("<I",len(bext))+bext+raw[12:]
+                return b"RIFF"+struct.pack("<I",len(body))+body
+            for version in (0,1,2):
+                source=build(version,2**32+11);a.write_bytes(source);b.write_bytes(source)
+                pin=hashlib.sha256(source).hexdigest()
+                self.assertTrue(compare(a,b,pin)["matched"])
+                with self.assertRaises(ValueError):compare(a,b,"0"*64)
+                cmd=[sys.executable,"-S","-B","bwf_origin_review.py",str(a),str(b),"--require-approved-sha256"]
+                q=subprocess.run(cmd+[pin],capture_output=True);self.assertEqual(q.returncode,0,q.stderr)
+                self.assertTrue(json.loads(q.stdout)["matched"])
+                self.assertEqual(subprocess.run(cmd+["0"*64],capture_output=True).returncode,2)
+                b.write_bytes(build(3,2**32+11))
+                self.assertEqual(subprocess.run(cmd+[pin],capture_output=True).returncode,2)
+                self.assertEqual(a.read_bytes(),source)
 
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"),
                          "optional FFmpeg/ffprobe unavailable")
