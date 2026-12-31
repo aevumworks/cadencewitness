@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "case": "exact",
+      "exit": 0,
+      "published": true,
+      "status": "published"
+    },
+    {
+      "case": "exact_loop2",
+      "exit": 0,
+      "published": true,
+      "status": "published"
+    },
+    {
+      "case": "webp_exact",
+      "exit": 0,
+      "published": true,
+      "status": "published"
+    },
+    {
+      "case": "gif_balanced",
+      "exit": 0,
+      "published": true,
+      "status": "published"
+    },
+    {
+      "case": "short_option",
+      "exit": 1,
+      "published": false,
+      "status": "preflight_rejected"
+    },
+    {
+      "case": "surplus_option",
+      "exit": 1,
+      "published": false,
+      "status": "preflight_rejected"
+    },
+    {
+      "case": "source_roster",
+      "exit": 1,
+      "published": false,
+      "status": "source_roster_mismatch"
+    },
+    {
+      "case": "wrong_delay",
+      "exit": 1,
+      "published": false,
+      "status": "delivery_rejected"
+    },
+    {
+      "case": "gif_exact",
+      "exit": 1,
+      "published": false,
+      "status": "delivery_rejected"
+    },
+    {
+      "case": "existing_destination",
+      "exit": 2,
+      "published": false,
+      "status": "destination_exists"
+    },
+    {
+      "case": "wrong_source_pin",
+      "exit": 2,
+      "published": false,
+      "status": "unavailable"
+    },
+    {
+      "case": "wrong_plan_pin",
+      "exit": 2,
+      "published": false,
+      "status": "unavailable"
+    },
+    {
+      "case": "destination_created_during_commit",
+      "exit": 2,
+      "published": false,
+      "status": "unavailable"
+    }
+  ],
+  "source_and_plans_unchanged": true,
+  "temporary_stages_cleaned": true
+}

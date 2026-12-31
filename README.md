@@ -1405,6 +1405,8 @@ clip and a video plus cover. No audio/video content is exposed.
 
 ### Cross-format animation delays
 
+[Guarded animation export](GUARDED-ANIMATION-EXPORT.md): stage, verify and publish a new file only when source/option pins and pixel/timing delivery agree. 13 native controls include a competing destination writer.
+
 [Animation option preflight](ANIMATION-OPTION-PREFLIGHT.md): 70 native exports; 28 missing-option exceptions and 14 deliberately different surplus options silently ignored.
 
 [Native WebP/GIF/APNG replay](ANIMATION-DELAY-RECEIPT.md): identical
