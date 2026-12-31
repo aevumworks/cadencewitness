@@ -41,6 +41,11 @@ jobs:
           python -m pip install Pillow==13.0.0
       - name: Verify native suite and required recorded media checks
         run: python -B verify_tests.py --native
+      - name: Replay the pinned upstream speech sample without a service
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/openai/openai-python/3b72e6a13e23e746405fd3fe0b30746cda2c5532/examples/realtime/speech.py -o upstream-speech.py
+          python -S -B staged_pcm_wav_replay.py upstream-speech.py > actual-staged-pcm.json
+          cmp actual-staged-pcm.json staged-pcm-wav-observed.json
       - name: Reproduce explicit Matroska subtitle script declaration
         run: |
           if ! command -v mkvmerge >/dev/null || ! command -v mkvextract >/dev/null; then

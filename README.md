@@ -1445,3 +1445,5 @@ guarantee are implied.
 [Exclusive duration receipt](STRICT-MOVIE-DURATION.md): native 23.976 fps
 frame-count, exact-60 PCM and leading empty-edit controls distinguish the
 final picture start, decoded end and movie-track clocks.
+
+[Staged PCM WAV delivery](STAGED-PCM-WAV.md): 48 local mocked-event comparisons demonstrate why successful terminal delivery must precede replacement of an existing audio file.
