@@ -1,0 +1,24 @@
+name: Native ProRes alpha witness
+on:
+  push:
+    paths: ['prores_alpha*.py','prores-alpha-observed.json','test_prores_alpha_receipt.py','PRORES-ALPHA-RECEIPT.md','.github/workflows/prores-alpha-native.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          PRORES_ALPHA_NATIVE=1 python -B -c "import unittest; r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromName('test_prores_alpha_receipt')); raise SystemExit(0 if r.wasSuccessful() and r.testsRun==3 and not r.skipped else 1)"

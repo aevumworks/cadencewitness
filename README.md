@@ -684,6 +684,8 @@ check flags missing indices without interpreting image contents.
 
 ### Check transparency before using a VP9 overlay
 
+[ProRes 4444 alpha receipt](PRORES-ALPHA-RECEIPT.md) verifies actual decoded alpha across all frame ordinals, not just a profile label.
+
 [VP9 alpha review](VP9-ALPHA-REVIEW.md) compares first-frame alpha
 observations from native and libvpx decoders. In a controlled actual
 WebM fixture with the same container declarations, 192 of 256 alpha
