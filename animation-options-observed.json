@@ -1,0 +1,802 @@
+{
+  "cli_controls": [
+    {
+      "case": "scalar",
+      "exit": 0,
+      "report": {
+        "format": "GIF",
+        "issues": [],
+        "ready": true,
+        "source_frames": 3
+      }
+    },
+    {
+      "case": "exact",
+      "exit": 0,
+      "report": {
+        "format": "GIF",
+        "issues": [],
+        "ready": true,
+        "source_frames": 3
+      }
+    },
+    {
+      "case": "short",
+      "exit": 1,
+      "report": {
+        "format": "GIF",
+        "issues": [
+          {
+            "actual": 1,
+            "expected": 3,
+            "field": "duration",
+            "reason": "per-frame cardinality"
+          }
+        ],
+        "ready": false,
+        "source_frames": 3
+      }
+    },
+    {
+      "case": "empty",
+      "exit": 1,
+      "report": {
+        "format": "GIF",
+        "issues": [
+          {
+            "actual": 0,
+            "expected": 3,
+            "field": "duration",
+            "reason": "per-frame cardinality"
+          }
+        ],
+        "ready": false,
+        "source_frames": 3
+      }
+    },
+    {
+      "case": "long",
+      "exit": 1,
+      "report": {
+        "format": "GIF",
+        "issues": [
+          {
+            "actual": 4,
+            "expected": 3,
+            "field": "duration",
+            "reason": "per-frame cardinality"
+          }
+        ],
+        "ready": false,
+        "source_frames": 3
+      }
+    },
+    {
+      "case": "wrong_pin",
+      "exit": 2,
+      "report": {
+        "reason": "ValueError",
+        "status": "unavailable"
+      }
+    }
+  ],
+  "pillow": "13.0.0",
+  "rows": [
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "GIF",
+      "observed_frames": 3,
+      "preflight_ready": true,
+      "shape": "scalar",
+      "source_frames": 3
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "GIF",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "empty",
+      "source_frames": 3
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "GIF",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "short",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "GIF",
+      "observed_frames": 3,
+      "preflight_ready": true,
+      "shape": "exact",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "GIF",
+      "observed_frames": 3,
+      "preflight_ready": false,
+      "shape": "long",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "disposal",
+      "format": "GIF",
+      "observed_frames": 3,
+      "preflight_ready": true,
+      "shape": "scalar",
+      "source_frames": 3
+    },
+    {
+      "exception": "IndexError",
+      "field": "disposal",
+      "format": "GIF",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "empty",
+      "source_frames": 3
+    },
+    {
+      "exception": "IndexError",
+      "field": "disposal",
+      "format": "GIF",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "short",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "disposal",
+      "format": "GIF",
+      "observed_frames": 3,
+      "preflight_ready": true,
+      "shape": "exact",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "disposal",
+      "format": "GIF",
+      "observed_frames": 3,
+      "preflight_ready": false,
+      "shape": "long",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "GIF",
+      "observed_frames": 5,
+      "preflight_ready": true,
+      "shape": "scalar",
+      "source_frames": 5
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "GIF",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "empty",
+      "source_frames": 5
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "GIF",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "short",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "GIF",
+      "observed_frames": 5,
+      "preflight_ready": true,
+      "shape": "exact",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "GIF",
+      "observed_frames": 5,
+      "preflight_ready": false,
+      "shape": "long",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "disposal",
+      "format": "GIF",
+      "observed_frames": 5,
+      "preflight_ready": true,
+      "shape": "scalar",
+      "source_frames": 5
+    },
+    {
+      "exception": "IndexError",
+      "field": "disposal",
+      "format": "GIF",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "empty",
+      "source_frames": 5
+    },
+    {
+      "exception": "IndexError",
+      "field": "disposal",
+      "format": "GIF",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "short",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "disposal",
+      "format": "GIF",
+      "observed_frames": 5,
+      "preflight_ready": true,
+      "shape": "exact",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "disposal",
+      "format": "GIF",
+      "observed_frames": 5,
+      "preflight_ready": false,
+      "shape": "long",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "PNG",
+      "observed_frames": 3,
+      "preflight_ready": true,
+      "shape": "scalar",
+      "source_frames": 3
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "PNG",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "empty",
+      "source_frames": 3
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "PNG",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "short",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "PNG",
+      "observed_frames": 3,
+      "preflight_ready": true,
+      "shape": "exact",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "PNG",
+      "observed_frames": 3,
+      "preflight_ready": false,
+      "shape": "long",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "disposal",
+      "format": "PNG",
+      "observed_frames": 3,
+      "preflight_ready": true,
+      "shape": "scalar",
+      "source_frames": 3
+    },
+    {
+      "exception": "IndexError",
+      "field": "disposal",
+      "format": "PNG",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "empty",
+      "source_frames": 3
+    },
+    {
+      "exception": "IndexError",
+      "field": "disposal",
+      "format": "PNG",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "short",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "disposal",
+      "format": "PNG",
+      "observed_frames": 3,
+      "preflight_ready": true,
+      "shape": "exact",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "disposal",
+      "format": "PNG",
+      "observed_frames": 3,
+      "preflight_ready": false,
+      "shape": "long",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "blend",
+      "format": "PNG",
+      "observed_frames": 3,
+      "preflight_ready": true,
+      "shape": "scalar",
+      "source_frames": 3
+    },
+    {
+      "exception": "IndexError",
+      "field": "blend",
+      "format": "PNG",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "empty",
+      "source_frames": 3
+    },
+    {
+      "exception": "IndexError",
+      "field": "blend",
+      "format": "PNG",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "short",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "blend",
+      "format": "PNG",
+      "observed_frames": 3,
+      "preflight_ready": true,
+      "shape": "exact",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "blend",
+      "format": "PNG",
+      "observed_frames": 3,
+      "preflight_ready": false,
+      "shape": "long",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "PNG",
+      "observed_frames": 5,
+      "preflight_ready": true,
+      "shape": "scalar",
+      "source_frames": 5
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "PNG",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "empty",
+      "source_frames": 5
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "PNG",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "short",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "PNG",
+      "observed_frames": 5,
+      "preflight_ready": true,
+      "shape": "exact",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "PNG",
+      "observed_frames": 5,
+      "preflight_ready": false,
+      "shape": "long",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "disposal",
+      "format": "PNG",
+      "observed_frames": 5,
+      "preflight_ready": true,
+      "shape": "scalar",
+      "source_frames": 5
+    },
+    {
+      "exception": "IndexError",
+      "field": "disposal",
+      "format": "PNG",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "empty",
+      "source_frames": 5
+    },
+    {
+      "exception": "IndexError",
+      "field": "disposal",
+      "format": "PNG",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "short",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "disposal",
+      "format": "PNG",
+      "observed_frames": 5,
+      "preflight_ready": true,
+      "shape": "exact",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "disposal",
+      "format": "PNG",
+      "observed_frames": 5,
+      "preflight_ready": false,
+      "shape": "long",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "blend",
+      "format": "PNG",
+      "observed_frames": 5,
+      "preflight_ready": true,
+      "shape": "scalar",
+      "source_frames": 5
+    },
+    {
+      "exception": "IndexError",
+      "field": "blend",
+      "format": "PNG",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "empty",
+      "source_frames": 5
+    },
+    {
+      "exception": "IndexError",
+      "field": "blend",
+      "format": "PNG",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "short",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "blend",
+      "format": "PNG",
+      "observed_frames": 5,
+      "preflight_ready": true,
+      "shape": "exact",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "blend",
+      "format": "PNG",
+      "observed_frames": 5,
+      "preflight_ready": false,
+      "shape": "long",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "WEBP",
+      "observed_frames": 3,
+      "preflight_ready": true,
+      "shape": "scalar",
+      "source_frames": 3
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "WEBP",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "empty",
+      "source_frames": 3
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "WEBP",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "short",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "WEBP",
+      "observed_frames": 3,
+      "preflight_ready": true,
+      "shape": "exact",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "WEBP",
+      "observed_frames": 3,
+      "preflight_ready": false,
+      "shape": "long",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "WEBP",
+      "observed_frames": 5,
+      "preflight_ready": true,
+      "shape": "scalar",
+      "source_frames": 5
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "WEBP",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "empty",
+      "source_frames": 5
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "WEBP",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "short",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "WEBP",
+      "observed_frames": 5,
+      "preflight_ready": true,
+      "shape": "exact",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "WEBP",
+      "observed_frames": 5,
+      "preflight_ready": false,
+      "shape": "long",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "AVIF",
+      "observed_frames": 3,
+      "preflight_ready": true,
+      "shape": "scalar",
+      "source_frames": 3
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "AVIF",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "empty",
+      "source_frames": 3
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "AVIF",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "short",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "AVIF",
+      "observed_frames": 3,
+      "preflight_ready": true,
+      "shape": "exact",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "AVIF",
+      "observed_frames": 3,
+      "preflight_ready": false,
+      "shape": "long",
+      "source_frames": 3
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "AVIF",
+      "observed_frames": 5,
+      "preflight_ready": true,
+      "shape": "scalar",
+      "source_frames": 5
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "AVIF",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "empty",
+      "source_frames": 5
+    },
+    {
+      "exception": "IndexError",
+      "field": "duration",
+      "format": "AVIF",
+      "observed_frames": null,
+      "preflight_ready": false,
+      "shape": "short",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "AVIF",
+      "observed_frames": 5,
+      "preflight_ready": true,
+      "shape": "exact",
+      "source_frames": 5
+    },
+    {
+      "exception": null,
+      "field": "duration",
+      "format": "AVIF",
+      "observed_frames": 5,
+      "preflight_ready": false,
+      "shape": "long",
+      "source_frames": 5
+    }
+  ],
+  "surplus_comparisons": [
+    {
+      "field": "duration",
+      "format": "GIF",
+      "identical_bytes": true,
+      "source_frames": 3
+    },
+    {
+      "field": "disposal",
+      "format": "GIF",
+      "identical_bytes": true,
+      "source_frames": 3
+    },
+    {
+      "field": "duration",
+      "format": "GIF",
+      "identical_bytes": true,
+      "source_frames": 5
+    },
+    {
+      "field": "disposal",
+      "format": "GIF",
+      "identical_bytes": true,
+      "source_frames": 5
+    },
+    {
+      "field": "duration",
+      "format": "PNG",
+      "identical_bytes": true,
+      "source_frames": 3
+    },
+    {
+      "field": "disposal",
+      "format": "PNG",
+      "identical_bytes": true,
+      "source_frames": 3
+    },
+    {
+      "field": "blend",
+      "format": "PNG",
+      "identical_bytes": true,
+      "source_frames": 3
+    },
+    {
+      "field": "duration",
+      "format": "PNG",
+      "identical_bytes": true,
+      "source_frames": 5
+    },
+    {
+      "field": "disposal",
+      "format": "PNG",
+      "identical_bytes": true,
+      "source_frames": 5
+    },
+    {
+      "field": "blend",
+      "format": "PNG",
+      "identical_bytes": true,
+      "source_frames": 5
+    },
+    {
+      "field": "duration",
+      "format": "WEBP",
+      "identical_bytes": true,
+      "source_frames": 3
+    },
+    {
+      "field": "duration",
+      "format": "WEBP",
+      "identical_bytes": true,
+      "source_frames": 5
+    },
+    {
+      "field": "duration",
+      "format": "AVIF",
+      "identical_bytes": true,
+      "source_frames": 3
+    },
+    {
+      "field": "duration",
+      "format": "AVIF",
+      "identical_bytes": true,
+      "source_frames": 5
+    }
+  ]
+}

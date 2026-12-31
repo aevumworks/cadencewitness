@@ -1,9 +1,9 @@
 name: Native animation delivery receipts
 on:
   push:
-    paths: ['.github/workflows/animation-native.yml','animation_*.py','animation-*-observed.json','test_animation_*.py','gif_playback_receipt.py','gif_loop_receipt.py','apng_playback_receipt.py','ANIMATION-DELAY-RECEIPT.md']
+    paths: ['.github/workflows/animation-native.yml','animation_*.py','animation-*-observed.json','test_animation_*.py','gif_playback_receipt.py','gif_loop_receipt.py','apng_playback_receipt.py','ANIMATION-DELAY-RECEIPT.md','ANIMATION-OPTION-PREFLIGHT.md']
   pull_request:
-    paths: ['.github/workflows/animation-native.yml','animation_*.py','animation-*-observed.json','test_animation_*.py','gif_playback_receipt.py','gif_loop_receipt.py','apng_playback_receipt.py','ANIMATION-DELAY-RECEIPT.md']
+    paths: ['.github/workflows/animation-native.yml','animation_*.py','animation-*-observed.json','test_animation_*.py','gif_playback_receipt.py','gif_loop_receipt.py','apng_playback_receipt.py','ANIMATION-DELAY-RECEIPT.md','ANIMATION-OPTION-PREFLIGHT.md']
 permissions:
   contents: read
 jobs:
@@ -23,3 +23,7 @@ jobs:
           python -B animation_delay_replay.py > actual-delay.json
           python -B animation_delivery_trial.py > actual-delivery.json
           python -c "import json; a=json.load(open('actual-delay.json')); b=json.load(open('animation-delay-observed.json')); assert a['cases']==b['cases']; assert json.load(open('actual-delivery.json'))==json.load(open('animation-delivery-observed.json'))"
+      - run: python -S -B -m unittest test_animation_option_preflight
+      - run: |
+          python -B animation_option_replay.py > actual-options.json
+          cmp actual-options.json animation-options-observed.json

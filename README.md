@@ -1405,6 +1405,8 @@ clip and a video plus cover. No audio/video content is exposed.
 
 ### Cross-format animation delays
 
+[Animation option preflight](ANIMATION-OPTION-PREFLIGHT.md): 70 native exports; 28 missing-option exceptions and 14 deliberately different surplus options silently ignored.
+
 [Native WebP/GIF/APNG replay](ANIMATION-DELAY-RECEIPT.md): identical
 decoded color frames, but ordinary GIF export loses up to 24 ms
 of declared duration in the tested profiles. An explicit nearest
