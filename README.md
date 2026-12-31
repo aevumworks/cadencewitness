@@ -1440,3 +1440,8 @@ The benchmark verifies witness values against exact invented
 timestamps; the independent discrete oracle and budget checks
 remain part of the tests. No measured device clocks or performance
 guarantee are implied.
+
+### Strict elapsed presentation limit
+[Exclusive duration receipt](STRICT-MOVIE-DURATION.md): native 23.976 fps
+frame-count, exact-60 PCM and leading empty-edit controls distinguish the
+final picture start, decoded end and movie-track clocks.

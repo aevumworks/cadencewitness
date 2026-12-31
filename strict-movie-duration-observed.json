@@ -1,0 +1,114 @@
+{
+  "cases": [
+    {
+      "case": "short_picture",
+      "consistent": true,
+      "exclusive_limit": "60",
+      "header_under_limit": true,
+      "movie_end": "719719/12000",
+      "probe_format_duration_decimal": "59.976583",
+      "scope": "edited_av_clock_and_decoded_frame_end",
+      "tracks": [
+        {
+          "consistent": true,
+          "decoded_frames": 1438,
+          "decoded_samples": null,
+          "edited_end": "719719/12000",
+          "edited_start": "0",
+          "end": "719719/12000",
+          "final_start": "479479/8000",
+          "first_start": "0",
+          "kind": "video",
+          "track_id": 1
+        }
+      ],
+      "under_limit": true
+    },
+    {
+      "case": "long_picture",
+      "consistent": true,
+      "exclusive_limit": "60",
+      "header_under_limit": false,
+      "movie_end": "1440439/24000",
+      "probe_format_duration_decimal": "60.018292",
+      "scope": "edited_av_clock_and_decoded_frame_end",
+      "tracks": [
+        {
+          "consistent": true,
+          "decoded_frames": 1439,
+          "decoded_samples": null,
+          "edited_end": "1440439/24000",
+          "edited_start": "0",
+          "end": "1440439/24000",
+          "final_start": "719719/12000",
+          "first_start": "0",
+          "kind": "video",
+          "track_id": 1
+        }
+      ],
+      "under_limit": false
+    },
+    {
+      "case": "leading_empty_edit",
+      "consistent": false,
+      "exclusive_limit": "60",
+      "header_under_limit": false,
+      "movie_end": "720019/12000",
+      "probe_format_duration_decimal": "59.976583",
+      "scope": "edited_av_clock_and_decoded_frame_end",
+      "tracks": [
+        {
+          "consistent": false,
+          "decoded_frames": 1438,
+          "decoded_samples": null,
+          "edited_end": "720019/12000",
+          "edited_start": "1/40",
+          "end": "719719/12000",
+          "final_start": "479679/8000",
+          "first_start": "1/40",
+          "kind": "video",
+          "track_id": 1
+        }
+      ],
+      "under_limit": null
+    },
+    {
+      "case": "exact_60_audio",
+      "consistent": true,
+      "exclusive_limit": "60",
+      "header_under_limit": false,
+      "movie_end": "60",
+      "probe_format_duration_decimal": "60.000000",
+      "scope": "edited_av_clock_and_decoded_frame_end",
+      "tracks": [
+        {
+          "consistent": true,
+          "decoded_frames": 1438,
+          "decoded_samples": null,
+          "edited_end": "719719/12000",
+          "edited_start": "0",
+          "end": "719719/12000",
+          "final_start": "479479/8000",
+          "first_start": "0",
+          "kind": "video",
+          "track_id": 1
+        },
+        {
+          "consistent": true,
+          "decoded_frames": 2813,
+          "decoded_samples": 2880000,
+          "edited_end": "60",
+          "edited_start": "0",
+          "end": "60",
+          "final_start": "22496/375",
+          "first_start": "0",
+          "kind": "audio",
+          "track_id": 2
+        }
+      ],
+      "under_limit": false
+    }
+  ],
+  "files_unchanged": true,
+  "frame_payload_same_for_remuxes": true
+}
