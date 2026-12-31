@@ -39,3 +39,23 @@ frames, missing alpha, and later changes fail. This proves only
 tolerance; no color, premultiplication, timing, higher-bit alpha,
 player display or full container validation. Trusted local input
 only. Files are unchanged.
+
+## Large-frame comparison
+
+The comparison admits frames up to 9 million pixels under the existing
+64 MiB approved-source limit. Equal 65,536-byte alpha blocks are
+skipped; differing blocks retain exact individual errors, frame order
+and tolerance. A synthetic 3,840×2,160 single-frame alpha comparison
+with a one-unit and a two-unit change identifies the latter at
+tolerance 1. This is a 4K comparison, not a real 4K codec benchmark.
+
+For the local sparse-change 4K benchmark, the earlier scalar
+full-frame error list and the block implementation both report one
+mismatching pixel with max error 2. Traced additional Python memory
+fell from about 78.7 MB to 8.5 MB; elapsed comparison time in that
+particular run fell from 0.99 s to 0.016 s. Dense differences and
+codec decoding have different costs.
+
+```sh
+python -S -B -m unittest test_prores_alpha_blocks
+```

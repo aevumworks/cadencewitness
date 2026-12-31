@@ -1,7 +1,7 @@
 name: Native ProRes alpha witness
 on:
   push:
-    paths: ['prores_alpha*.py','prores-alpha-observed.json','test_prores_alpha_receipt.py','PRORES-ALPHA-RECEIPT.md','.github/workflows/prores-alpha-native.yml']
+    paths: ['prores_alpha*.py','prores-alpha-observed.json','test_prores_alpha_receipt.py','test_prores_alpha_blocks.py','PRORES-ALPHA-RECEIPT.md','.github/workflows/prores-alpha-native.yml']
   pull_request:
 permissions:
   contents: read
@@ -21,4 +21,4 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
-          PRORES_ALPHA_NATIVE=1 python -B -c "import unittest; r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromName('test_prores_alpha_receipt')); raise SystemExit(0 if r.wasSuccessful() and r.testsRun==3 and not r.skipped else 1)"
+          PRORES_ALPHA_NATIVE=1 python -B -c "import unittest; r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromNames(['test_prores_alpha_receipt','test_prores_alpha_blocks'])); raise SystemExit(0 if r.wasSuccessful() and r.testsRun==5 and not r.skipped else 1)"

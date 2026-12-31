@@ -3,7 +3,7 @@ import argparse,hashlib,json,subprocess
 from pathlib import Path
 
 def source_alpha(raw,width,height):
-    if type(width) is not int or type(height) is not int or not(1<=width*height<=4_000_000) or width<1 or height<1:
+    if type(width) is not int or type(height) is not int or not(1<=width*height<=9_000_000) or width<1 or height<1:
         raise ValueError("approved dimensions")
     if not raw or len(raw)%(width*height*4) or len(raw)>64*1024*1024:
         raise ValueError("bounded packed RGBA frames")
@@ -19,9 +19,17 @@ def compare(raw,observed,width,height,tolerance):
     count=len(observed)//size
     rows=[]
     for i in range(min(n,count)):
-        a=expected[i*size:(i+1)*size];b=observed[i*size:(i+1)*size]
-        errors=[abs(x-y) for x,y in zip(a,b)]
-        rows.append({"frame":i,"mismatched_pixels":sum(e>tolerance for e in errors),"max_error":max(errors)})
+        start=i*size;stop=start+size
+        mismatches=maximum=0
+        for at in range(start,stop,65536):
+            end=min(at+65536,stop)
+            a=expected[at:end];b=observed[at:end]
+            if a==b:continue
+            for x,y in zip(a,b):
+                error=abs(x-y)
+                mismatches+=error>tolerance
+                if error>maximum:maximum=error
+        rows.append({"frame":i,"mismatched_pixels":mismatches,"max_error":maximum})
     return {"match":n==count and all(not r["mismatched_pixels"] for r in rows),
             "expected_frames":n,"observed_frames":count,
             "different_frames":[r["frame"] for r in rows if r["mismatched_pixels"]],"rows":rows}
