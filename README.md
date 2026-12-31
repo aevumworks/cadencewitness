@@ -4,6 +4,7 @@
 
 **Same 30 Hz average. Same six gaps. Only one ordering proves a hard-spacing violation.**
 
+[Long-video timeline memory](STREAMED-TIMELINE-RECEIPT.md): same exact decoded frame receipts using file-backed hash text.
 ## Try it offline
 
 From the repository root, run the two synthetic traces together. This uses

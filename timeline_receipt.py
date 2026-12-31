@@ -3,13 +3,14 @@
 import argparse
 from fractions import Fraction
 import re
-from itertools import groupby
+from itertools import groupby, zip_longest
 import json
 from pathlib import Path
 import subprocess
+import tempfile
 
 from ffprobe_timestamps import integer, probe
-from frame_repeats import parse_framehash, report
+from frame_repeats import parse_framehash, report, _frame_row
 
 
 def read_video(path, ordinal=0, *, autorotate=True):
@@ -33,6 +34,10 @@ def compare(reference, candidate):
     if not before or not after or len(before) != len(keys_before) or len(after) != len(keys_after):
         raise ValueError("need nonempty, corresponding PTS and hash sequences")
     same_content = keys_before == keys_after
+    return _summary(before, after, same_content)
+
+
+def _summary(before, after, same_content):
     result = {
         "reference_frames": len(before), "candidate_frames": len(after),
         "same_decoded_frame_sequence": same_content,
@@ -44,7 +49,7 @@ def compare(reference, candidate):
         # With insertion/deletion/reordering, frame-index shifts need not
         # refer to corresponding images. Never infer alignment from hashes.
         return result
-    offsets = [b - a for a, b in zip(before, after)]
+    offsets = (b - a for a, b in zip(before, after))
     runs, start = [], 0
     for offset, group in groupby(offsets):
         count = sum(1 for _ in group)
@@ -54,6 +59,69 @@ def compare(reference, candidate):
         start += count
     result.update(shifted_frames=sum(r["frames"] for r in runs), offset_runs=runs)
     return result
+
+
+
+def _stream_keys(times, stream):
+    """Validate one seekable native framehash stream and yield each record."""
+    bases=[]
+    sha256=False
+    for line in stream:
+        sha256 |= "#hash: SHA256" in line
+        if line.startswith("#tb 0: "):
+            match=re.fullmatch(r"#tb 0: ([0-9]+/[0-9]+)",line.removesuffix("\n"))
+            if match:
+                bases.append(match[1])
+    if len(bases)!=1 or Fraction(bases[0])<=0 or not sha256:
+        raise ValueError("expected one positive time base and SHA256 frame hashes")
+    step=1000*Fraction(bases[0])
+    stream.seek(0)
+    count=0
+    for physical in stream:
+        for line in physical.splitlines():
+            if not line or line.startswith("#"):
+                continue
+            pts,key=_frame_row(line)
+            if count>=len(times):
+                raise ValueError("decoded hash grid does not match exact source PTS")
+            t=times[count]
+            if pts*step.numerator*t.denominator != t.numerator*step.denominator:
+                raise ValueError("decoded hash grid does not match exact source PTS")
+            count+=1
+            yield key
+    if not count or count!=len(times):
+        raise ValueError("decoded hash grid does not match exact source PTS")
+
+
+def compare_framehash_streams(before, left, after, right):
+    """Compare every hash record; validate both grids even after a mismatch."""
+    same=True
+    missing=object()
+    for a,b in zip_longest(_stream_keys(before,left),_stream_keys(after,right),fillvalue=missing):
+        if a!=b:
+            same=False
+    return _summary(before,after,same)
+
+
+def _native_hash(path,ordinal,autorotate,stream):
+    subprocess.run(
+        ["ffmpeg","-v","error","-protocol_whitelist","file","-copyts",
+         *([] if autorotate else ["-noautorotate"]),"-i",str(path.resolve()),"-map",f"0:v:{ordinal}","-an",
+         "-fps_mode","passthrough","-enc_time_base","demux",
+         "-f","framehash","-hash","sha256","-"],
+        check=True,stdout=stream,stderr=subprocess.PIPE,text=True)
+    stream.seek(0)
+
+
+def compare_video(reference, candidate, reference_ordinal=0, candidate_ordinal=0, *, autorotate=True):
+    """Keep completed native framehash text on scratch, not Python heap."""
+    before=probe(reference,reference_ordinal)
+    after=probe(candidate,candidate_ordinal)
+    with tempfile.TemporaryFile(mode="w+t",encoding="utf-8",newline=None) as left, \
+         tempfile.TemporaryFile(mode="w+t",encoding="utf-8",newline=None) as right:
+        _native_hash(reference,reference_ordinal,autorotate,left)
+        _native_hash(candidate,candidate_ordinal,autorotate,right)
+        return compare_framehash_streams(before,left,after,right)
 
 
 
@@ -198,7 +266,7 @@ def main():
         r, c = args.reference_video_stream, args.video_stream
         if min(r, c) < 0:
             raise ValueError("video stream ordinals must be nonnegative")
-        result = compare(read_video(args.reference, r), read_video(args.candidate, c))
+        result = compare_video(args.reference,args.candidate,r,c)
         result.update(reference_video_stream=r, candidate_video_stream=c)
         if args.require_stream_duration:
             result = require_duration(result, read_stream_duration(args.reference, r),
@@ -207,8 +275,7 @@ def main():
             result = require_geometry(result, read_stream_geometry(args.reference, r),
                                       read_stream_geometry(args.candidate, c))
         if args.require_display_matrix:
-            stored = compare(read_video(args.reference, r, autorotate=False),
-                             read_video(args.candidate, c, autorotate=False))
+            stored = compare_video(args.reference,args.candidate,r,c,autorotate=False)
             result = require_display_matrix(result, read_display_matrix(args.reference, r),
                                             read_display_matrix(args.candidate, c), stored)
     except (OSError, ValueError, TypeError, ZeroDivisionError, subprocess.CalledProcessError) as exc:

@@ -1,0 +1,29 @@
+{
+  "frames_per_file": 50000,
+  "measurements": {
+    "materialized": {
+      "peak_traced_bytes": 37050865,
+      "seconds": 1.294594
+    },
+    "streamed": {
+      "peak_traced_bytes": 27263,
+      "seconds": 0.360676
+    }
+  },
+  "receipt": {
+    "candidate_frames": 50000,
+    "matched": false,
+    "offset_runs": [
+      {
+        "candidate_minus_reference_ms": "1",
+        "first_frame": 25000,
+        "frames": 25000,
+        "last_frame": 49999
+      }
+    ],
+    "reference_frames": 50000,
+    "same_decoded_frame_sequence": true,
+    "same_exact_pts": false,
+    "shifted_frames": 25000
+  }
+}
