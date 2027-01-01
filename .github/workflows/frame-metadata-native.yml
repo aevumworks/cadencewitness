@@ -1,0 +1,30 @@
+name: Native owned frame metadata ordering
+on:
+  push:
+    paths: ['frame_metadata_*.py','frame-metadata-*-observed.json','FRAME-METADATA-SNAPSHOT.md','.github/workflows/frame-metadata-native.yml']
+  pull_request:
+    paths: ['frame_metadata_*.py','frame-metadata-*-observed.json','FRAME-METADATA-SNAPSHOT.md','.github/workflows/frame-metadata-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - pillow: '11.3.0'
+            capture: '1130'
+          - pillow: '13.0.0'
+            capture: '1300'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==${{ matrix.pillow }}
+      - run: |
+          python -B frame_metadata_replay.py > actual.json
+          cmp actual.json frame-metadata-${{ matrix.capture }}-observed.json
