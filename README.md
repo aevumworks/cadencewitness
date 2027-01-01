@@ -1,5 +1,7 @@
 # CadenceWitness
 
+[Exact conform-cut receipt](CONFORM-CUT-RECEIPT.md): compare integer target-frame edits with cumulative rational boundaries, including same-total shifted cuts.
+
 [![Verify timing and media receipts](https://github.com/aevumworks/cadencewitness/actions/workflows/test.yml/badge.svg)](https://github.com/aevumworks/cadencewitness/actions/workflows/test.yml)
 
 **Same 30 Hz average. Same six gaps. Only one ordering proves a hard-spacing violation.**

@@ -1,0 +1,137 @@
+{
+  "cases": [
+    {
+      "actual_end": 10,
+      "case": "quarter",
+      "changed_boundary_count": 0,
+      "exact_total_target_frames": "10",
+      "expected_end": 10,
+      "matches": true,
+      "native_fractional_boundary_within_1e_8": true,
+      "native_roundtrip_segments": 8,
+      "policy": "prefix_boundaries",
+      "zero_frame_segments": 0
+    },
+    {
+      "actual_end": 8,
+      "case": "quarter",
+      "changed_boundary_count": 7,
+      "exact_total_target_frames": "10",
+      "expected_end": 10,
+      "matches": false,
+      "native_fractional_boundary_within_1e_8": true,
+      "native_roundtrip_segments": 8,
+      "policy": "independent_clip_round",
+      "zero_frame_segments": 0
+    },
+    {
+      "actual_end": 10,
+      "case": "quarter",
+      "changed_boundary_count": 2,
+      "exact_total_target_frames": "10",
+      "expected_end": 10,
+      "matches": false,
+      "native_fractional_boundary_within_1e_8": true,
+      "native_roundtrip_segments": 8,
+      "policy": "same_total_shifted_cut",
+      "zero_frame_segments": 0
+    },
+    {
+      "actual_end": 240,
+      "case": "ntsc",
+      "changed_boundary_count": 0,
+      "exact_total_target_frames": "240",
+      "expected_end": 240,
+      "matches": true,
+      "native_fractional_boundary_within_1e_8": true,
+      "native_roundtrip_segments": 64,
+      "policy": "prefix_boundaries",
+      "zero_frame_segments": 0
+    },
+    {
+      "actual_end": 256,
+      "case": "ntsc",
+      "changed_boundary_count": 62,
+      "exact_total_target_frames": "240",
+      "expected_end": 240,
+      "matches": false,
+      "native_fractional_boundary_within_1e_8": true,
+      "native_roundtrip_segments": 64,
+      "policy": "independent_clip_round",
+      "zero_frame_segments": 0
+    },
+    {
+      "actual_end": 240,
+      "case": "ntsc",
+      "changed_boundary_count": 2,
+      "exact_total_target_frames": "240",
+      "expected_end": 240,
+      "matches": false,
+      "native_fractional_boundary_within_1e_8": true,
+      "native_roundtrip_segments": 64,
+      "policy": "same_total_shifted_cut",
+      "zero_frame_segments": 0
+    },
+    {
+      "actual_end": 1046,
+      "case": "mixed",
+      "changed_boundary_count": 0,
+      "exact_total_target_frames": "5231/5",
+      "expected_end": 1046,
+      "matches": true,
+      "native_fractional_boundary_within_1e_8": true,
+      "native_roundtrip_segments": 512,
+      "policy": "prefix_boundaries",
+      "zero_frame_segments": 0
+    },
+    {
+      "actual_end": 1025,
+      "case": "mixed",
+      "changed_boundary_count": 500,
+      "exact_total_target_frames": "5231/5",
+      "expected_end": 1046,
+      "matches": false,
+      "native_fractional_boundary_within_1e_8": true,
+      "native_roundtrip_segments": 512,
+      "policy": "independent_clip_round",
+      "zero_frame_segments": 0
+    },
+    {
+      "actual_end": 1046,
+      "case": "mixed",
+      "changed_boundary_count": 2,
+      "exact_total_target_frames": "5231/5",
+      "expected_end": 1046,
+      "matches": false,
+      "native_fractional_boundary_within_1e_8": true,
+      "native_roundtrip_segments": 512,
+      "policy": "same_total_shifted_cut",
+      "zero_frame_segments": 0
+    },
+    {
+      "actual_end": 2,
+      "case": "zero",
+      "changed_boundary_count": 0,
+      "exact_total_target_frames": "8/5",
+      "expected_end": 2,
+      "matches": false,
+      "native_fractional_boundary_within_1e_8": true,
+      "native_roundtrip_segments": 4,
+      "policy": "prefix_boundaries",
+      "zero_frame_segments": 2
+    },
+    {
+      "actual_end": 0,
+      "case": "zero",
+      "changed_boundary_count": 3,
+      "exact_total_target_frames": "8/5",
+      "expected_end": 2,
+      "matches": false,
+      "native_fractional_boundary_within_1e_8": true,
+      "native_roundtrip_segments": 4,
+      "policy": "independent_clip_round",
+      "zero_frame_segments": 2
+    }
+  ],
+  "otio": "0.18.1"
+}
