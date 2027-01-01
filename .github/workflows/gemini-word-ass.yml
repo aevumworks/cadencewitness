@@ -1,0 +1,27 @@
+name: Native word highlight render
+on:
+  push:
+    paths: ['gemini_word*.py','test_gemini_word_ass.py','gemini-word-ass-observed.json','examples/gemini-word-highlight.png','GEMINI-WORD-HIGHLIGHT.md','.github/workflows/gemini-word-ass.yml']
+  pull_request:
+    paths: ['gemini_word*.py','test_gemini_word_ass.py','gemini-word-ass-observed.json','examples/gemini-word-highlight.png','GEMINI-WORD-HIGHLIGHT.md','.github/workflows/gemini-word-ass.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_gemini_word_ass
+      - run: |
+          if ! command -v ffmpeg >/dev/null || [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf ]; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+          fi
+          python -S -B gemini_word_ass_native_replay.py > actual.json
+          cmp actual.json gemini-word-ass-observed.json

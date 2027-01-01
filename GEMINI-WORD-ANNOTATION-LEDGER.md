@@ -49,3 +49,5 @@ segment-oriented CLI. [Native evidence](gemini-word-observed.json).
 
 Source: [upstream word annotation model](https://github.com/google-gemini/gemini-api-cli/blob/f1c3b2bef1bf74226010de47ded9566ab2f833ba/internal/sdk/models/interactions/wordinfo.go)
 and [segment formatter](https://github.com/google-gemini/gemini-api-cli/blob/f1c3b2bef1bf74226010de47ded9566ab2f833ba/internal/cli/custom/transcribe.go).
+
+Use the [word highlight adapter](GEMINI-WORD-HIGHLIGHT.md) to render a selected exact word block as a timed ASS caption track, with real FFmpeg boundary checks.

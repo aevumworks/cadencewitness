@@ -2,6 +2,8 @@
 
 [Gemini word annotation ledger](GEMINI-WORD-ANNOTATION-LEDGER.md): preserve exact saved word offsets and language metadata that a segment-only artifact cannot recover.
 
+[![Actual native timed word-highlight sample](examples/gemini-word-highlight.png)](GEMINI-WORD-HIGHLIGHT.md) · [Word highlight adapter](GEMINI-WORD-HIGHLIGHT.md).
+
 [Exact conform-cut receipt](CONFORM-CUT-RECEIPT.md): compare integer target-frame edits with cumulative rational boundaries, including same-total shifted cuts.
 
 [![Verify timing and media receipts](https://github.com/aevumworks/cadencewitness/actions/workflows/test.yml/badge.svg)](https://github.com/aevumworks/cadencewitness/actions/workflows/test.yml)
