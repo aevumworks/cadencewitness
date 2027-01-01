@@ -1,0 +1,70 @@
+{
+  "correct": {
+    "matched": true,
+    "slots": [
+      {
+        "expected_frames": 10,
+        "first_difference": null,
+        "received_frames": 10,
+        "slot": 0,
+        "status": "match"
+      },
+      {
+        "expected_frames": 10,
+        "first_difference": null,
+        "received_frames": 10,
+        "slot": 1,
+        "status": "match"
+      },
+      {
+        "expected_frames": 10,
+        "first_difference": null,
+        "received_frames": 10,
+        "slot": 2,
+        "status": "match"
+      },
+      {
+        "expected_frames": 10,
+        "first_difference": null,
+        "received_frames": 10,
+        "slot": 3,
+        "status": "match"
+      }
+    ],
+    "unverified": 0
+  },
+  "shifted": {
+    "matched": false,
+    "slots": [
+      {
+        "expected_frames": 10,
+        "first_difference": 0,
+        "received_frames": 10,
+        "slot": 0,
+        "status": "differs"
+      },
+      {
+        "expected_frames": 10,
+        "first_difference": 0,
+        "received_frames": 10,
+        "slot": 1,
+        "status": "differs"
+      },
+      {
+        "expected_frames": 10,
+        "first_difference": 0,
+        "received_frames": 10,
+        "slot": 2,
+        "status": "differs"
+      },
+      {
+        "expected_frames": 10,
+        "first_difference": 0,
+        "received_frames": 10,
+        "slot": 3,
+        "status": "differs"
+      }
+    ],
+    "unverified": 0
+  }
+}

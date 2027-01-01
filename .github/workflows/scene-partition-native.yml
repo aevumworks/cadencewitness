@@ -1,9 +1,9 @@
 name: Native scene transition frame coverage
 on:
   push:
-    paths: ['scene_partition*.py','test_scene_partition_receipt.py','scene-partition-observed.json','.github/workflows/scene-partition-native.yml']
+    paths: ['scene_partition*.py','test_scene_partition_receipt.py','scene-partition-observed.json','scene-partition-identity-observed.json','test_scene_partition_identity.py','.github/workflows/scene-partition-native.yml']
   pull_request:
-    paths: ['scene_partition*.py','test_scene_partition_receipt.py','scene-partition-observed.json','.github/workflows/scene-partition-native.yml']
+    paths: ['scene_partition*.py','test_scene_partition_receipt.py','scene-partition-observed.json','scene-partition-identity-observed.json','test_scene_partition_identity.py','.github/workflows/scene-partition-native.yml']
 permissions:
   contents: read
 jobs:
@@ -17,8 +17,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_scene_partition_receipt
+      - run: python -S -B -m unittest test_scene_partition_receipt test_scene_partition_identity
       - run: |
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg; fi
           python -B scene_partition_native.py > actual.json
           python -S -B -c "import json; a=json.load(open('actual.json'));b=json.load(open('scene-partition-observed.json'));print(a['ffmpeg']);assert a['cases']==b['cases']"
+          python -S -B scene_partition_identity_native.py > identity.json
+          diff -u scene-partition-identity-observed.json identity.json
