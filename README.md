@@ -1466,3 +1466,5 @@ final picture start, decoded end and movie-track clocks.
 - [Owned frame metadata snapshot](FRAME-METADATA-SNAPSHOT.md): detach an opaque editable animation frame before metadata reads can restore the original pixels; 72 local native/control comparisons across two Pillow releases.
 
 - [Seek frame identity](SEEK-FRAME-RECEIPT.md): distinguish actual decoded frame labels after shuffled exact-time seeks from continuous playback.
+
+[Scene transition partition receipt](SCENE-PARTITION-RECEIPT.md): 12 native synthetic slide recordings show why detected internal cuts alone omit endpoint frames.

@@ -1,0 +1,387 @@
+{
+  "cases": [
+    {
+      "complete": {
+        "covered_frames": 9,
+        "expected_segments": 1,
+        "leading_missing": 0,
+        "matched": true,
+        "missing_frames": 0,
+        "overlapping_frames": 0,
+        "received_segments": 1,
+        "trailing_missing": 0
+      },
+      "detected": [],
+      "fps": 10,
+      "holds": [
+        9
+      ],
+      "naive": {
+        "covered_frames": 0,
+        "expected_segments": 1,
+        "leading_missing": 9,
+        "matched": false,
+        "missing_frames": 9,
+        "overlapping_frames": 0,
+        "received_segments": 0,
+        "trailing_missing": 9
+      }
+    },
+    {
+      "complete": {
+        "covered_frames": 11,
+        "expected_segments": 2,
+        "leading_missing": 0,
+        "matched": true,
+        "missing_frames": 0,
+        "overlapping_frames": 0,
+        "received_segments": 2,
+        "trailing_missing": 0
+      },
+      "detected": [
+        4
+      ],
+      "fps": 10,
+      "holds": [
+        4,
+        7
+      ],
+      "naive": {
+        "covered_frames": 0,
+        "expected_segments": 2,
+        "leading_missing": 11,
+        "matched": false,
+        "missing_frames": 11,
+        "overlapping_frames": 0,
+        "received_segments": 0,
+        "trailing_missing": 11
+      }
+    },
+    {
+      "complete": {
+        "covered_frames": 16,
+        "expected_segments": 3,
+        "leading_missing": 0,
+        "matched": true,
+        "missing_frames": 0,
+        "overlapping_frames": 0,
+        "received_segments": 3,
+        "trailing_missing": 0
+      },
+      "detected": [
+        3,
+        12
+      ],
+      "fps": 10,
+      "holds": [
+        3,
+        9,
+        4
+      ],
+      "naive": {
+        "covered_frames": 9,
+        "expected_segments": 3,
+        "leading_missing": 3,
+        "matched": false,
+        "missing_frames": 7,
+        "overlapping_frames": 0,
+        "received_segments": 1,
+        "trailing_missing": 4
+      }
+    },
+    {
+      "complete": {
+        "covered_frames": 25,
+        "expected_segments": 4,
+        "leading_missing": 0,
+        "matched": true,
+        "missing_frames": 0,
+        "overlapping_frames": 0,
+        "received_segments": 4,
+        "trailing_missing": 0
+      },
+      "detected": [
+        7,
+        9,
+        14
+      ],
+      "fps": 10,
+      "holds": [
+        7,
+        2,
+        5,
+        11
+      ],
+      "naive": {
+        "covered_frames": 7,
+        "expected_segments": 4,
+        "leading_missing": 7,
+        "matched": false,
+        "missing_frames": 18,
+        "overlapping_frames": 0,
+        "received_segments": 2,
+        "trailing_missing": 11
+      }
+    },
+    {
+      "complete": {
+        "covered_frames": 10,
+        "expected_segments": 3,
+        "leading_missing": 0,
+        "matched": true,
+        "missing_frames": 0,
+        "overlapping_frames": 0,
+        "received_segments": 3,
+        "trailing_missing": 0
+      },
+      "detected": [
+        1,
+        9
+      ],
+      "fps": 10,
+      "holds": [
+        1,
+        8,
+        1
+      ],
+      "naive": {
+        "covered_frames": 8,
+        "expected_segments": 3,
+        "leading_missing": 1,
+        "matched": false,
+        "missing_frames": 2,
+        "overlapping_frames": 0,
+        "received_segments": 1,
+        "trailing_missing": 1
+      }
+    },
+    {
+      "complete": {
+        "covered_frames": 21,
+        "expected_segments": 5,
+        "leading_missing": 0,
+        "matched": true,
+        "missing_frames": 0,
+        "overlapping_frames": 0,
+        "received_segments": 5,
+        "trailing_missing": 0
+      },
+      "detected": [
+        3,
+        7,
+        10,
+        16
+      ],
+      "fps": 10,
+      "holds": [
+        3,
+        4,
+        3,
+        6,
+        5
+      ],
+      "naive": {
+        "covered_frames": 13,
+        "expected_segments": 5,
+        "leading_missing": 3,
+        "matched": false,
+        "missing_frames": 8,
+        "overlapping_frames": 0,
+        "received_segments": 3,
+        "trailing_missing": 5
+      }
+    },
+    {
+      "complete": {
+        "covered_frames": 9,
+        "expected_segments": 1,
+        "leading_missing": 0,
+        "matched": true,
+        "missing_frames": 0,
+        "overlapping_frames": 0,
+        "received_segments": 1,
+        "trailing_missing": 0
+      },
+      "detected": [],
+      "fps": 24,
+      "holds": [
+        9
+      ],
+      "naive": {
+        "covered_frames": 0,
+        "expected_segments": 1,
+        "leading_missing": 9,
+        "matched": false,
+        "missing_frames": 9,
+        "overlapping_frames": 0,
+        "received_segments": 0,
+        "trailing_missing": 9
+      }
+    },
+    {
+      "complete": {
+        "covered_frames": 11,
+        "expected_segments": 2,
+        "leading_missing": 0,
+        "matched": true,
+        "missing_frames": 0,
+        "overlapping_frames": 0,
+        "received_segments": 2,
+        "trailing_missing": 0
+      },
+      "detected": [
+        4
+      ],
+      "fps": 24,
+      "holds": [
+        4,
+        7
+      ],
+      "naive": {
+        "covered_frames": 0,
+        "expected_segments": 2,
+        "leading_missing": 11,
+        "matched": false,
+        "missing_frames": 11,
+        "overlapping_frames": 0,
+        "received_segments": 0,
+        "trailing_missing": 11
+      }
+    },
+    {
+      "complete": {
+        "covered_frames": 16,
+        "expected_segments": 3,
+        "leading_missing": 0,
+        "matched": true,
+        "missing_frames": 0,
+        "overlapping_frames": 0,
+        "received_segments": 3,
+        "trailing_missing": 0
+      },
+      "detected": [
+        3,
+        12
+      ],
+      "fps": 24,
+      "holds": [
+        3,
+        9,
+        4
+      ],
+      "naive": {
+        "covered_frames": 9,
+        "expected_segments": 3,
+        "leading_missing": 3,
+        "matched": false,
+        "missing_frames": 7,
+        "overlapping_frames": 0,
+        "received_segments": 1,
+        "trailing_missing": 4
+      }
+    },
+    {
+      "complete": {
+        "covered_frames": 25,
+        "expected_segments": 4,
+        "leading_missing": 0,
+        "matched": true,
+        "missing_frames": 0,
+        "overlapping_frames": 0,
+        "received_segments": 4,
+        "trailing_missing": 0
+      },
+      "detected": [
+        7,
+        9,
+        14
+      ],
+      "fps": 24,
+      "holds": [
+        7,
+        2,
+        5,
+        11
+      ],
+      "naive": {
+        "covered_frames": 7,
+        "expected_segments": 4,
+        "leading_missing": 7,
+        "matched": false,
+        "missing_frames": 18,
+        "overlapping_frames": 0,
+        "received_segments": 2,
+        "trailing_missing": 11
+      }
+    },
+    {
+      "complete": {
+        "covered_frames": 10,
+        "expected_segments": 3,
+        "leading_missing": 0,
+        "matched": true,
+        "missing_frames": 0,
+        "overlapping_frames": 0,
+        "received_segments": 3,
+        "trailing_missing": 0
+      },
+      "detected": [
+        1,
+        9
+      ],
+      "fps": 24,
+      "holds": [
+        1,
+        8,
+        1
+      ],
+      "naive": {
+        "covered_frames": 8,
+        "expected_segments": 3,
+        "leading_missing": 1,
+        "matched": false,
+        "missing_frames": 2,
+        "overlapping_frames": 0,
+        "received_segments": 1,
+        "trailing_missing": 1
+      }
+    },
+    {
+      "complete": {
+        "covered_frames": 21,
+        "expected_segments": 5,
+        "leading_missing": 0,
+        "matched": true,
+        "missing_frames": 0,
+        "overlapping_frames": 0,
+        "received_segments": 5,
+        "trailing_missing": 0
+      },
+      "detected": [
+        3,
+        7,
+        10,
+        16
+      ],
+      "fps": 24,
+      "holds": [
+        3,
+        4,
+        3,
+        6,
+        5
+      ],
+      "naive": {
+        "covered_frames": 13,
+        "expected_segments": 5,
+        "leading_missing": 3,
+        "matched": false,
+        "missing_frames": 8,
+        "overlapping_frames": 0,
+        "received_segments": 3,
+        "trailing_missing": 5
+      }
+    }
+  ],
+  "ffmpeg": "7.1.6-0+deb13u1"
+}

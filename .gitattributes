@@ -7,3 +7,5 @@
 /examples/seek-frame/*.json -text
 /seek-policy-observed.json -text
 /examples/seek-policy/*.json -text
+
+/scene-partition-observed.json -text
