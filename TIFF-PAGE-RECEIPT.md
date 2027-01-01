@@ -60,3 +60,34 @@ python -B tiff_page_native.py
 
 Actual CLI controls check page collapse, wrong order, wrong photometric,
 missing last page and source digest mismatch. Native CI replays the two versions.
+
+## Produce a new verified TIFF directly from a source NPY stack
+
+The companion export command accepts a normal NumPy NPY v1/v2 file whose
+shape is explicitly `(frames, height, width)` and dtype is uint8 or uint16.
+It verifies header geometry, exact payload length, each source frame digest
+and the independently approved plan before writing. It detaches an ordinary
+sequential source buffer, calls tifffile with the explicit grayscale
+photometric policy, then applies the physical page receipt to the encoded
+file bytes. Only accepted bytes can be staged and linked to a new output
+name; existing files are never overwritten. Unsupported hard-link
+filesystems fail rather than fall back to overwriting publication.
+
+```sh
+python -B tiff_page_export.py examples/tiff-pages/source.npy examples/tiff-pages/approved.json --require-plan-sha256 4beaa3c66ef43edb319c202a9af69c7026511727fd081e8b128b0929b9e80cc5 --out verified.tiff
+python -B tiff_page_receipt.py examples/tiff-pages/approved.json verified.tiff --require-plan-sha256 4beaa3c66ef43edb319c202a9af69c7026511727fd081e8b128b0929b9e80cc5
+```
+
+The included unsigned integer NPY is the actual three-frame source for the
+two TIFF examples. The export result contains three grayscale pages with
+exact pixels. Actual tests cover 48 frame count/dtype/photometric/layout
+combinations, including strided and Fortran array inputs; decoded native page
+arrays are checked independently, as well as existing destination, wrong
+pin, reordered source and source-path refusal. No concurrent snapshot,
+source metadata preservation or arbitrary input validation is claimed.
+The output receipt reports hashes and page count without exposing pixel
+values. Exit 0 verified file created, 2 unavailable/no accepted publication.
+
+```sh
+python -B -m unittest test_tiff_page_export
+```

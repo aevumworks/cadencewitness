@@ -1,9 +1,9 @@
 name: Native grayscale TIFF page delivery
 on:
   push:
-    paths: ['tiff_page_*.py','test_tiff_page_receipt.py','tiff-pages-*-observed.json','TIFF-PAGE-RECEIPT.md','examples/tiff-pages/**','.github/workflows/tiff-page-native.yml']
+    paths: ['tiff_page_*.py','test_tiff_page_receipt.py','test_tiff_page_export.py','tiff-pages-*-observed.json','TIFF-PAGE-RECEIPT.md','examples/tiff-pages/**','.github/workflows/tiff-page-native.yml']
   pull_request:
-    paths: ['tiff_page_*.py','test_tiff_page_receipt.py','tiff-pages-*-observed.json','TIFF-PAGE-RECEIPT.md','examples/tiff-pages/**','.github/workflows/tiff-page-native.yml']
+    paths: ['tiff_page_*.py','test_tiff_page_receipt.py','test_tiff_page_export.py','tiff-pages-*-observed.json','TIFF-PAGE-RECEIPT.md','examples/tiff-pages/**','.github/workflows/tiff-page-native.yml']
 permissions:
   contents: read
 jobs:
@@ -24,9 +24,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest -v test_tiff_page_receipt
+      - run: python -S -B -m unittest -v test_tiff_page_receipt test_tiff_page_export
       - run: python -m pip install imageio==${{ matrix.imageio }} tifffile==2026.12.12 numpy==2.3.5 Pillow==13.0.0
       - run: |
-          python -B -m unittest -v test_tiff_page_receipt
+          python -B -m unittest -v test_tiff_page_receipt test_tiff_page_export
           python -B tiff_page_native.py > actual.json
           cmp actual.json tiff-pages-${{ matrix.capture }}-observed.json
+  windows-file-delivery:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install tifffile==2026.12.12 numpy==2.3.5
+      - run: python -B -m unittest -v test_tiff_page_receipt test_tiff_page_export
