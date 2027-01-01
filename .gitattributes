@@ -1,0 +1,3 @@
+/tiff-pages-*-observed.json -text
+/examples/tiff-pages/approved.json -text
+/examples/tiff-pages/*.tiff -text

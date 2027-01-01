@@ -1,0 +1,1584 @@
+{
+  "imageio": "2.39.0",
+  "numpy": "2.3.5",
+  "pillow": "13.0.0",
+  "rows": [
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": 1,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": 1,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": 1,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": 1,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": 1,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": 1,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": 1,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 1,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": 1,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "minisblack",
+      "pillow_pages": 2,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "minisblack",
+      "pillow_pages": 2,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "minisblack",
+      "pillow_pages": 2,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "minisblack",
+      "pillow_pages": 2,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "miniswhite",
+      "pillow_pages": 2,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "miniswhite",
+      "pillow_pages": 2,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "miniswhite",
+      "pillow_pages": 2,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "miniswhite",
+      "pillow_pages": 2,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "minisblack",
+      "pillow_pages": 2,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "minisblack",
+      "pillow_pages": 2,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "minisblack",
+      "pillow_pages": 2,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "minisblack",
+      "pillow_pages": 2,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "miniswhite",
+      "pillow_pages": 2,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "miniswhite",
+      "pillow_pages": 2,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "miniswhite",
+      "pillow_pages": 2,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 2,
+      "pages": 2,
+      "photometric": "miniswhite",
+      "pillow_pages": 2,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 3,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": null,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        3
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 3,
+      "pages": 3,
+      "photometric": "minisblack",
+      "pillow_pages": 3,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 3,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": null,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        3
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 3,
+      "pages": 3,
+      "photometric": "minisblack",
+      "pillow_pages": 3,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 3,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        3
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 3,
+      "pages": 3,
+      "photometric": "miniswhite",
+      "pillow_pages": 3,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 3,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        3
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 3,
+      "pages": 3,
+      "photometric": "miniswhite",
+      "pillow_pages": 3,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 3,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        3
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 3,
+      "pages": 3,
+      "photometric": "minisblack",
+      "pillow_pages": 3,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 3,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        3
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 3,
+      "pages": 3,
+      "photometric": "minisblack",
+      "pillow_pages": 3,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 3,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        3
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 3,
+      "pages": 3,
+      "photometric": "miniswhite",
+      "pillow_pages": 3,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 3,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        3
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 3,
+      "pages": 3,
+      "photometric": "miniswhite",
+      "pillow_pages": 3,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 4,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": null,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        4
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 4,
+      "pages": 4,
+      "photometric": "minisblack",
+      "pillow_pages": 4,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 4,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": null,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        4
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 4,
+      "pages": 4,
+      "photometric": "minisblack",
+      "pillow_pages": 4,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 4,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": null,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        4
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 4,
+      "pages": 4,
+      "photometric": "miniswhite",
+      "pillow_pages": 4,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 4,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": null,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        4
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 4,
+      "pages": 4,
+      "photometric": "miniswhite",
+      "pillow_pages": 4,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 4,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        4
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 4,
+      "pages": 4,
+      "photometric": "minisblack",
+      "pillow_pages": 4,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 4,
+      "pages": 1,
+      "photometric": "minisblack",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        4
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 4,
+      "pages": 4,
+      "photometric": "minisblack",
+      "pillow_pages": 4,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 4,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        4
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 4,
+      "pages": 4,
+      "photometric": "miniswhite",
+      "pillow_pages": 4,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 4,
+      "pages": 1,
+      "photometric": "miniswhite",
+      "pillow_pages": 1,
+      "producer": "imageio",
+      "receipt": false,
+      "samples": [
+        4
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 4,
+      "pages": 4,
+      "photometric": "miniswhite",
+      "pillow_pages": 4,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "minisblack",
+      "pillow_pages": 5,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "minisblack",
+      "pillow_pages": 5,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "minisblack",
+      "pillow_pages": 5,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "minisblack",
+      "pillow_pages": 5,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "miniswhite",
+      "pillow_pages": 5,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "miniswhite",
+      "pillow_pages": 5,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "miniswhite",
+      "pillow_pages": 5,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "miniswhite",
+      "pillow_pages": 5,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "minisblack",
+      "pillow_pages": 5,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "minisblack",
+      "pillow_pages": 5,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "minisblack",
+      "pillow_pages": 5,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "minisblack",
+      "pillow_pages": 5,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "miniswhite",
+      "pillow_pages": 5,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "miniswhite",
+      "pillow_pages": 5,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "miniswhite",
+      "pillow_pages": 5,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 5,
+      "pages": 5,
+      "photometric": "miniswhite",
+      "pillow_pages": 5,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "minisblack",
+      "pillow_pages": 8,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "minisblack",
+      "pillow_pages": 8,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "minisblack",
+      "pillow_pages": 8,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "minisblack",
+      "pillow_pages": 8,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "miniswhite",
+      "pillow_pages": 8,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "miniswhite",
+      "pillow_pages": 8,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "miniswhite",
+      "pillow_pages": 8,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint8",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "miniswhite",
+      "pillow_pages": 8,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "minisblack",
+      "pillow_pages": 8,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "minisblack",
+      "pillow_pages": 8,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "minisblack",
+      "pillow_pages": 8,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "minisblack",
+      "pillow_pages": 8,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "miniswhite",
+      "pillow_pages": 8,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "miniswhite",
+      "pillow_pages": 8,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": false
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "miniswhite",
+      "pillow_pages": 8,
+      "producer": "imageio",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    },
+    {
+      "dtype": "uint16",
+      "logical_match": true,
+      "n": 8,
+      "pages": 8,
+      "photometric": "miniswhite",
+      "pillow_pages": 8,
+      "producer": "tifffile",
+      "receipt": true,
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strided": true
+    }
+  ],
+  "tifffile": "2026.12.12"
+}

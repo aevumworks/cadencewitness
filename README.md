@@ -1,5 +1,7 @@
 # CadenceWitness
 
+[Grayscale TIFF page delivery](TIFF-PAGE-RECEIPT.md): a logically identical array can conceal collapsed physical frames; verify the actual page roster and pixels.
+
 [Gemini word annotation ledger](GEMINI-WORD-ANNOTATION-LEDGER.md): preserve exact saved word offsets and language metadata that a segment-only artifact cannot recover.
 
 [![Actual native timed word-highlight sample](examples/gemini-word-highlight.png)](GEMINI-WORD-HIGHLIGHT.md) · [Word highlight adapter](GEMINI-WORD-HIGHLIGHT.md).
