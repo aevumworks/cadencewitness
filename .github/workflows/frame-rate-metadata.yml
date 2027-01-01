@@ -1,0 +1,22 @@
+name: Native frame rate metadata versus track
+on:
+  push:
+    paths: ['frame_rate_metadata*.py','test_frame_rate_metadata_receipt.py','frame-rate-metadata-observed.json','FRAME-RATE-METADATA-RECEIPT.md','.github/workflows/frame-rate-metadata.yml']
+  pull_request:
+    paths: ['frame_rate_metadata*.py','test_frame_rate_metadata_receipt.py','frame-rate-metadata-observed.json','FRAME-RATE-METADATA-RECEIPT.md','.github/workflows/frame-rate-metadata.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python frame_rate_metadata_native.py > actual.json && cmp actual.json frame-rate-metadata-observed.json
+      - run: python -S -B -m unittest test_frame_rate_metadata_receipt

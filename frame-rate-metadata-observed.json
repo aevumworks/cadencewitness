@@ -1,0 +1,110 @@
+[
+  {
+    "synthetic_tag": "50000 1000",
+    "source_rate": "50",
+    "expected_status": "match",
+    "declared_rate": "50",
+    "track_average_rate": "50",
+    "decoded_frames": 150,
+    "status": "match"
+  },
+  {
+    "synthetic_tag": "500001000",
+    "source_rate": "50",
+    "expected_status": "mismatch",
+    "declared_rate": "500001000",
+    "track_average_rate": "50",
+    "decoded_frames": 150,
+    "status": "mismatch"
+  },
+  {
+    "synthetic_tag": "50 0",
+    "source_rate": "50",
+    "expected_status": "invalid_declaration",
+    "declared_rate": null,
+    "track_average_rate": "50",
+    "decoded_frames": 150,
+    "status": "invalid_declaration"
+  },
+  {
+    "synthetic_tag": "bad",
+    "source_rate": "50",
+    "expected_status": "invalid_declaration",
+    "declared_rate": null,
+    "track_average_rate": "50",
+    "decoded_frames": 150,
+    "status": "invalid_declaration"
+  },
+  {
+    "synthetic_tag": "30000 1001",
+    "source_rate": "30000/1001",
+    "expected_status": "match",
+    "declared_rate": "30000/1001",
+    "track_average_rate": "30000/1001",
+    "decoded_frames": 240,
+    "status": "match"
+  },
+  {
+    "synthetic_tag": "300001001",
+    "source_rate": "30000/1001",
+    "expected_status": "mismatch",
+    "declared_rate": "300001001",
+    "track_average_rate": "30000/1001",
+    "decoded_frames": 240,
+    "status": "mismatch"
+  },
+  {
+    "synthetic_tag": "50 0",
+    "source_rate": "30000/1001",
+    "expected_status": "invalid_declaration",
+    "declared_rate": null,
+    "track_average_rate": "30000/1001",
+    "decoded_frames": 240,
+    "status": "invalid_declaration"
+  },
+  {
+    "synthetic_tag": "bad",
+    "source_rate": "30000/1001",
+    "expected_status": "invalid_declaration",
+    "declared_rate": null,
+    "track_average_rate": "30000/1001",
+    "decoded_frames": 240,
+    "status": "invalid_declaration"
+  },
+  {
+    "synthetic_tag": "24",
+    "source_rate": "24",
+    "expected_status": "match",
+    "declared_rate": "24",
+    "track_average_rate": "24",
+    "decoded_frames": 72,
+    "status": "match"
+  },
+  {
+    "synthetic_tag": "24000",
+    "source_rate": "24",
+    "expected_status": "mismatch",
+    "declared_rate": "24000",
+    "track_average_rate": "24",
+    "decoded_frames": 72,
+    "status": "mismatch"
+  },
+  {
+    "synthetic_tag": "50 0",
+    "source_rate": "24",
+    "expected_status": "invalid_declaration",
+    "declared_rate": null,
+    "track_average_rate": "24",
+    "decoded_frames": 72,
+    "status": "invalid_declaration"
+  },
+  {
+    "synthetic_tag": "bad",
+    "source_rate": "24",
+    "expected_status": "invalid_declaration",
+    "declared_rate": null,
+    "track_average_rate": "24",
+    "decoded_frames": 72,
+    "status": "invalid_declaration"
+  }
+]
