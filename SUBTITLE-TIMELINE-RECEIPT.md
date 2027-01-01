@@ -16,7 +16,7 @@ python -S -B -m unittest test_subtitle_timeline_receipt
 
 Native local Whisper writer calibration: exact source Git blob
 `79658fc751882c54fd1fe0dc015281ee19cdbecb` of
-[whisper/utils.py](https://github.com/openai/whisper/blob/main/whisper/utils.py).
+[whisper/utils.py](https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/utils.py).
 Six invented word-timestamp families, two actual writers (SRT and VTT),
 both ordinary and highlighted output: 24 cases. Six highlighted outputs
 failed the raw timeline rule; six backwards intervals and two zero
@@ -36,3 +36,7 @@ python -B subtitle_whisper_timeline_replay.py /path/to/whisper/utils.py
 invented text and timestamps. No upstream source is included, no upstream
 patch is proposed. Inspect original cue coordinates before interpreting
 packet order; no automatic retiming is performed.
+
+Hosted native CI pins the source revision, requires all 24 ffprobe observations,
+and checks the original cue coordinates and timeline classifications exactly.
+Demux exit status and packet count are retained as version-dependent observations.

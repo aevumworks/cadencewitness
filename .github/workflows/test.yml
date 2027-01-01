@@ -20,7 +20,9 @@ jobs:
       - run: python -B verify_tests.py
   native:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # A cold Ubuntu runner spent 19m40s installing native tools/fonts.
+    # Keep setup and verification bounded separately, without skipping tests.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,6 +31,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install required native tools and fonts
+        timeout-minutes: 28
         run: |
           packages=()
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then packages+=(ffmpeg); fi
@@ -40,6 +43,7 @@ jobs:
           fi
           python -m pip install Pillow==13.0.0
       - name: Verify native suite and required recorded media checks
+        timeout-minutes: 10
         run: python -B verify_tests.py --native
       - name: Verify standalone staged WAV handoff trial
         run: |
@@ -50,6 +54,24 @@ jobs:
           curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/openai/openai-python/3b72e6a13e23e746405fd3fe0b30746cda2c5532/examples/realtime/speech.py -o upstream-speech.py
           python -S -B staged_pcm_wav_replay.py upstream-speech.py > actual-staged-pcm.json
           cmp actual-staged-pcm.json staged-pcm-wav-observed.json
+      - name: Reproduce raw Whisper subtitle timeline
+        timeout-minutes: 3
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/openai/whisper/86098128c0b4f24f0e2aa2994de830614b474227/whisper/utils.py -o upstream-whisper-utils.py
+          python -B subtitle_whisper_timeline_replay.py upstream-whisper-utils.py > actual-whisper-timeline.json
+          cat actual-whisper-timeline.json
+          python - <<'PYTHON'
+          import json
+          actual = json.load(open("actual-whisper-timeline.json"))
+          expected = json.load(open("whisper-timeline-observed.json"))
+          # Native demux observations can change with the FFmpeg version.
+          # Require all 24 observations and exact original cue coordinates.
+          assert len(actual) == len(expected) == 24
+          assert all("ffprobe_exit" in row for row in actual)
+          def raw(rows):
+              return [{k: v for k, v in row.items() if k not in ("ffprobe_exit", "ffprobe_packets")} for row in rows]
+          assert raw(actual) == raw(expected)
+          PYTHON
       - name: Reproduce explicit Matroska subtitle script declaration
         run: |
           if ! command -v mkvmerge >/dev/null || ! command -v mkvextract >/dev/null; then
