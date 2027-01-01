@@ -5,3 +5,5 @@
 
 /seek-frame-observed.json -text
 /examples/seek-frame/*.json -text
+/seek-policy-observed.json -text
+/examples/seek-policy/*.json -text

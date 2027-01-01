@@ -1,0 +1,34 @@
+{
+  "0": {
+    "label": 5,
+    "status": "frame"
+  },
+  "1": {
+    "label": 6,
+    "status": "frame"
+  },
+  "2": {
+    "label": 10,
+    "status": "frame"
+  },
+  "3": {
+    "label": 14,
+    "status": "frame"
+  },
+  "4": {
+    "label": 15,
+    "status": "frame"
+  },
+  "5": {
+    "label": 20,
+    "status": "frame"
+  },
+  "6": {
+    "label": 23,
+    "status": "frame"
+  },
+  "7": {
+    "label": 24,
+    "status": "frame"
+  }
+}

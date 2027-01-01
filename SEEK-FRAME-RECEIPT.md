@@ -26,3 +26,36 @@ observations are in `seek-frame-observed.json`; three regression tests
 also distinguish stale, missing, and unexpected evidence. Reproduce the
 invented control with `python seek_frame_native.py` and a local FFmpeg
 with libx264 support. No audio, protected media, or user files are used.
+
+## Interior-time seeking: choose the correct contract
+
+At time 0.05 s in a zero-origin 10 fps clip, the presentation interval is
+the frame starting at 0.0 s. A first-sample-at-or-after search instead
+selects the 0.1 s frame. Near the exclusive end of a clip, the latter
+may have no frame at all even while the final presentation interval exists.
+
+Actual FFmpeg 7.1.6 on the same ordinary and single-edit silent controls:
+8 interior requests per clip and mode, 32 requests total. All followed
+the first-sample-at-or-after policy (28 returned the next frame; four
+returned **no frame**). None satisfied the containing-interval policy.
+Independent rational snapping to the start of the containing frame then
+gave 32/32 correct labels. These are CLI extraction results, not actual
+player scrubbing; the browser binary was unavailable and no GUI result
+is claimed.
+
+The new stdlib receipt requires an independently approved zero-origin
+constant-frame-rate sample roster and explicit selection policy. It
+computes exact rational timestamps without floating point. A legitimate
+no-frame result is different from missing/unavailable observation.
+
+```sh
+python -S seek_policy_receipt.py examples/seek-policy/presentation.json examples/seek-policy/snapped.json --plan-sha256 835433fdde4a893df3f0f2aaa58b54b372dbd797a0ae1c510703fdf1916af7fa
+```
+
+The supplied ordinary seek capture is rejected under this presentation
+contract; the snapped capture passes. The helper `select` can return the
+exact start timestamp for extraction; callers must honor the rational
+timestamp (the native controls use exactly representable 10 fps times).
+This does **not** apply unchanged to variable-rate media, nonzero origins,
+complex/multi-edit lists, or arbitrary timebase rounding. Reproduce
+with `python seek_policy_native.py`.

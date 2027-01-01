@@ -1,9 +1,9 @@
 name: Native FFmpeg seek frame identity
 on:
   push:
-    paths: ['seek_frame_*.py','test_seek_frame_receipt.py','seek-frame-observed.json','examples/seek-frame/**','.github/workflows/seek-frame-native.yml']
+    paths: ['seek_frame_*.py','seek_policy_*.py','test_seek_policy_receipt.py','seek-policy-observed.json','examples/seek-policy/**','test_seek_frame_receipt.py','seek-frame-observed.json','examples/seek-frame/**','.github/workflows/seek-frame-native.yml']
   pull_request:
-    paths: ['seek_frame_*.py','test_seek_frame_receipt.py','seek-frame-observed.json','examples/seek-frame/**','.github/workflows/seek-frame-native.yml']
+    paths: ['seek_frame_*.py','seek_policy_*.py','test_seek_policy_receipt.py','seek-policy-observed.json','examples/seek-policy/**','test_seek_frame_receipt.py','seek-frame-observed.json','examples/seek-frame/**','.github/workflows/seek-frame-native.yml']
 permissions:
   contents: read
 jobs:
@@ -17,9 +17,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_seek_frame_receipt
+      - run: python -S -B -m unittest test_seek_frame_receipt test_seek_policy_receipt
       - run: |
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg; fi
           ffmpeg -version | head -1
           python -B seek_frame_native.py > actual.json
           cmp actual.json seek-frame-observed.json
+          python -B seek_policy_native.py > policy.json
+          cmp policy.json seek-policy-observed.json
