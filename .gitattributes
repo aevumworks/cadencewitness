@@ -2,3 +2,6 @@
 /examples/tiff-pages/approved.json -text
 /examples/tiff-pages/*.tiff -text
 /examples/tiff-pages/source.npy -text
+
+/seek-frame-observed.json -text
+/examples/seek-frame/*.json -text

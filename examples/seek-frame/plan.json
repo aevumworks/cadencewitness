@@ -1,0 +1,50 @@
+{
+  "0": {
+    "expected_frame": 5,
+    "request_tenths": 0
+  },
+  "1": {
+    "expected_frame": 14,
+    "request_tenths": 9
+  },
+  "10": {
+    "expected_frame": 10,
+    "request_tenths": 5
+  },
+  "11": {
+    "expected_frame": 15,
+    "request_tenths": 10
+  },
+  "2": {
+    "expected_frame": 6,
+    "request_tenths": 1
+  },
+  "3": {
+    "expected_frame": 15,
+    "request_tenths": 10
+  },
+  "4": {
+    "expected_frame": 23,
+    "request_tenths": 18
+  },
+  "5": {
+    "expected_frame": 8,
+    "request_tenths": 3
+  },
+  "6": {
+    "expected_frame": 14,
+    "request_tenths": 9
+  },
+  "7": {
+    "expected_frame": 20,
+    "request_tenths": 15
+  },
+  "8": {
+    "expected_frame": 7,
+    "request_tenths": 2
+  },
+  "9": {
+    "expected_frame": 24,
+    "request_tenths": 19
+  }
+}

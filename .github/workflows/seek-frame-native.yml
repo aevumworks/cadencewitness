@@ -1,0 +1,25 @@
+name: Native FFmpeg seek frame identity
+on:
+  push:
+    paths: ['seek_frame_*.py','test_seek_frame_receipt.py','seek-frame-observed.json','examples/seek-frame/**','.github/workflows/seek-frame-native.yml']
+  pull_request:
+    paths: ['seek_frame_*.py','test_seek_frame_receipt.py','seek-frame-observed.json','examples/seek-frame/**','.github/workflows/seek-frame-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_seek_frame_receipt
+      - run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          ffmpeg -version | head -1
+          python -B seek_frame_native.py > actual.json
+          cmp actual.json seek-frame-observed.json

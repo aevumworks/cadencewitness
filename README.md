@@ -1464,3 +1464,5 @@ final picture start, decoded end and movie-track clocks.
 [Staged PCM WAV delivery](STAGED-PCM-WAV.md): Run `python -S -B try_staged_pcm_wav.py` for ten actual local outcomes; 48 separate mocked-event comparisons demonstrate why successful terminal delivery must precede replacement of an existing audio file.
 
 - [Owned frame metadata snapshot](FRAME-METADATA-SNAPSHOT.md): detach an opaque editable animation frame before metadata reads can restore the original pixels; 72 local native/control comparisons across two Pillow releases.
+
+- [Seek frame identity](SEEK-FRAME-RECEIPT.md): distinguish actual decoded frame labels after shuffled exact-time seeks from continuous playback.
