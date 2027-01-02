@@ -1,0 +1,244 @@
+{
+  "imageio": "2.39.0",
+  "numpy": "2.3.5",
+  "pillow": "13.0.0",
+  "rows": [
+    {
+      "changed": [],
+      "matched": true,
+      "method": "indexed",
+      "n": 2,
+      "shapes": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "size": [
+        4,
+        3
+      ]
+    },
+    {
+      "changed": [
+        0,
+        1
+      ],
+      "matched": false,
+      "method": "legacy",
+      "n": 2,
+      "shapes": [
+        [
+          3,
+          4,
+          3
+        ],
+        [
+          3,
+          4,
+          3
+        ]
+      ],
+      "size": [
+        4,
+        3
+      ]
+    },
+    {
+      "changed": [],
+      "matched": true,
+      "method": "v3",
+      "n": 2,
+      "shapes": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "size": [
+        4,
+        3
+      ]
+    },
+    {
+      "changed": [],
+      "matched": true,
+      "method": "indexed",
+      "n": 3,
+      "shapes": [
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "size": [
+        5,
+        7
+      ]
+    },
+    {
+      "changed": [
+        0,
+        1,
+        2
+      ],
+      "matched": false,
+      "method": "legacy",
+      "n": 3,
+      "shapes": [
+        [
+          7,
+          5,
+          3
+        ],
+        [
+          7,
+          5,
+          3
+        ],
+        [
+          7,
+          5,
+          3
+        ]
+      ],
+      "size": [
+        5,
+        7
+      ]
+    },
+    {
+      "changed": [],
+      "matched": true,
+      "method": "v3",
+      "n": 3,
+      "shapes": [
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "size": [
+        5,
+        7
+      ]
+    },
+    {
+      "changed": [],
+      "matched": true,
+      "method": "indexed",
+      "n": 4,
+      "shapes": [
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "size": [
+        8,
+        5
+      ]
+    },
+    {
+      "changed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "matched": false,
+      "method": "legacy",
+      "n": 4,
+      "shapes": [
+        [
+          5,
+          8,
+          3
+        ],
+        [
+          5,
+          8,
+          3
+        ],
+        [
+          5,
+          8,
+          3
+        ],
+        [
+          5,
+          8,
+          3
+        ]
+      ],
+      "size": [
+        8,
+        5
+      ]
+    },
+    {
+      "changed": [],
+      "matched": true,
+      "method": "v3",
+      "n": 4,
+      "shapes": [
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "size": [
+        8,
+        5
+      ]
+    }
+  ]
+}

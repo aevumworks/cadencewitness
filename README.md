@@ -1470,3 +1470,5 @@ final picture start, decoded end and movie-track clocks.
 - [Seek frame identity](SEEK-FRAME-RECEIPT.md): distinguish actual decoded frame labels after shuffled exact-time seeks from continuous playback.
 
 [Scene transition partition receipt](SCENE-PARTITION-RECEIPT.md): 12 native synthetic slide recordings show why detected internal cuts alone omit endpoint frames.
+
+[GIF grayscale frame receipt](GIF-GRAY-FRAME-RECEIPT.md): same legacy reader settings can return different channel layouts during iteration.
