@@ -1,0 +1,24 @@
+name: Native APNG partial-alpha OVER replay
+on:
+  push:
+    paths: ['apng_over_alpha*.py','test_apng_over_alpha.py','apng-over-alpha*-observed.json','APNG-OVER-ALPHA.md','.github/workflows/apng-over-alpha.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_apng_over_alpha
+      - run: python -m pip install Pillow==13.0.0 imageio-ffmpeg==0.6.0
+      - run: |
+          export FFMPEG="$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')"
+          python -B apng_over_alpha_replay.py > actual.json
+          python -c "import json; a=json.load(open('actual.json')); b=json.load(open('apng-over-alpha-702-observed.json')); assert a['pillow']==b['pillow'] and a['cases']==b['cases']"

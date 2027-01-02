@@ -1,0 +1,666 @@
+{
+  "pillow": "13.0.0",
+  "ffmpeg": "ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers",
+  "cases": [
+    {
+      "bg": 0,
+      "overlay_alpha": 64,
+      "blend": 0,
+      "expected_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "pillow_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "ffmpeg_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "pillow_rgba_second": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        255,
+        64
+      ],
+      "ffmpeg_rgba_second": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        255,
+        64
+      ]
+    },
+    {
+      "bg": 0,
+      "overlay_alpha": 64,
+      "blend": 1,
+      "expected_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "pillow_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "ffmpeg_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "pillow_rgba_second": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        64,
+        16
+      ],
+      "ffmpeg_rgba_second": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        255,
+        64
+      ]
+    },
+    {
+      "bg": 0,
+      "overlay_alpha": 128,
+      "blend": 0,
+      "expected_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          128
+        ]
+      ],
+      "pillow_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          128
+        ]
+      ],
+      "ffmpeg_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          128
+        ]
+      ],
+      "pillow_rgba_second": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        255,
+        128
+      ],
+      "ffmpeg_rgba_second": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        255,
+        128
+      ]
+    },
+    {
+      "bg": 0,
+      "overlay_alpha": 128,
+      "blend": 1,
+      "expected_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          128
+        ]
+      ],
+      "pillow_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "ffmpeg_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          128
+        ]
+      ],
+      "pillow_rgba_second": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        128,
+        64
+      ],
+      "ffmpeg_rgba_second": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        255,
+        128
+      ]
+    },
+    {
+      "bg": 0,
+      "overlay_alpha": 192,
+      "blend": 0,
+      "expected_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          192
+        ]
+      ],
+      "pillow_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          192
+        ]
+      ],
+      "ffmpeg_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          192
+        ]
+      ],
+      "pillow_rgba_second": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        255,
+        192
+      ],
+      "ffmpeg_rgba_second": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        255,
+        192
+      ]
+    },
+    {
+      "bg": 0,
+      "overlay_alpha": 192,
+      "blend": 1,
+      "expected_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          192
+        ]
+      ],
+      "pillow_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          145
+        ]
+      ],
+      "ffmpeg_alpha": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          192
+        ]
+      ],
+      "pillow_rgba_second": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        192,
+        145
+      ],
+      "ffmpeg_rgba_second": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        255,
+        192
+      ]
+    },
+    {
+      "bg": 255,
+      "overlay_alpha": 64,
+      "blend": 0,
+      "expected_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          64
+        ]
+      ],
+      "pillow_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          64
+        ]
+      ],
+      "ffmpeg_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          64
+        ]
+      ],
+      "pillow_rgba_second": [
+        255,
+        0,
+        0,
+        255,
+        0,
+        0,
+        255,
+        64
+      ],
+      "ffmpeg_rgba_second": [
+        255,
+        0,
+        0,
+        255,
+        0,
+        0,
+        255,
+        64
+      ]
+    },
+    {
+      "bg": 255,
+      "overlay_alpha": 64,
+      "blend": 1,
+      "expected_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "pillow_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          207
+        ]
+      ],
+      "ffmpeg_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "pillow_rgba_second": [
+        255,
+        0,
+        0,
+        255,
+        191,
+        0,
+        64,
+        207
+      ],
+      "ffmpeg_rgba_second": [
+        255,
+        0,
+        0,
+        255,
+        191,
+        0,
+        64,
+        255
+      ]
+    },
+    {
+      "bg": 255,
+      "overlay_alpha": 128,
+      "blend": 0,
+      "expected_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          128
+        ]
+      ],
+      "pillow_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          128
+        ]
+      ],
+      "ffmpeg_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          128
+        ]
+      ],
+      "pillow_rgba_second": [
+        255,
+        0,
+        0,
+        255,
+        0,
+        0,
+        255,
+        128
+      ],
+      "ffmpeg_rgba_second": [
+        255,
+        0,
+        0,
+        255,
+        0,
+        0,
+        255,
+        128
+      ]
+    },
+    {
+      "bg": 255,
+      "overlay_alpha": 128,
+      "blend": 1,
+      "expected_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "pillow_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          191
+        ]
+      ],
+      "ffmpeg_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "pillow_rgba_second": [
+        255,
+        0,
+        0,
+        255,
+        127,
+        0,
+        128,
+        191
+      ],
+      "ffmpeg_rgba_second": [
+        255,
+        0,
+        0,
+        255,
+        127,
+        0,
+        128,
+        255
+      ]
+    },
+    {
+      "bg": 255,
+      "overlay_alpha": 192,
+      "blend": 0,
+      "expected_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          192
+        ]
+      ],
+      "pillow_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          192
+        ]
+      ],
+      "ffmpeg_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          192
+        ]
+      ],
+      "pillow_rgba_second": [
+        255,
+        0,
+        0,
+        255,
+        0,
+        0,
+        255,
+        192
+      ],
+      "ffmpeg_rgba_second": [
+        255,
+        0,
+        0,
+        255,
+        0,
+        0,
+        255,
+        192
+      ]
+    },
+    {
+      "bg": 255,
+      "overlay_alpha": 192,
+      "blend": 1,
+      "expected_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "pillow_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          208
+        ]
+      ],
+      "ffmpeg_alpha": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "pillow_rgba_second": [
+        255,
+        0,
+        0,
+        255,
+        63,
+        0,
+        192,
+        208
+      ],
+      "ffmpeg_rgba_second": [
+        255,
+        0,
+        0,
+        255,
+        63,
+        0,
+        192,
+        255
+      ]
+    }
+  ]
+}
