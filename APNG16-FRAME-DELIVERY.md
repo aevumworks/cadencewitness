@@ -1,5 +1,7 @@
 # Preserve 16-bit animated PNG frame samples
 
+[Pack actual static 16-bit PNG sequences or extract played frames](APNG16-PNG-SEQUENCE.md) with no intermediate downconversion.
+
 A successful animation writer can silently deliver an 8-bit file from
 16-bit inputs. [OpenCV #27466](https://github.com/opencv/opencv/issues/27466)
 tracks 16-bit animation limitations. The current read and write paths

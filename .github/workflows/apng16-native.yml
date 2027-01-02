@@ -1,9 +1,9 @@
 name: Native 16-bit APNG delivery
 on:
   push:
-    paths: ['apng16*.py','test_apng16_frames.py','apng16-*-observed.json','APNG16-FRAME-DELIVERY.md','.github/workflows/apng16-native.yml']
+    paths: ['apng16*.py','test_apng16_frames.py','test_apng16_png_sequence.py','apng16-*-observed.json','APNG16-FRAME-DELIVERY.md','APNG16-PNG-SEQUENCE.md','.github/workflows/apng16-native.yml']
   pull_request:
-    paths: ['apng16*.py','test_apng16_frames.py','apng16-*-observed.json','APNG16-FRAME-DELIVERY.md','.github/workflows/apng16-native.yml']
+    paths: ['apng16*.py','test_apng16_frames.py','test_apng16_png_sequence.py','apng16-*-observed.json','APNG16-FRAME-DELIVERY.md','APNG16-PNG-SEQUENCE.md','.github/workflows/apng16-native.yml']
 permissions:
   contents: read
 jobs:
@@ -22,9 +22,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_apng16_frames -v
+      - run: python -S -B -m unittest test_apng16_frames test_apng16_png_sequence -v
       - run: python -m pip install numpy==2.6.0 opencv-python-headless==${{ matrix.opencv }}
       - run: |
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg; fi
           python -B apng16_native.py > actual.json
           cmp actual.json apng16-${{ matrix.tag }}-observed.json
+          python -B apng16_png_sequence_native.py > actual-sequence.json
+          cmp actual-sequence.json apng16-sequence-${{ matrix.tag }}-observed.json

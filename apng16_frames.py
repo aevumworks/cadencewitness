@@ -106,15 +106,16 @@ def decoded(compressed,w,h,c):
     return b"".join(out)
 
 
-def inspect(raw):
+def inspect(raw, *, return_samples=False):
     if not raw.startswith(SIGNATURE) or len(raw)>MAX_FILE:
         raise ValueError("bounded PNG signature")
-    pos=8;size=None;declaration=None;seq=0;frames=[];parts=[];current=None;controls=0;chunks=0
+    pos=8;size=None;declaration=None;seq=0;frames=[];samples=[];parts=[];current=None;controls=0;chunks=0
     def finish():
         if current is None or not parts:raise ValueError("incomplete frame data")
         w,h,c=size
         data=decoded(b"".join(parts),w,h,c)
         frames.append({"sha256":sha(data),"delay_seconds":current})
+        if return_samples:samples.append(data)
         parts.clear()
     while pos<len(raw):
         if pos+12>len(raw) or chunks>=10000:raise ValueError("chunk boundary")
@@ -151,8 +152,9 @@ def inspect(raw):
             if length or pos!=len(raw) or declaration is None or controls!=declaration[0]:
                 raise ValueError("incomplete animation")
             finish()
-            return {"width":size[0],"height":size[1],"channels":size[2],"depth":16,
+            result={"width":size[0],"height":size[1],"channels":size[2],"depth":16,
                     "plays":declaration[1],"frames":frames}
+            return (result,samples) if return_samples else result
         else:raise ValueError("ancillary or unsupported chunk")
     raise ValueError("missing IEND")
 
