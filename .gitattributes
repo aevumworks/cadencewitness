@@ -9,3 +9,8 @@
 /examples/seek-policy/*.json -text
 
 /scene-partition-observed.json -text
+
+/subtitle-overlap-kit.zip binary
+/subtitle-overlap-demo/*.srt -text
+/subtitle_overlap_receipt.py text eol=lf
+/subtitle-overlap-702-observed.json -text

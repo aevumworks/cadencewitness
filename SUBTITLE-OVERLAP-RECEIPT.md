@@ -36,3 +36,11 @@ placeholder text were used, no protected music or external media.
 To replay the native matrix using an installed trusted FFmpeg, run
 `python -S -B subtitle_overlap_native.py`. Raw native classifications may
 vary by version; the proposed control must pass each case.
+
+[Download the 4.4 KiB standalone kit](subtitle-overlap-kit.zip) with the actual
+wrong and corrected decoded SRT files. Extract and follow README.md. Only
+Python is required to reproduce the five verdicts; this does not recreate
+the native mux. Both native FFmpeg 7.1.6 (system) and the pinned 7.0.2 static
+binary packaged by imageio-ffmpeg 0.6.0 now yield the same 32-case receipt.
+The hosted native replay uses that explicit binary to avoid unbounded system
+package installation; `FFMPEG` may designate an already trusted binary.

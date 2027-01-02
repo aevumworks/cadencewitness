@@ -1,5 +1,6 @@
 """Actual silent FFmpeg mov_text roundtrip; fictional plain-text cue intervals."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -17,7 +18,7 @@ CASES=[
  [(100,500),(200,300),(300,400)],[(100,2100)]]
 
 def ff(*args):
-    subprocess.run(["ffmpeg","-y","-v","error",*map(str,args)],check=True,capture_output=True)
+    subprocess.run([os.environ.get("FFMPEG","ffmpeg"),"-y","-v","error",*map(str,args)],check=True,capture_output=True)
 
 def main():
     results=[]
