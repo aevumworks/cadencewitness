@@ -53,3 +53,21 @@ Exit 0 exact alpha match, 1 mismatch, 2 unsupported evidence. None of
 the inputs are modified. In actual tests both FFmpeg variants' 12
 outputs are accepted, each paired set of Pillow outputs has six
 mismatched alpha samples. The native test is separately replayed in CI.
+
+## Stage a native decoded frame stream
+
+```sh
+python -I -S apng_alpha_stage.py approved.apng new-frames.rgba --source-sha256 APPROVED_DIGEST
+```
+
+The FFmpeg producer validates the exact source and supported alpha
+profile **before** decoding, decodes a private copy of the pinned source
+with one bounded pass, checks the actual full-canvas RGBA byte count
+and every alpha sample against the independent receipt, then publishes
+the staged output exclusively (no overwrite). Use a trusted local FFmpeg
+binary; override with `--ffmpeg` if necessary. This is an alpha-verified
+*raw frame stream*, not a video container, timing ledger, or verified
+color-managed image delivery. It does not repair unsupported APNGs.
+The test exercises all 12 native exports, existing output preservation,
+and refuses the six actual Pillow OVER outputs when offered as candidate
+streams against their original source.
