@@ -90,3 +90,14 @@ with no sample or packet change. Only invented, silent video is involved.
 ```sh
 python -S -B -m unittest test_decoded_rgb_stage
 ```
+
+## Download the standalone visual reference trial
+
+[Download the 7 KiB RGB kit](decoded-rgb-kit.zip). It contains the actual
+approved, wrong and restored RGB data plus nearest-neighbor PNG previews
+of those exact buffers (not measurements of a physical display), a fictional
+one-frame candidate MKV, approved typed plan, and both scripts. The two
+captured RGB receipts run with Python only. Optional native restoration
+requires FFmpeg and ffprobe, and an independent stage test checks exact
+packet and YUV identity and rejects replacement. Extract to an empty
+directory and see README.md.
