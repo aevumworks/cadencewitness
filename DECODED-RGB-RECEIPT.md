@@ -41,3 +41,52 @@ The full native replay can be run locally with trusted FFmpeg/ffprobe:
 YUV-copy controls and four exact-declaration RGB controls; detailed wrong
 declaration error values are recorded observations, not asserted across
 every FFmpeg release.
+
+## Restore explicitly approved matrix/range declarations, without re-encoding
+
+For a known single-frame, single-video-only FFV1/yuv444p Matroska fixture,
+the new stage path can restore an explicitly approved matrix/range.
+It never determines a "correct" color from pixels alone. A separate trusted
+source plan must bind the candidate file hash, original YUV444p bytes hash,
+independent raw RGB24 reference hash, dimensions, intended declarations
+and an exact channel tolerance. For example, use a plan with these keys:
+
+```json
+{
+  "source_sha256":"<approved candidate file digest>",
+  "rgb_sha256":"<approved authored RGB24 digest>",
+  "yuv_sha256":"<approved original YUV444p digest>",
+  "width":32,"height":16,
+  "color_space":"bt709","color_range":"tv","tolerance":3
+}
+```
+
+Provide the separately pinned plan digest before staging:
+
+```sh
+python -S -B decoded_rgb_stage.py approved.json candidate.mkv approved.rgb new.mkv --plan-sha256 APPROVED_DIGEST
+```
+
+The stage admits only FFV1/yuv444p, at most 2048×2048, one frame and one
+fully declared video packet in a video-only Matroska source of at most
+16 MiB. It stream-copies into a private sibling directory, checks the
+approved declarations, exact one-packet data SHA/timing/time base,
+unchanged YUV samples, and independently decoded RGB channel errors,
+then rechecks input pins and publishes via a new-only hard link.
+No existing destination can be replaced. Use only trusted input and
+controlled paths; not a sandbox or adversarial filesystem transaction.
+Exit 0 published, 2 refused. This is not a general remux tool for multi-frame,
+audio, HDR or unsupported codecs, nor a color management or grading solution.
+Any original media with incorrect underlying YUV is outside this scope.
+
+The native test restores the twelve deliberately mislabeled captures from
+the previous four-way matrix/range experiment. All twelve were accepted
+under the previously approved RGB tolerance and unchanged native packet
+and YUV evidence. Refusals cover a wrong source, RGB and YUV pin, an
+incorrect target range and an existing output. One separate actual CLI
+trial restored a BT.709 limited declaration and produced RGB error 1,
+with no sample or packet change. Only invented, silent video is involved.
+
+```sh
+python -S -B -m unittest test_decoded_rgb_stage
+```

@@ -87,6 +87,7 @@ CORE_REQUIRED=(
     "test_subtitle_script_batch_receipt.ScriptBatchTests.test_aggregate_never_drops_an_unverified_item",
 )
 NATIVE_REQUIRED=(
+    "test_decoded_rgb_stage.ColorStage.test_native_restoration",
     "test_decoded_rgb_receipt.DecodedRGB.test_native_sixteen_color_declared_copies",
     "test_streamed_timeline_receipt.StreamedTimelineNativeTests.test_actual_native_parity",
     "test_strict_movie_duration.StrictMovieTests.test_native_aac_priming_and_padded_tail",
