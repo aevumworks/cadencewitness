@@ -1,0 +1,24 @@
+name: Native plain subtitle overlap projection
+on:
+  push:
+    paths: ['subtitle_overlap*.py','test_subtitle_overlap_receipt.py','subtitle-overlap-observed.json','.github/workflows/subtitle-overlap-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_subtitle_overlap_receipt
+      - run: |
+          if ! command -v ffmpeg; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          ffmpeg -version
+          python -S -B subtitle_overlap_native.py > actual.json
+          python -c 'import json; r=json.load(open("actual.json")); assert len(r)==32 and all(x["accepted"] for x in r if x["mode"]=="line-stack")'

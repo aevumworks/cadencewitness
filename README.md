@@ -623,6 +623,8 @@ uses generated colors, no commercial media, and leaves files unchanged.
 
 ### Compare subtitle delivery independently
 
+[Plain subtitle overlap projection](SUBTITLE-OVERLAP-RECEIPT.md) preserves approved simultaneous line occupancy across a single-track mov_text conversion, checked after decoding.
+
 The [SubRip subtitle receipt](SUBTITLE-RECEIPT.md) checks ordered
 packet payloads and exact cue timing. On a real synthetic silent
 video, delaying only the middle subtitle by 200 ms left the video
