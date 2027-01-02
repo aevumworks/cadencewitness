@@ -558,6 +558,8 @@ boundaries and titles. Native stream-copy controls retain the video packet
 hash and decoded pixels even when the entire chapter inventory disappears.
 It is a navigation metadata check, not a video quality score.
 
+The [decoded RGB reference receipt](DECODED-RGB-RECEIPT.md) checks actual converted bytes under an explicit channel tolerance, separately from native sample identity.
+
 An independent [color metadata receipt](COLOR-METADATA-RECEIPT.md)
 compares explicitly selected color declarations. A synthetic stream-copy
 replay shows identical packet data, native YUV samples and timestamps
