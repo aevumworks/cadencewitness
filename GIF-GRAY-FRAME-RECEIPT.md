@@ -33,3 +33,37 @@ python -S -B -m unittest test_gif_gray_frame_receipt
 ```
 
 Only the frame roster is captured, not the whole decoded stack. The source bytes are pinned; no input is modified. Bounded local GIFs only, no durations, alpha, disposal or playback guarantee. The approved plan must be generated independently of candidate output.
+
+## Deliver the frames, not just a report
+
+The companion exporter streams explicit L-mode GIF frames into a single
+new ZIP of ordered, lossless 8-bit grayscale PNGs. It checks each source
+frame against the independently approved geometry, type and digest before
+encoding. ZIP payload membership, exact approved plan bytes and every
+PNG pixel digest are checked again using a restricted independent
+standard-library PNG decoder (IHDR, IDAT, IEND; CRC; filter 0;
+bounded deflate). The included real archive is usable without extracting
+untrusted files or installing an image library.
+
+```sh
+python -S -B gif_gray_png_zip.py examples/gif-gray-demo/approved.json --require-plan-sha256 97e3975e80c4a3cbd70a28dea4e4fc85778e463828edee56f499d756d9570b0a review examples/gif-gray-demo/grayscale-frames.zip
+python -S -B gif_gray_png_zip.py examples/gif-gray-demo/approved.json --require-plan-sha256 97e3975e80c4a3cbd70a28dea4e4fc85778e463828edee56f499d756d9570b0a review examples/gif-gray-demo/swapped-frames.zip
+```
+
+The second archive has the same names, plan and frame files, but exchanges
+the two PNG byte payloads. Both ordinals correctly fail. A source-pinned
+export (requires ImageIO and Pillow as above):
+
+```sh
+python -B gif_gray_png_zip.py examples/gif-gray-demo/approved.json --require-plan-sha256 97e3975e80c4a3cbd70a28dea4e4fc85778e463828edee56f499d756d9570b0a export examples/gif-gray-demo/source.gif --out delivered.zip
+```
+
+Only a complete verified archive is staged and linked to a new name;
+existing paths are not overwritten. Filesystems without hard links refuse.
+The source is unchanged. Actual two native ImageIO releases delivered
+all eighteen expected PNGs across six GIF controls; both the independent
+stdlib decoder and Pillow pixel readback agreed. Output is an ordered
+image sequence, not a new timed GIF or proof of frame delays, disposal,
+alpha or playback. A review cannot prove provenance beyond the pinned
+approved plan and verified pixels. The archive is bounded to 32 MiB,
+1,000 frames and 16 million total approved pixels.

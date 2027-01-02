@@ -1,9 +1,9 @@
 name: Native GIF grayscale iteration
 on:
   push:
-    paths: ['gif_gray_frame*.py','test_gif_gray_frame_receipt.py','gif-gray-*.json','examples/gif-gray-demo/**','GIF-GRAY-FRAME-RECEIPT.md','.github/workflows/gif-gray-native.yml']
+    paths: ['gif_gray_frame*.py','gif_gray_png_zip*.py','test_gif_gray_png_zip.py','test_gif_gray_frame_receipt.py','gif-gray-*.json','examples/gif-gray-demo/**','GIF-GRAY-FRAME-RECEIPT.md','.github/workflows/gif-gray-native.yml']
   pull_request:
-    paths: ['gif_gray_frame*.py','test_gif_gray_frame_receipt.py','gif-gray-*.json','examples/gif-gray-demo/**','GIF-GRAY-FRAME-RECEIPT.md','.github/workflows/gif-gray-native.yml']
+    paths: ['gif_gray_frame*.py','gif_gray_png_zip*.py','test_gif_gray_png_zip.py','test_gif_gray_frame_receipt.py','gif-gray-*.json','examples/gif-gray-demo/**','GIF-GRAY-FRAME-RECEIPT.md','.github/workflows/gif-gray-native.yml']
 permissions:
   contents: read
 jobs:
@@ -24,8 +24,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_gif_gray_frame_receipt
+      - run: python -S -B -m unittest test_gif_gray_frame_receipt test_gif_gray_png_zip
       - run: python -m pip install imageio==${{ matrix.version }} Pillow==13.0.0 numpy==2.3.5
       - run: |
           python -B gif_gray_frame_native.py > actual.json
           cmp actual.json ${{ matrix.sample }}
+          python -B gif_gray_png_zip_native.py
