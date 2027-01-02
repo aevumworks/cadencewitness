@@ -1,0 +1,1235 @@
+{
+  "method": "actual Ticker; synthetic queued animation frames; 600 post-bootstrap updates at 60 Hz; 30 cap",
+  "results": [
+    {
+      "name": "release",
+      "commit": "faa85b9db4656c4cfcca7ad21a2d0049b18ff85b",
+      "cases": [
+        {
+          "mode": "manual",
+          "seed": 999.95,
+          "digits": null,
+          "bootstrap_callbacks": 1,
+          "callbacks": 299,
+          "gaps_from_anchor": {
+            "1": 1,
+            "2": 296,
+            "3": 2
+          },
+          "first_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23
+          ],
+          "first_delta_ms": [
+            16.716666666666583,
+            33.33333333333337,
+            33.33333333333326,
+            33.333333333333485,
+            33.33333333333326,
+            33.33333333333326
+          ],
+          "ordered_trace_sha256": "74c05940b11aab6901d2256b1efd25f678cc75f62362c869d901a2be308013d6"
+        },
+        {
+          "mode": "manual",
+          "seed": 999.95,
+          "digits": 1,
+          "bootstrap_callbacks": 1,
+          "callbacks": 295,
+          "gaps_from_anchor": {
+            "1": 1,
+            "2": 283,
+            "3": 11
+          },
+          "first_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23
+          ],
+          "first_delta_ms": [
+            16.75,
+            33.299999999999955,
+            33.299999999999955,
+            33.40000000000009,
+            33.299999999999955,
+            33.299999999999955
+          ],
+          "ordered_trace_sha256": "c7dadd9c852511a8671f10e0547c9334ba37fda53d618a84dfa7ddfaf7aae9c5"
+        },
+        {
+          "mode": "manual",
+          "seed": 999.95,
+          "digits": 3,
+          "bootstrap_callbacks": 1,
+          "callbacks": 295,
+          "gaps_from_anchor": {
+            "1": 1,
+            "2": 283,
+            "3": 11
+          },
+          "first_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23
+          ],
+          "first_delta_ms": [
+            16.716999999999985,
+            33.33299999999997,
+            33.333000000000084,
+            33.33399999999983,
+            33.333000000000084,
+            33.333000000000084
+          ],
+          "ordered_trace_sha256": "dfce037d530b001eff1800f35daebead5606c02788f477d650d6d1373e07b57e"
+        },
+        {
+          "mode": "manual",
+          "seed": 999.999,
+          "digits": null,
+          "bootstrap_callbacks": 1,
+          "callbacks": 299,
+          "gaps_from_anchor": {
+            "1": 1,
+            "2": 296,
+            "3": 2
+          },
+          "first_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23
+          ],
+          "first_delta_ms": [
+            16.667666666666605,
+            33.33333333333337,
+            33.33333333333326,
+            33.333333333333485,
+            33.33333333333326,
+            33.33333333333326
+          ],
+          "ordered_trace_sha256": "e2cb7bc0d5e849da80dd1fe48529f84e1f93a8d23b5f4961b091ba7b461659cf"
+        },
+        {
+          "mode": "manual",
+          "seed": 999.999,
+          "digits": 1,
+          "bootstrap_callbacks": 1,
+          "callbacks": 295,
+          "gaps_from_anchor": {
+            "1": 1,
+            "2": 283,
+            "3": 11
+          },
+          "first_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23
+          ],
+          "first_delta_ms": [
+            16.701000000000022,
+            33.299999999999955,
+            33.299999999999955,
+            33.40000000000009,
+            33.299999999999955,
+            33.299999999999955
+          ],
+          "ordered_trace_sha256": "6ab266ff3573354d833a36ff06d9bb7e0ee9e4d018fcc3075188b0c7f21c850c"
+        },
+        {
+          "mode": "manual",
+          "seed": 999.999,
+          "digits": 3,
+          "bootstrap_callbacks": 1,
+          "callbacks": 295,
+          "gaps_from_anchor": {
+            "1": 1,
+            "2": 283,
+            "3": 11
+          },
+          "first_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23
+          ],
+          "first_delta_ms": [
+            16.668000000000006,
+            33.33299999999997,
+            33.333000000000084,
+            33.33399999999983,
+            33.333000000000084,
+            33.333000000000084
+          ],
+          "ordered_trace_sha256": "f6ef81709efd2faf7d231a2b1d8147d1aaa98bb72df2de62adb149e84c8ef244"
+        },
+        {
+          "mode": "manual",
+          "seed": 1000,
+          "digits": null,
+          "bootstrap_callbacks": 1,
+          "callbacks": 298,
+          "gaps_from_anchor": {
+            "2": 295,
+            "3": 3
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.33333333333326,
+            33.333333333333485,
+            33.33333333333326,
+            33.33333333333326,
+            33.333333333333485,
+            33.33333333333326
+          ],
+          "ordered_trace_sha256": "004c2d5be7b82449fe73b754635a400ba1ad08868555545edacaedc6565e5700"
+        },
+        {
+          "mode": "manual",
+          "seed": 1000,
+          "digits": 1,
+          "bootstrap_callbacks": 1,
+          "callbacks": 294,
+          "gaps_from_anchor": {
+            "2": 282,
+            "3": 12
+          },
+          "first_indices": [
+            2,
+            4,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25
+          ],
+          "first_delta_ms": [
+            33.299999999999955,
+            33.40000000000009,
+            50,
+            33.299999999999955,
+            33.299999999999955,
+            33.40000000000009
+          ],
+          "ordered_trace_sha256": "210c806afc8fd0a5fcdf7eb817333d7ef52362be71ffd5c12b3d451a7742cf41"
+        },
+        {
+          "mode": "manual",
+          "seed": 1000,
+          "digits": 3,
+          "bootstrap_callbacks": 1,
+          "callbacks": 294,
+          "gaps_from_anchor": {
+            "2": 282,
+            "3": 12
+          },
+          "first_indices": [
+            2,
+            4,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25
+          ],
+          "first_delta_ms": [
+            33.333000000000084,
+            33.33399999999983,
+            50,
+            33.333000000000084,
+            33.333000000000084,
+            33.33399999999983
+          ],
+          "ordered_trace_sha256": "9ea9e06c2515589ec32ffdc199f8636c6253efdf2266f8c9d2c037fb4ad0ca8d"
+        },
+        {
+          "mode": "started",
+          "seed": 999.95,
+          "digits": null,
+          "bootstrap_callbacks": 0,
+          "callbacks": 298,
+          "gaps_from_anchor": {
+            "2": 295,
+            "3": 3
+          },
+          "first_indices": [
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25
+          ],
+          "first_delta_ms": [
+            50.049999999999955,
+            33.33333333333326,
+            33.333333333333485,
+            33.33333333333326,
+            33.33333333333326,
+            33.333333333333485
+          ],
+          "ordered_trace_sha256": "49d1c50d01e117014fe749bcb151a670d089e2282aa82f2508ac28fcf54065e8"
+        },
+        {
+          "mode": "started",
+          "seed": 999.95,
+          "digits": 1,
+          "bootstrap_callbacks": 0,
+          "callbacks": 294,
+          "gaps_from_anchor": {
+            "2": 282,
+            "3": 12
+          },
+          "first_indices": [
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25
+          ],
+          "first_delta_ms": [
+            50.049999999999955,
+            33.299999999999955,
+            33.40000000000009,
+            33.299999999999955,
+            33.299999999999955,
+            33.40000000000009
+          ],
+          "ordered_trace_sha256": "4f6fdf0f34d553dbaa2919430c850a9ff23e6b6e99a1828c5240b02b2333e671"
+        },
+        {
+          "mode": "started",
+          "seed": 999.95,
+          "digits": 3,
+          "bootstrap_callbacks": 0,
+          "callbacks": 294,
+          "gaps_from_anchor": {
+            "2": 282,
+            "3": 12
+          },
+          "first_indices": [
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25
+          ],
+          "first_delta_ms": [
+            50.049999999999955,
+            33.333000000000084,
+            33.33399999999983,
+            33.333000000000084,
+            33.333000000000084,
+            33.33399999999983
+          ],
+          "ordered_trace_sha256": "fd96e28c0712e43ea13c93a9a46a178e19ed607cf3f704fddd547126fcaf0288"
+        },
+        {
+          "mode": "started",
+          "seed": 999.999,
+          "digits": null,
+          "bootstrap_callbacks": 0,
+          "callbacks": 298,
+          "gaps_from_anchor": {
+            "2": 295,
+            "3": 3
+          },
+          "first_indices": [
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25
+          ],
+          "first_delta_ms": [
+            50.000999999999976,
+            33.33333333333326,
+            33.333333333333485,
+            33.33333333333326,
+            33.33333333333326,
+            33.333333333333485
+          ],
+          "ordered_trace_sha256": "247f92ed81f3714eb2b6222647e58615f27071b25f5d5d8a699803c2efc9b203"
+        },
+        {
+          "mode": "started",
+          "seed": 999.999,
+          "digits": 1,
+          "bootstrap_callbacks": 0,
+          "callbacks": 294,
+          "gaps_from_anchor": {
+            "2": 282,
+            "3": 12
+          },
+          "first_indices": [
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25
+          ],
+          "first_delta_ms": [
+            50.000999999999976,
+            33.299999999999955,
+            33.40000000000009,
+            33.299999999999955,
+            33.299999999999955,
+            33.40000000000009
+          ],
+          "ordered_trace_sha256": "9432f0d5838155cfd2d6164985c2e7a39e74a625d894c8492c94f659d6b2d709"
+        },
+        {
+          "mode": "started",
+          "seed": 999.999,
+          "digits": 3,
+          "bootstrap_callbacks": 0,
+          "callbacks": 294,
+          "gaps_from_anchor": {
+            "2": 282,
+            "3": 12
+          },
+          "first_indices": [
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25
+          ],
+          "first_delta_ms": [
+            50.000999999999976,
+            33.333000000000084,
+            33.33399999999983,
+            33.333000000000084,
+            33.333000000000084,
+            33.33399999999983
+          ],
+          "ordered_trace_sha256": "c6075583f872f4bd7f4c48c76099764f74a07094ab059e5d589f681c747504be"
+        },
+        {
+          "mode": "started",
+          "seed": 1000,
+          "digits": null,
+          "bootstrap_callbacks": 0,
+          "callbacks": 298,
+          "gaps_from_anchor": {
+            "2": 295,
+            "3": 3
+          },
+          "first_indices": [
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25
+          ],
+          "first_delta_ms": [
+            50,
+            33.33333333333326,
+            33.333333333333485,
+            33.33333333333326,
+            33.33333333333326,
+            33.333333333333485
+          ],
+          "ordered_trace_sha256": "703f56db7112095cd943612eb61f4823dcdd6fca5c8642597a6397efb9734b75"
+        },
+        {
+          "mode": "started",
+          "seed": 1000,
+          "digits": 1,
+          "bootstrap_callbacks": 0,
+          "callbacks": 294,
+          "gaps_from_anchor": {
+            "2": 282,
+            "3": 12
+          },
+          "first_indices": [
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25
+          ],
+          "first_delta_ms": [
+            50,
+            33.299999999999955,
+            33.40000000000009,
+            33.299999999999955,
+            33.299999999999955,
+            33.40000000000009
+          ],
+          "ordered_trace_sha256": "2a3da449ac38427f8eeee9fd7dff635db3597833478c8f918c911d3a214377e4"
+        },
+        {
+          "mode": "started",
+          "seed": 1000,
+          "digits": 3,
+          "bootstrap_callbacks": 0,
+          "callbacks": 294,
+          "gaps_from_anchor": {
+            "2": 282,
+            "3": 12
+          },
+          "first_indices": [
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25
+          ],
+          "first_delta_ms": [
+            50,
+            33.333000000000084,
+            33.33399999999983,
+            33.333000000000084,
+            33.333000000000084,
+            33.33399999999983
+          ],
+          "ordered_trace_sha256": "44d0add0b8539656cf08b945d5dd59aa118dc74a4b57bb56bbd831a29f6c514b"
+        }
+      ]
+    },
+    {
+      "name": "candidate",
+      "commit": "0494d95c451c64094aa901f3b43631c4d37b64b0",
+      "cases": [
+        {
+          "mode": "manual",
+          "seed": 999.95,
+          "digits": null,
+          "bootstrap_callbacks": 1,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "2": 300
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.38333333333321,
+            33.333333333333485,
+            33.33333333333326,
+            33.33333333333326,
+            33.333333333333485,
+            33.33333333333326
+          ],
+          "ordered_trace_sha256": "8a9612760e3a9ec6ffafc64f375ad90b23c63a8ba5baee4171bcc6019f823f57"
+        },
+        {
+          "mode": "manual",
+          "seed": 999.95,
+          "digits": 1,
+          "bootstrap_callbacks": 1,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "2": 300
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.34999999999991,
+            33.40000000000009,
+            33.299999999999955,
+            33.299999999999955,
+            33.40000000000009,
+            33.299999999999955
+          ],
+          "ordered_trace_sha256": "51a31584bb651703d4a1b58441fbb94640da29af012a65fcfe4c922b91c814ec"
+        },
+        {
+          "mode": "manual",
+          "seed": 999.95,
+          "digits": 3,
+          "bootstrap_callbacks": 1,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "2": 300
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.38300000000004,
+            33.33399999999983,
+            33.333000000000084,
+            33.333000000000084,
+            33.33399999999983,
+            33.333000000000084
+          ],
+          "ordered_trace_sha256": "6e42c7bdb1b2ed8423360b517a75cf559c22cd6fe4db0aa1f2efd4e7280f9532"
+        },
+        {
+          "mode": "manual",
+          "seed": 999.999,
+          "digits": null,
+          "bootstrap_callbacks": 1,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "2": 300
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.334333333333234,
+            33.333333333333485,
+            33.33333333333326,
+            33.33333333333326,
+            33.333333333333485,
+            33.33333333333326
+          ],
+          "ordered_trace_sha256": "80eeab5c43c22be5dcff6d5cfe188df7887405fa251c3c5fa5e4dd3709ba2476"
+        },
+        {
+          "mode": "manual",
+          "seed": 999.999,
+          "digits": 1,
+          "bootstrap_callbacks": 1,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "2": 300
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.30099999999993,
+            33.40000000000009,
+            33.299999999999955,
+            33.299999999999955,
+            33.40000000000009,
+            33.299999999999955
+          ],
+          "ordered_trace_sha256": "657b486858ced2b9dea96e62548fa02819e858aae32b46ccb20df403422a30c6"
+        },
+        {
+          "mode": "manual",
+          "seed": 999.999,
+          "digits": 3,
+          "bootstrap_callbacks": 1,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "2": 300
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.33400000000006,
+            33.33399999999983,
+            33.333000000000084,
+            33.333000000000084,
+            33.33399999999983,
+            33.333000000000084
+          ],
+          "ordered_trace_sha256": "f4326144638b81db29f60cfd220cbdd55dcd4ff980d5ce616c8c08bbb3fce056"
+        },
+        {
+          "mode": "manual",
+          "seed": 1000,
+          "digits": null,
+          "bootstrap_callbacks": 1,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "2": 300
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.33333333333326,
+            33.333333333333485,
+            33.33333333333326,
+            33.33333333333326,
+            33.333333333333485,
+            33.33333333333326
+          ],
+          "ordered_trace_sha256": "600b8213c6f5bb1a827b31ba1f31d673e56566cc06dbf555ef3622a1590cfa3f"
+        },
+        {
+          "mode": "manual",
+          "seed": 1000,
+          "digits": 1,
+          "bootstrap_callbacks": 1,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "2": 300
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.299999999999955,
+            33.40000000000009,
+            33.299999999999955,
+            33.299999999999955,
+            33.40000000000009,
+            33.299999999999955
+          ],
+          "ordered_trace_sha256": "77ad42e8e8a6954b098a76df7859917e62a397651ea9cf3b25458525ac95c2a0"
+        },
+        {
+          "mode": "manual",
+          "seed": 1000,
+          "digits": 3,
+          "bootstrap_callbacks": 1,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "2": 300
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.333000000000084,
+            33.33399999999983,
+            33.333000000000084,
+            33.333000000000084,
+            33.33399999999983,
+            33.333000000000084
+          ],
+          "ordered_trace_sha256": "509d6f2d3119f7d090b70fce057404657ee8e6e48239b758c98aa5c71b8d6379"
+        },
+        {
+          "mode": "started",
+          "seed": 999.95,
+          "digits": null,
+          "bootstrap_callbacks": 0,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "2": 300
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.38333333333321,
+            33.333333333333485,
+            33.33333333333326,
+            33.33333333333326,
+            33.333333333333485,
+            33.33333333333326
+          ],
+          "ordered_trace_sha256": "8a9612760e3a9ec6ffafc64f375ad90b23c63a8ba5baee4171bcc6019f823f57"
+        },
+        {
+          "mode": "started",
+          "seed": 999.95,
+          "digits": 1,
+          "bootstrap_callbacks": 0,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "2": 300
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.34999999999991,
+            33.40000000000009,
+            33.299999999999955,
+            33.299999999999955,
+            33.40000000000009,
+            33.299999999999955
+          ],
+          "ordered_trace_sha256": "51a31584bb651703d4a1b58441fbb94640da29af012a65fcfe4c922b91c814ec"
+        },
+        {
+          "mode": "started",
+          "seed": 999.95,
+          "digits": 3,
+          "bootstrap_callbacks": 0,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "2": 300
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.38300000000004,
+            33.33399999999983,
+            33.333000000000084,
+            33.333000000000084,
+            33.33399999999983,
+            33.333000000000084
+          ],
+          "ordered_trace_sha256": "6e42c7bdb1b2ed8423360b517a75cf559c22cd6fe4db0aa1f2efd4e7280f9532"
+        },
+        {
+          "mode": "started",
+          "seed": 999.999,
+          "digits": null,
+          "bootstrap_callbacks": 0,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "2": 300
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.334333333333234,
+            33.333333333333485,
+            33.33333333333326,
+            33.33333333333326,
+            33.333333333333485,
+            33.33333333333326
+          ],
+          "ordered_trace_sha256": "80eeab5c43c22be5dcff6d5cfe188df7887405fa251c3c5fa5e4dd3709ba2476"
+        },
+        {
+          "mode": "started",
+          "seed": 999.999,
+          "digits": 1,
+          "bootstrap_callbacks": 0,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "1": 100,
+            "2": 100,
+            "3": 100
+          },
+          "first_indices": [
+            3,
+            4,
+            6,
+            9,
+            10,
+            12,
+            15,
+            16,
+            18,
+            21,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            50.000999999999976,
+            16.700000000000045,
+            33.299999999999955,
+            50,
+            16.700000000000045,
+            33.299999999999955
+          ],
+          "ordered_trace_sha256": "8bfd5b3bfc2b9e8d52cd43d0bb490392533e4980df3bbf56e0f49ac382ea90d2"
+        },
+        {
+          "mode": "started",
+          "seed": 999.999,
+          "digits": 3,
+          "bootstrap_callbacks": 0,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "2": 300
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.33400000000006,
+            33.33399999999983,
+            33.333000000000084,
+            33.333000000000084,
+            33.33399999999983,
+            33.333000000000084
+          ],
+          "ordered_trace_sha256": "f4326144638b81db29f60cfd220cbdd55dcd4ff980d5ce616c8c08bbb3fce056"
+        },
+        {
+          "mode": "started",
+          "seed": 1000,
+          "digits": null,
+          "bootstrap_callbacks": 0,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "2": 300
+          },
+          "first_indices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            33.33333333333326,
+            33.333333333333485,
+            33.33333333333326,
+            33.33333333333326,
+            33.333333333333485,
+            33.33333333333326
+          ],
+          "ordered_trace_sha256": "600b8213c6f5bb1a827b31ba1f31d673e56566cc06dbf555ef3622a1590cfa3f"
+        },
+        {
+          "mode": "started",
+          "seed": 1000,
+          "digits": 1,
+          "bootstrap_callbacks": 0,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "1": 100,
+            "2": 100,
+            "3": 100
+          },
+          "first_indices": [
+            3,
+            4,
+            6,
+            9,
+            10,
+            12,
+            15,
+            16,
+            18,
+            21,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            50,
+            16.700000000000045,
+            33.299999999999955,
+            50,
+            16.700000000000045,
+            33.299999999999955
+          ],
+          "ordered_trace_sha256": "a4d658e7479296443fd8e006ef124c9d0a1354baf35e3281fb99e3c83a029682"
+        },
+        {
+          "mode": "started",
+          "seed": 1000,
+          "digits": 3,
+          "bootstrap_callbacks": 0,
+          "callbacks": 300,
+          "gaps_from_anchor": {
+            "1": 100,
+            "2": 100,
+            "3": 100
+          },
+          "first_indices": [
+            3,
+            4,
+            6,
+            9,
+            10,
+            12,
+            15,
+            16,
+            18,
+            21,
+            22,
+            24
+          ],
+          "first_delta_ms": [
+            50,
+            16.666999999999916,
+            33.333000000000084,
+            50,
+            16.666999999999916,
+            33.333000000000084
+          ],
+          "ordered_trace_sha256": "ee9e955a99d845c6ca33744525a41e1796c6f973098ac666ce7bca9a4b016543"
+        }
+      ]
+    }
+  ]
+}

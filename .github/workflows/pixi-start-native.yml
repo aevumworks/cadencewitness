@@ -1,0 +1,29 @@
+name: Pinned PixiJS startup phase replay
+on:
+  push:
+    paths: ['replay-pixi-start.mjs','pixi-start-observed.json','PIXI-START-PHASE.md','.github/workflows/pixi-start-native.yml']
+  pull_request:
+    paths: ['replay-pixi-start.mjs','pixi-start-observed.json','PIXI-START-PHASE.md','.github/workflows/pixi-start-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - run: |
+          for spec in 'release pixijs faa85b9db4656c4cfcca7ad21a2d0049b18ff85b' 'candidate aevumworks 0494d95c451c64094aa901f3b43631c4d37b64b0'; do
+            set -- $spec
+            mkdir -p "$1/src/ticker"
+            for file in Ticker.ts TickerListener.ts const.ts; do
+              curl -fsSL --retry 2 --max-time 30 "https://raw.githubusercontent.com/$2/pixijs/$3/src/ticker/$file" -o "$1/src/ticker/$file"
+            done
+          done
+          node --experimental-transform-types replay-pixi-start.mjs release candidate > actual.json
+          cmp actual.json pixi-start-observed.json
