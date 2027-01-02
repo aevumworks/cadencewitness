@@ -1,7 +1,7 @@
 name: Native APNG partial-alpha OVER replay
 on:
   push:
-    paths: ['apng_over_alpha*.py','apng_alpha*.py','test_apng_alpha_receipt.py','test_apng_alpha_stage.py','test_apng_over_alpha.py','apng-over-alpha*-observed.json','APNG-OVER-ALPHA.md','.github/workflows/apng-over-alpha.yml']
+    paths: ['apng_over_alpha*.py','apng_alpha*.py','apng-alpha-kit.zip','build_apng_alpha_kit.py','test_apng_alpha_kit.py','test_apng_alpha_receipt.py','test_apng_alpha_stage.py','test_apng_over_alpha.py','apng-over-alpha*-observed.json','APNG-OVER-ALPHA.md','.github/workflows/apng-over-alpha.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_apng_over_alpha test_apng_alpha_receipt test_apng_alpha_stage
+      - run: python -S -B -m unittest test_apng_over_alpha test_apng_alpha_receipt test_apng_alpha_stage test_apng_alpha_kit
       - run: python -m pip install Pillow==13.0.0 imageio-ffmpeg==0.6.0
       - run: |
           export FFMPEG="$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')"

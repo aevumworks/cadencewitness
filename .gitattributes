@@ -19,3 +19,9 @@
 /decoded-rgb-demo/* -text
 /decoded_rgb_receipt.py text eol=lf
 /decoded_rgb_stage.py text eol=lf
+
+/apng-alpha-kit.zip binary
+/apng_alpha_receipt.py text eol=lf
+/apng_playback_receipt.py text eol=lf
+/apng_alpha_stage.py text eol=lf
+/apng_alpha_kit_demo.py text eol=lf

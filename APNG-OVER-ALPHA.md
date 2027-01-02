@@ -71,3 +71,13 @@ color-managed image delivery. It does not repair unsupported APNGs.
 The test exercises all 12 native exports, existing output preservation,
 and refuses the six actual Pillow OVER outputs when offered as candidate
 streams against their original source.
+
+### Replay the actual decoder outputs without either decoder
+
+[Download the standalone kit](apng-alpha-kit.zip), extract and run
+`python -I -S apng_alpha_kit_demo.py`. Twelve actual source APNG files
+and 24 actual native raw decoder outputs, manifest pins, source CLIs
+and a runner are included. Only Python 3.10+ is needed for the offline
+receipt replay. The expected count and alpha verdict come independently
+from the original source compositing controls; the manifest pins the recorded native bytes. The builder can regenerate
+the source and native output fixtures for independent comparison.

@@ -2,6 +2,8 @@
 
 [16-bit APNG frame delivery](APNG16-FRAME-DELIVERY.md): preserve actual full-canvas sample values and delays with a dependency-free packer and receipt.
 
+[APNG partial-alpha receipt](APNG-OVER-ALPHA.md): reproduce real OVER decoding discrepancies and validate the alpha plane independently.
+
 [Grayscale TIFF page delivery](TIFF-PAGE-RECEIPT.md): a logically identical array can conceal collapsed physical frames; verify the actual page roster and pixels.
 
 [Gemini word annotation ledger](GEMINI-WORD-ANNOTATION-LEDGER.md): preserve exact saved word offsets and language metadata that a segment-only artifact cannot recover.
