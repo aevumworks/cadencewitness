@@ -31,3 +31,25 @@ The replay requires Pillow and FFmpeg. Set FFMPEG to an explicit local
 binary. Fixed actual captures: [system FFmpeg 7.1.6](apng-over-alpha-observed.json)
 and [static FFmpeg 7.0.2](apng-over-alpha-702-observed.json).
 All files are generated in a private temporary directory and discarded.
+
+## Independent alpha-only receipt
+
+```sh
+python -I -S apng_alpha_receipt.py approved.apng delivered.rgba --source-sha256 APPROVED_DIGEST
+```
+
+The receipt parses the independently pinned APNG bytes, inflates bounded
+frame tiles and reconstructs the alpha plane using all five PNG filter
+predictors. It composes SOURCE and OVER alpha with integer arithmetic,
+including background/previous disposal. To avoid an implicit rounding
+policy, non-integral OVER alpha is refused. Scope is RGBA8 noninterlaced,
+included initial frame, no extra chunks, bounded 8 million decoded
+pixels. The delivered file is deliberately raw packed full-canvas RGBA8
+frames in animation order (not an arbitrary image or video file). Exact
+alpha and expected frame byte count are checked independently of the
+native decoder; RGB, timing and full PNG validation are not reviewed.
+
+Exit 0 exact alpha match, 1 mismatch, 2 unsupported evidence. None of
+the inputs are modified. In actual tests both FFmpeg variants' 12
+outputs are accepted, each paired set of Pillow outputs has six
+mismatched alpha samples. The native test is separately replayed in CI.
