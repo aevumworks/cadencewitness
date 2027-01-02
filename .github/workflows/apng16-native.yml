@@ -1,0 +1,30 @@
+name: Native 16-bit APNG delivery
+on:
+  push:
+    paths: ['apng16*.py','test_apng16_frames.py','apng16-*-observed.json','APNG16-FRAME-DELIVERY.md','.github/workflows/apng16-native.yml']
+  pull_request:
+    paths: ['apng16*.py','test_apng16_frames.py','apng16-*-observed.json','APNG16-FRAME-DELIVERY.md','.github/workflows/apng16-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {opencv: '4.14.0.94', tag: cv4}
+          - {opencv: '5.1.0.95', tag: cv5}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_apng16_frames -v
+      - run: python -m pip install numpy==2.6.0 opencv-python-headless==${{ matrix.opencv }}
+      - run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          python -B apng16_native.py > actual.json
+          cmp actual.json apng16-${{ matrix.tag }}-observed.json
